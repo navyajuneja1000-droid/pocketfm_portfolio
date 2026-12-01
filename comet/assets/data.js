@@ -412,13 +412,13 @@ window.NJ = {
       summary: {
         problem: "Travel checkouts were failing at the payment step, and the wrong route or a broken offer mapping costs both the sale and the processing fee.",
         did: "Ran SQL-led failure analysis on dashboards tracking success by bank, instrument, MCC and error code; fixed offer mappings; A/B tested payment routes on split traffic and scaled the configurations that showed measured uplift. Merchant-level routing and payment-cost work alongside.",
-        landed: "Travel payment success lifted from ~78% to ~82%. ₹8 Cr in projected annual savings identified, and a contribution to 13–15% annual travel TPV growth."
+        landed: "Travel payment success lifted from ~78% to ~82%. ₹8 Cr in projected annual savings identified, and travel TPV grew 13–15% annually."
       },
       details: [["Role", "Senior Operations Analyst – Product & Payments (full-time)"], ["When", "Jul 2024 – Jun 2025 · Bengaluru"], ["Partners", "Growth, Engineering, Success, Testing"]],
       metrics: [
         { v: "~78% → ~82%", l: "travel payment success, via SQL-led failure analysis and offer-mapping fixes", p: "result" },
         { v: "₹8 Cr", l: "projected annual savings identified through merchant-level routing and payment-cost optimisation", p: "result" },
-        { v: "13–15%", l: "annual travel TPV growth contributed to, via payment success, faster go-lives and routing", p: "result" }
+        { v: "13–15%", l: "annual travel TPV growth, by lifting payment success, speeding go-lives and optimising routing", p: "result" }
       ],
       sections: []
     },
@@ -555,7 +555,7 @@ window.NJ = {
       bullets: [
         ["~78→82%", "travel payment success, through SQL-led failure analysis and offer-mapping fixes"],
         ["A/B", "tested payment routes on split traffic, scaling successful configurations on measured uplift"],
-        ["13–15%", "annual travel TPV growth contributed to, via payment success, faster go-lives and routing"],
+        ["13–15%", "annual travel TPV growth, by lifting payment success, speeding go-lives and optimising routing"],
         ["95%+", "of card traffic migrated to dedicated MIDs across acquiring-bank partners in ~5 months"],
         ["₹8 Cr", "in projected annual savings identified through merchant-level routing and payment-cost optimisation"],
         ["₹15 Cr", "recovered in payment processing leakages through reconciliation analysis and bank-partner negotiations"]
