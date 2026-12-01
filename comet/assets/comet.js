@@ -33,13 +33,13 @@
   /* ---------------- an original sneaker illustration ---------------- */
   var CW = [
     { name: "Payments", sub: "Black / Volt", upper: "#151515", panel: "#ECEB0B", sole: "#F4F1E8", lace: "#ECEB0B", tag: "#ECEB0B",
-      note: "Two years in PhonePe's payment rails: +4 pp success, ₹8 Cr a year saved, ₹15+ Cr recovered. For Comet, that means drop-day checkout, COD and refunds.", drop: "pp-routing" },
+      note: "Two years in PhonePe's payment rails: travel payment success from ~78% to ~82%, ₹8 Cr in projected annual savings identified, ₹15 Cr recovered. For Comet, that means drop-day checkout, COD and refunds.", drop: "pp-routing" },
     { name: "Growth", sub: "Cobalt / White", upper: "#2765FA", panel: "#FFFFFF", sole: "#FFFFFF", lace: "#FFFFFF", tag: "#111111",
-      note: "Funnels over budget: sign-ups up 4.6× by cutting form drop-off from 72% to 45%, and a D2C plan that gets 70% of its growth from fixing leaks.", drop: "h2h" },
+      note: "Funnels over budget: monthly sign-ups up 4.6× organically, sign-up drop-off cut from 72% to 45%, and a D2C plan that gets 70% of its growth from fixing leaks.", drop: "h2h" },
     { name: "D2C", sub: "Sand / Rust", upper: "#E9DFC9", panel: "#B4532A", sole: "#3B2A20", lace: "#B4532A", tag: "#B4532A",
-      note: "A D2C brand run on a weekly P&L, a growth plan pitched to Perfora's CEO, and ReconOS for Shopify brands' courier bills.", drop: "perfora" },
+      note: "A D2C brand co-founded and run on a weekly P&L (₹6.94 L in 3 months), a growth plan pitched to Perfora's CEO, and ReconOS for Shopify brands' courier bills.", drop: "perfora" },
     { name: "0→1", sub: "Volt / Black", upper: "#ECEB0B", panel: "#111111", sole: "#111111", lace: "#111111", tag: "#2765FA",
-      note: "Two live products shipped myself (ReconOS, MID Procurement) and a 0→1 launch that made ~$110K in two months.", drop: "reconos" }
+      note: "ReconOS (live MVP) and MID Procurement (live prototype), built as founder and product lead, and a 0→1 launch with ~$95K of gross bookings in two months.", drop: "reconos" }
   ];
   function shoe(c, cls) {
     return '<svg class="shoe ' + (cls || "") + '" viewBox="0 0 420 220" role="img" aria-label="Illustration of a low-top sneaker in the ' + esc(c.name) + ' colourway">' +
@@ -97,7 +97,7 @@
   function fitNote() {
     if (S.size < 0) return "<b>Select your size</b>Pick what the role needs most, and I'll show you the evidence for it.";
     var f = D.fit.want[SIZES[S.size].i];
-    var badge = f.fit === "stretch" ? "Runs small: a stretch, honestly" : "True to size";
+    var badge = f.fit === "stretch" ? "Close fit: analysts, not PMs yet" : "True to size";
     return "<b>" + badge + "</b>" + esc(f.ev) + ' <a href="#/drop/' + f.drops[0] + '">See drop ' + dropNo(f.drops[0]) + " →</a>";
   }
   function pdp() {
@@ -107,7 +107,7 @@
       '<div class="gal">' +
         '<div class="g-main" id="gMain"><span class="g-tag">NEW · DROP #025</span><span class="g-tag r">1 OF 1</span>' + shoe(c) + "</div>" +
         '<div class="g-sm"><img src="assets/portrait.jpg" alt="Portrait of Navya Juneja" width="400" height="400" loading="eager"></div>' +
-        '<div class="g-sm note"><b>~3 yrs</b><span>PhonePe payments → 0→1 launch at Cogent → two live products → PGP at Masters\' Union</span></div>' +
+        '<div class="g-sm note"><b>~3 yrs</b><span>PhonePe payments → 0→1 launch at Cogent → ReconOS & MID builds → PGP at Masters\' Union</span></div>' +
       "</div>" +
       '<div class="buy">' +
         '<span class="eyebrow"><i class="dot"></i>Product Manager · Comet, Bengaluru</span>' +
@@ -124,11 +124,11 @@
             return '<button type="button" data-sz="' + i + '" aria-pressed="' + (i === S.size) + '">' + esc(s.l) + "</button>";
           }).join("") + "</div></div>" +
         '<div class="fitnote" id="fitNote" aria-live="polite">' + fitNote() + "</div>" +
-        '<div class="ctas"><button class="btn k" type="button" id="addMe">' + I.plus + 'Add to cart</button><a class="btn y" href="#fit">Check the fit</a></div>' +
+        '<div class="ctas"><button class="btn k" type="button" id="addMe">' + I.plus + 'Add to cart</button><a class="btn y" href="#fit">Check the fit</a><a class="btn wide" href="' + P.resume + '" target="_blank" rel="noopener">' + I.doc + 'View résumé (PDF)</a></div>' +
         '<div class="perks">' +
           "<div>" + I.pin + "<span>Lived and worked in Bengaluru for 5 years. In-office: yes.</span></div>" +
           "<div>" + I.shield + "<span>Every number labelled Result, Built, Modelled, Target or Sourced.</span></div>" +
-          "<div>" + I.truck + "<span>Ships with a résumé, two pitch decks and two live products.</span></div>" +
+          "<div>" + I.truck + "<span>Ships with a résumé, two pitch decks, a live MVP and a live prototype.</span></div>" +
           "<div>" + I.swap + "<span>Seven-day trial? Try a 90-day plan below.</span></div>" +
         "</div>" +
         '<div class="specs">' +
@@ -136,10 +136,11 @@
             "<dt>Upper</dt><dd>Product thinking: problem framing, PRDs with non-goals, prioritisation under ambiguity</dd>" +
             "<dt>Sole</dt><dd>Analytics: SQL dashboards, driver trees, A/B tests with kill criteria, unit economics</dd>" +
             "<dt>Lining</dt><dd>User research: 60+ interviews, a 101-person survey, on-camera shopper interviews</dd>" +
-            "<dt>Laces</dt><dd>Stakeholders: Growth, Engineering, Ops, Finance, banks, card networks, two CEOs</dd>" +
+            "<dt>Laces</dt><dd>Stakeholders: Growth, Engineering, Ops, Finance, bank and PSP partners, two CEOs</dd>" +
+            "<dt>Tools</dt><dd>SQL, Advanced Excel, Jira, Figma, Salesforce, AI/LLM workflows</dd>" +
             "<dt>Made in</dt><dd>PhonePe (Bengaluru) · Cogent Infotech (remote, US market) · Masters' Union (Gurgaon)</dd>" +
           "</dl></div></details>" +
-          '<details><summary>Fit &amp; sizing</summary><div class="sp-b">True to size on 7 of the JD\'s 8 asks. Runs small on one: I haven\'t formally mentored PMs yet. The <a href="#fit">Fit check</a> goes line by line.</div></details>' +
+          '<details><summary>Fit &amp; sizing</summary><div class="sp-b">True to size on 7 of the JD\'s 8 asks. A close fit on the eighth: I\'ve mentored and trained analysts at PhonePe, not PMs yet. The <a href="#fit">Fit check</a> goes line by line.</div></details>' +
           '<details><summary>Delivery &amp; returns</summary><div class="sp-b">Based in Gurgaon and open to relocating to Bengaluru. No returns on limited drops, but there\'s a 90-day plan you can hold me to: <a href="#ninety">First 90 days</a>.</div></details>' +
         "</div>" +
       "</div>";
@@ -157,7 +158,7 @@
 
   /* ---------------- stats ---------------- */
   function stats() {
-    var s = [["+4 pp", "payment success, A/B tested routes at PhonePe"], ["₹8 Cr", "saved a year from routing; ₹15+ Cr recovered"], ["~$110K", "in 2 months at 6x ROAS (H2H launch)"], ["4.6×", "sign-ups from fixing the funnel, not the budget"], ["60+", "customer interviews behind a pricing pivot"], ["2", "live products built and shipped myself"]];
+    var s = [["78→82%", "travel payment success at PhonePe"], ["₹15 Cr", "recovered in payment leakages; ₹8 Cr projected savings identified"], ["~$95K", "gross bookings in 2 months (H2H launch)"], ["4.6×", "monthly sign-ups (65→300), organically"], ["60+", "user interviews behind a pricing pivot"], ["99%", "automation at 100% precision (MID prototype, synthetic test)"]];
     $("#stats").innerHTML = '<div class="wrap">' + s.map(function (x) { return '<div class="st"><b>' + x[0] + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
   }
 
@@ -169,10 +170,10 @@
       '<div class="sec-hd"><div><span class="eyebrow"><i class="dot"></i>Size guide</span><h2 class="h2">Fit check: the JD, line by line</h2>' +
       '<p class="lede">Every line of Comet\'s job description, with the evidence next to it and a link to the work. Where I fall short, it says so.</p></div>' +
       '<div class="tabs" role="tablist"><button role="tab" type="button" data-tab="want" aria-selected="' + (S.tab === "want") + '">What you\'re looking for</button><button role="tab" type="button" data-tab="doo" aria-selected="' + (S.tab === "doo") + '">What you\'ll do</button></div></div>' +
-      (S.tab === "want" ? '<div class="fit-legend"><span><i class="fb true">True to size</i> evidence on the page</span><span><i class="fb stretch">Runs small</i> a stretch, said plainly</span></div>' : '<div class="fit-legend"><span>What I\'ve already done that looks like the job.</span></div>') +
+      (S.tab === "want" ? '<div class="fit-legend"><span><i class="fb true">True to size</i> evidence on the page</span><span><i class="fb stretch">Close fit</i> near, with the gap said plainly</span></div>' : '<div class="fit-legend"><span>What I\'ve already done that looks like the job.</span></div>') +
       '<div class="fit-tbl" role="tabpanel"><div class="fr hd"><span>The JD says</span><span>Fit</span><span>The evidence</span></div>' +
       rows.map(function (r) {
-        var b = S.tab === "want" ? (r.fit === "stretch" ? '<span class="fb stretch">Runs small</span>' : '<span class="fb true">' + I.check + "True to size</span>") : '<span class="fb do">Done before</span>';
+        var b = S.tab === "want" ? (r.fit === "stretch" ? '<span class="fb stretch">Close fit</span>' : '<span class="fb true">' + I.check + "True to size</span>") : '<span class="fb do">Done before</span>';
         return '<div class="fr"><div class="rq">' + esc(r.req) + "</div><div>" + b + '</div><div class="ev">' + esc(r.ev) + (r.drops.length ? '<div class="dl">' + dchips(r.drops) + "</div>" : "") + "</div></div>";
       }).join("") + "</div>";
     $$("[data-tab]", $("#fit")).forEach(function (b) { b.onclick = function () { S.tab = b.dataset.tab; fit(); }; });

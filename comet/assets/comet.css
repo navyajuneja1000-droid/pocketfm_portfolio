@@ -133,6 +133,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .fitnote a { font-weight: 600; }
 .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ctas .btn { width: 100%; }
+.ctas .btn.wide { grid-column: 1 / -1; }
+.cv-btn { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border: 1.5px solid var(--ink); font: 700 11px/1 var(--fd); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; margin-left: 18px; }
+.cv-btn:hover { background: var(--y); }
+.cv-btn svg { width: 16px; height: 16px; }
+@media (max-width: 960px) { .cv-btn { margin-left: auto; } .cv-btn + .cart-btn { margin-left: 8px; } }
 .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: 13px; }
 .perks div { display: flex; gap: 10px; align-items: flex-start; }
 .perks svg { width: 18px; height: 18px; margin-top: 1px; }
