@@ -24,3 +24,9 @@ Independent job-application portfolio. Not affiliated with or endorsed by Pocket
 - an interactive acceptance-rate investigation built on synthetic data (it re-checks an acquirer's "resolved" claim)
 - a 90-day plan and a calculator for what one point of acceptance is worth
 It uses `assets/portrait.jpg` and `Navya_Juneja_Talabat_Resume.pdf` (the talabat-tailored résumé). It is deployed on its own at https://talabat-portfolio-navya.vercel.app.
+
+## Scapia edition
+
+`scapia.html` is a one-page portfolio for Scapia's Product Manager, Travel role, styled after scapia.cards (black and orange, Lexend Deca, card mockups). It includes results from H2H and PhonePe, four case studies in phone mockups, a "trip goals" prototype with a one-page PRD, a 90-day plan and an itinerary timeline.
+
+It uses `assets/portrait.jpg` and `Navya_Juneja_Resume_Product.pdf` (the product résumé). It is deployed on its own at https://scapia-portfolio-navya.vercel.app.
