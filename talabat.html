@@ -1,0 +1,529 @@
+<title>Navya Juneja for talabat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Navya Juneja: payments performance, reconciliation and acquirer operations, from two years at PhonePe. Portfolio for talabat's fintech payments role.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a payments analyst's case file, written for a director who will ask "how do you know?"
+   IDEA a talabat order (what you ordered, what was delivered, a receipt) crossed with an incident review that re-checks a provider's "resolved"
+   PICTURE the acceptance-rate chart: the headline recovers after the provider's fix, the segment underneath does not
+   COLOUR delivery orange field, white ground, warm ink, green for verified, red for still broken
+   TYPE Outfit 700 display + Inter text
+   LAYOUT laptop: orange band with title and PhonePe figures left, chart right; phone: title, chart, figures */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150b06);--ink:light-dark(#22140c,#fbefe6);--mute:light-dark(#6d5a4e,#c2ab9c);
+--or:#ff5a00;--or2:light-dark(#fff0e6,#2a160b);--or3:light-dark(#ffd9c2,#4a250f);--line:light-dark(#efe2d8,#3a271b);
+--card:light-dark(#fffaf6,#1e110a);--ok:light-dark(#0a8a52,#3fd08e);--bad:light-dark(#d42a1c,#ff6b5c);--onor:#ffffff;--chart:light-dark(#22140c,#fbefe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;max-width:22ch}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin-top:14px}
+.tint{background:var(--or2)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--or);color:var(--onor);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--or);z-index:21}
+nav .in{display:flex;align-items:center;gap:20px;height:58px}
+.mark{font:800 20px Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:99px;white-space:nowrap}
+.links a:hover{background:rgba(255,255,255,.18)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:11px 18px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.w{background:#fff;color:#22140c}.btn.o{background:var(--or);color:#fff}.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,.tab:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #22140c;outline-offset:2px}
+/* hero */
+.hero{background:var(--or);color:var(--onor);padding-top:clamp(28px,4vw,56px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.who b{display:block;font:700 18px Outfit,sans-serif}.who span{font-size:14px;opacity:.9}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;max-width:15ch}
+.hero .sub{font-size:18px;margin-top:18px;max-width:46ch;opacity:.95}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:28px;background:rgba(255,255,255,.35);border-radius:16px;overflow:hidden}
+.figs div{background:var(--or);padding:14px 16px}
+.figs b{display:block;font:800 clamp(26px,3vw,34px)/1 Outfit,sans-serif;white-space:nowrap}
+.figs span{font-size:14px;display:block;margin-top:6px;opacity:.95}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chartcard{background:var(--bg);color:var(--ink);border-radius:22px;padding:18px 18px 12px;display:flex;flex-direction:column;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.chartcard h3{font-size:19px}
+.chartcard .cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:340px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.syn{font-size:13px;color:var(--mute);margin-top:8px}
+/* receipt */
+.rgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 22px 18px;position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--card) 7.5px) 0 0/16px 12px repeat-x}
+.rsec{font:700 15px Outfit,sans-serif;color:var(--or);padding:16px 0 6px;border-bottom:2px dashed var(--line)}
+.ri{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.ri:last-child{border-bottom:0}
+.tick{width:24px;height:24px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-top:2px}
+.tick svg{width:14px;height:14px}
+.ri b{display:block;font-weight:600}
+.ri p{font-size:15px;color:var(--mute);margin-top:3px}
+.ri em{font-style:normal;color:var(--ink);font-weight:600}
+.total{display:flex;justify-content:space-between;gap:12px;font:700 18px Outfit,sans-serif;padding-top:14px;border-top:2px solid var(--ink);margin-top:6px}
+.sticky{position:sticky;top:90px}
+/* PhonePe */
+.pp{background:#2b0f4c;color:#fff}
+.pp .lede{color:#d9c8f0}
+.pphead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scope div{border-top:2px solid #b48cf0;padding-top:10px}
+.scope b{font:700 22px Outfit,sans-serif;display:block;white-space:nowrap}
+.scope span{font-size:14px;color:#d9c8f0}
+.cases{display:grid;gap:18px;margin-top:40px}
+.case{background:#fff;color:#22140c;border-radius:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);overflow:hidden}
+.case .num{background:var(--or);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.case .num b{font:800 clamp(40px,5vw,60px)/1 Outfit,sans-serif;white-space:nowrap}
+.case .num span{font-size:15px;font-weight:500}
+.case .num small{font-size:13px;opacity:.9}
+.case .body{padding:22px 24px}
+.case h3{font-size:22px;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps div b{display:block;font-size:13px;color:#b23f00;font-weight:700;margin-bottom:4px}
+.steps div p{font-size:15px;color:#4c3a30}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.skills span{font-size:13px;font-weight:600;background:#fff0e6;color:#8a3200;padding:4px 10px;border-radius:99px}
+.ppnote{font-size:13px;color:#cdb9ea;margin-top:18px}
+/* lab */
+.labgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
+.tab{font:600 15px Inter,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+select{font:500 16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.claim{background:var(--or2);border-left:4px solid var(--or);border-radius:0 12px 12px 0;padding:12px 14px;font-weight:500}
+.find h3{margin-bottom:10px}
+.find p{font-size:15px;margin-top:10px}
+.find .k{font:800 34px/1 Outfit,sans-serif;white-space:nowrap}
+.bars{display:grid;gap:8px;margin-top:12px}
+.br{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:14px}
+.br .tr{height:12px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}
+.br .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.neg{color:var(--bad);font-weight:700}td.pos{color:var(--ok);font-weight:700}
+.verdict{border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+ol.act{margin:10px 0 0;padding-left:20px;font-size:15px}ol.act li{margin-top:6px}
+/* domains */
+.dom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.dom div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dom h3{font-size:18px}
+.dom p{font-size:15px;color:var(--mute);margin-top:8px}
+.dom p b{color:var(--ink);font-weight:600}
+/* 90 days */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.road>div{padding:20px;border-right:1px solid var(--line)}
+.road>div:last-child{border-right:0}
+.road .wk{font:700 15px Outfit,sans-serif;color:var(--or)}
+.road h3{margin:6px 0 10px}
+.road ul{margin:0;padding-left:18px;font-size:15px}.road li{margin-top:6px}
+.road .m{font-size:14px;color:var(--mute);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:center}
+.inp{display:grid;gap:14px}
+.inp label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.inp label span{font-weight:400;color:var(--mute);font-size:13px}
+.inp .row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--or);height:28px}
+.inp output{font:700 16px Inter,sans-serif;min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
+.res{background:var(--or);color:#fff;border-radius:20px;padding:24px}
+.res b{font:800 clamp(44px,6vw,72px)/1 Outfit,sans-serif;display:block;white-space:nowrap}
+.res p{margin-top:10px}
+.res .sum{font-size:14px;opacity:.95;margin-top:14px;border-top:1px solid rgba(255,255,255,.4);padding-top:10px;font-variant-numeric:tabular-nums}
+/* more work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.wk2{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.wk2 .tag{font-size:13px;font-weight:600;color:var(--or)}
+.wk2 b.n{font:800 28px/1 Outfit,sans-serif;white-space:nowrap}
+.wk2 p{font-size:15px;color:var(--mute)}
+.wk2 a{font-weight:600;font-size:14px;margin-top:auto}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin-top:28px}
+.how div{border-top:2px solid var(--ink);padding-top:12px}
+.how p{color:var(--mute);margin-top:6px;font-size:15px}
+footer{background:#22140c;color:#fbefe6}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{color:#fff;max-width:18ch}
+.contact{display:grid;gap:10px;font-size:16px}
+.contact a{color:#ffb88f;font-weight:600;overflow-wrap:anywhere}
+.fine{font-size:13px;color:#bfa596;margin-top:36px;border-top:1px solid #4a3326;padding-top:16px;max-width:none}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dom,.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hgrid,.rgrid,.pphead,.labgrid,.calc,.fgrid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.road{grid-template-columns:minmax(0,1fr)}.road>div{border-right:0;border-bottom:1px solid var(--line)}.case{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}}
+@media(max-width:600px){.dom,.work,.how{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.scope{grid-template-columns:minmax(0,1fr)}.navcv{display:none}table{font-size:13px}th,td{padding:6px 4px}.br{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<nav aria-label="Sections"><div class="in">
+  <a class="mark" href="#top">navya.</a>
+  <div class="links">
+    <a href="#fit">The fit</a><a href="#phonepe">PhonePe</a><a href="#lab">Investigation</a><a href="#talabat">At talabat</a><a href="#more">More work</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn w navcv" href="Navya_Juneja_Resume.pdf">Résumé</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in hgrid">
+  <div>
+    <div class="who"><img src="assets/portrait.jpg" alt="Navya Juneja"><div><b>Navya Juneja</b><span>Payments performance &amp; operations · applying to talabat Fintech</span></div></div>
+    <h1>When a provider says it’s resolved, I go and check.</h1>
+    <p class="sub">Two years inside PhonePe’s card and netbanking rails: acquirer allocation, routing, reconciliation and network launches for ₹500+ Cr TPV travel merchants. I trace a metric to its cause before I explain it.</p>
+    <div class="figs">
+      <div><b>₹8 Cr</b><span>saved a year by re-allocating acquiring banks and routing</span></div>
+      <div><b>+4 pp</b><span>travel payment success, from A/B-tested routes</span></div>
+      <div><b>₹15+ Cr</b><span>recovered by tracing reconciliation mismatches</span></div>
+      <div><b>95%</b><span>of payment traffic migrated across acquirers in 3 months</span></div>
+    </div>
+    <div class="cta"><a class="btn w" href="#phonepe">See the PhonePe work</a><a class="btn g" href="#lab">Run the investigation</a></div>
+  </div>
+  <div class="chartcard">
+    <h3>The headline recovered. The segment didn’t.</h3>
+    <p class="cap">Card acceptance rate, daily. Acquirer B closed the incident on 28 Sep.</p>
+    <div class="fig" id="heroFig"></div>
+    <div class="legend"><span><i style="background:var(--chart)"></i>All card payments</span><span><i style="background:var(--or)"></i>Acquirer B · Mastercard · 3DS challenge</span></div>
+    <p class="syn">Synthetic data, built to show the method. Worked through step by step below.</p>
+  </div>
+</div></header>
+
+<section class="band" id="fit"><div class="in rgrid">
+  <div class="sticky">
+    <h2>You listed what you ordered. Here’s the receipt.</h2>
+    <p class="lede">Every line of the job description, matched to something I have done and can talk through in detail. Figures are as stated on my CV.</p>
+    <div class="cta"><a class="btn o" href="Navya_Juneja_Resume.pdf">Download résumé</a></div>
+  </div>
+  <div class="receipt" id="receipt"></div>
+</div></section>
+
+<section class="band pp" id="phonepe"><div class="in">
+  <div class="pphead">
+    <div>
+      <h2 style="max-width:20ch">PhonePe, 2023–2025: the payments plumbing under ₹500+ Cr of travel TPV</h2>
+      <p class="lede">Operations Analyst, then Senior Operations Analyst – Product &amp; Payments, Bengaluru. I owned integrations, routing and onboarding for travel merchants including ixigo and MakeMyTrip, across Cards and NetBanking. The work talabat describes, measured in rupees.</p>
+    </div>
+    <div class="scope">
+      <div><b>₹20+ Cr</b><span>impact across routing and recovery</span></div>
+      <div><b>4 + 5</b><span>network launches · bank and PSP integrations</span></div>
+      <div><b>Weekly</b><span>routing calls from SQL on success rates, bank traffic and error codes</span></div>
+    </div>
+  </div>
+  <div class="cases" id="cases"></div>
+  <p class="ppnote">No PhonePe data is reproduced. Outcomes are as stated on my CV; the method notes describe how the work was done, not internal figures.</p>
+</div></section>
+
+<section class="band tint" id="lab"><div class="in">
+  <h2>An acquirer says the drop was issuer-side and is fixed. Is it?</h2>
+  <p class="lede">The kind of claim this role exists to test. Six weeks of synthetic card traffic across three acquirers, two schemes and two 3DS outcomes. Step through it the way I would, or pick any segment and look for yourself.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="labgrid">
+    <div class="panel" style="display:flex;flex-direction:column">
+      <div class="ctl"><label for="seg">Lower panel shows</label><select id="seg"></select></div>
+      <div class="fig" id="labFig" style="min-height:380px;margin-top:8px"></div>
+      <div class="legend"><span><i style="background:var(--chart)"></i>All card payments</span><span><i style="background:var(--or)"></i>Selected segment</span><span><i style="background:var(--or3);height:10px"></i>Incident window</span></div>
+    </div>
+    <div class="panel find" id="find" aria-live="polite"></div>
+  </div>
+  <p class="syn">All numbers in this section are generated in the page from stated assumptions. Acquirers are unnamed on purpose.</p>
+</div></section>
+
+<section class="band" id="talabat"><div class="in">
+  <h2>What I would do in my first 90 days at talabat</h2>
+  <p class="lede">Built from public information only: talabat runs in eight markets across the GCC, Egypt, Jordan and Iraq, and reported roughly USD 2.4–2.5 billion of GMV a quarter through 2025. These are hypotheses to test with your data, not findings.</p>
+  <div class="road" id="road"></div>
+
+  <div class="calc">
+    <div>
+      <h3 style="font-size:24px">What one point of acceptance is worth</h3>
+      <p class="lede" style="font-size:16px">Change the assumptions. The result is GMV kept because a card payment went through instead of failing and losing the order.</p>
+      <div class="inp" style="margin-top:18px">
+        <label for="c1">Annual GMV, USD billion <span>Sourced: about 9.5 for FY2025, from published quarterly results</span><div class="row"><input type="range" id="c1" min="2" max="15" step="0.5" value="9.5"><output id="o1"></output></div></label>
+        <label for="c2">Share of GMV paid by card online <span>Modelled: my assumption, cash and wallets make up the rest</span><div class="row"><input type="range" id="c2" min="30" max="95" step="5" value="65"><output id="o2"></output></div></label>
+        <label for="c3">Acceptance-rate gain, percentage points <span>Target</span><div class="row"><input type="range" id="c3" min="0.25" max="4" step="0.25" value="1"><output id="o3"></output></div></label>
+        <label for="c4">Declines never rescued by a retry or a switch to cash <span>Modelled</span><div class="row"><input type="range" id="c4" min="10" max="80" step="5" value="35"><output id="o4"></output></div></label>
+      </div>
+    </div>
+    <div class="res" aria-live="polite"><b id="r1"></b><p>of GMV kept a year</p><p class="sum" id="r2"></p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="domains"><div class="in">
+  <h2>The payments knowledge you asked for, and where I used it</h2>
+  <div class="dom" id="dom"></div>
+</div></section>
+
+<section class="band" id="more"><div class="in">
+  <h2>Since PhonePe: the same instincts, built into products and plans</h2>
+  <p class="lede">After PhonePe I ran product and pricing at Cogent Infotech, and at Masters’ Union I turned the acquirer and reconciliation problems I used to handle by hand into working tools.</p>
+  <div class="work" id="work"></div>
+  <h2 style="margin-top:64px">How I work</h2>
+  <div class="how" id="how"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="in">
+  <div class="fgrid">
+    <div>
+      <h2>I’d like to show you how I’d test the next “resolved”.</h2>
+      <p class="lede" style="color:#e3cbbd">Based in Gurgaon, India, and open to relocating. Available to start on notice.</p>
+      <div class="cta"><a class="btn o" href="mailto:navyajuneja1000@gmail.com?subject=talabat%20Fintech%20%E2%80%94%20Navya%20Juneja">Email me</a><a class="btn g" href="Navya_Juneja_Resume.pdf">Résumé (PDF)</a></div>
+    </div>
+    <div class="contact">
+      <div>Email <a href="mailto:navyajuneja1000@gmail.com">navyajuneja1000@gmail.com</a></div>
+      <div>Phone <a href="tel:+918556817288">+91 85568 17288</a></div>
+      <div>LinkedIn <a href="https://www.linkedin.com/in/junejanavya/">linkedin.com/in/junejanavya</a></div>
+    </div>
+  </div>
+  <p class="fine">An independent job application. Not affiliated with or endorsed by talabat, Delivery Hero or PhonePe. talabat facts come from its public results; the investigation uses synthetic data; PhonePe outcomes are as stated on my CV and no internal data is reproduced.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TICK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- receipt ---------- */
+const RECEIPT=[
+ ["What’s on your plate",[
+  ["Own payment performance analytics end to end","Made <em>weekly routing decisions</em> at PhonePe from SQL dashboards of success rates, bank traffic and error codes, for ₹500+ Cr TPV travel merchants."],
+  ["Validate claims from providers and product teams","Recovered <em>₹15+ Cr</em> by tracing reconciliation mismatches against what was settled, not what was reported. A/B-tested routes before moving traffic."],
+  ["Lead deep-dives and drive resolution cross-functionally","<em>+4 pp</em> travel payment success with Growth, Engineering, Success and Testing; settlement fixes with Finance and Recon."],
+  ["Execute projects from feasibility to rollout","<em>95%</em> of traffic migrated across acquirers in 3 months; <em>4</em> card-network launches taken to go-live."],
+  ["Evaluate opportunities against the fintech strategy","Re-allocated acquiring banks for <em>₹8 Cr</em> a year; since then, priced and sized new products and pitched growth plans to two CEOs."]]],
+ ["What did we order?",[
+  ["3+ years in strategy or operations, fintech required","~3 years: two at <em>PhonePe</em> payments (promoted to Senior Ops Analyst – Product &amp; Payments), then product and pricing at Cogent."],
+  ["Acquirers, issuer declines, 3DS, scheme rules, settlement","Acquirer allocation and migration, decline-code analysis, CVV-less and PAR tokenisation launches, Visa Direct and Mastercard MoneySend, reconciliation."],
+  ["SQL and advanced Excel, without an analytics team","SQL dashboards at PhonePe; driver-tree and unit-economics models; built an acquirer SLA system with 283 tests myself."],
+  ["Ownership, urgency, breaking big problems down","Mapped merchant go-live as a <em>10-stage workflow</em> and cut turnaround 53% (Cards) and 40% (NetBanking); 360 go-lives in one upload."],
+  ["Lead through influence","Banks, card networks and PSPs to go-live with no authority over any of them; 4 internal teams aligned for the H2H launch at Cogent."],
+  ["Naturally sceptical","Designed ReconOS to under-claim when a gateway file is ambiguous, and an acquirer SLA that stops billing banks for our own delays."]]]
+];
+$('#receipt').innerHTML=RECEIPT.map(([h,items])=>`<div class="rsec">${h}</div>`+items.map(([t,d])=>`<div class="ri"><span class="tick">${TICK}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')).join('')+
+ `<div class="total"><span>11 of 11 items</span><span>Delivered</span></div>`;
+
+/* ---------- PhonePe cases ---------- */
+const CASES=[
+ {n:"₹8 Cr",u:"saved a year · +4 pp payment success",w:"Senior Ops Analyst · 2024–25",t:"Acquiring-bank allocation and routing across Cards and NetBanking",
+  s:[["Signal","Success rates and cost differed by acquirer, card type and bank, but traffic allocation didn’t follow either."],["What I didn’t assume","That a blended success rate tells you which route is better. A route can win on average and lose on the merchant’s biggest card segment."],["What I checked","Success rate, bank traffic and error codes by acquirer in SQL, weekly; then A/B-tested route changes with Growth, Engineering, Success and Testing before committing."],["Result","₹8 Cr a year saved and travel payment success up 4 pp for ₹500+ Cr TPV merchants including ixigo and MakeMyTrip."]],
+  k:["Acquirer processing","Decline codes","A/B testing","SQL","CPO"]},
+ {n:"₹15+ Cr",u:"recovered",w:"With Finance and Recon",t:"Historical reconciliation: money that drifted rather than disappeared",
+  s:[["Signal","What was transacted and what was settled did not match, and nothing threw an error."],["What I didn’t assume","That a settlement report is right because it balances. Totals can tie out while individual transactions don’t."],["What I checked","Traced mismatches back to the transaction, classified them by cause, and coordinated settlement fixes with Finance and Recon."],["Result","₹15+ Cr recovered. The same discipline later became ReconOS."]],
+  k:["Settlement mechanics","Reconciliation","Finance partnering"]},
+ {n:"95%",u:"of traffic migrated in 3 months",w:"Payments · 2024–25",t:"Moving payment traffic across acquiring banks without merchants feeling it",
+  s:[["Signal","Scalable routing needed traffic on new acquiring partners, fast."],["What I didn’t assume","That a new acquirer performs in production the way it did in testing."],["What I checked","Phased the shifts in tranches and monitored success rates live at each step, ready to roll back."],["Result","95% of payment traffic moved across acquiring-bank partners in three months."]],
+  k:["Acquirer onboarding","Phased rollout","Guardrail metrics"]},
+ {n:"4",u:"card-network launches · 5+ bank and PSP integrations",w:"Integrations · 2023–25",t:"CVV-less payments, PAR API, Visa Direct and Mastercard MoneySend",
+  s:[["Signal","New card capabilities only go live when the network, the bank and the PSP all agree they are ready."],["What I didn’t assume","That a partner’s sign-off means the flow works end to end."],["What I checked","Owned requirements and UAT with partners, and coordinated go-live with the card networks."],["Result","Four network launches and 5+ bank and PSP integrations delivered."]],
+  k:["Scheme rules","Tokenisation (PAR)","Push payments","UAT"]},
+ {n:"53%",u:"faster Cards go-live · 40% NetBanking",w:"Ops Analyst · 2023–24",t:"Merchant go-live, from MID to live, as a 10-stage workflow",
+  s:[["Signal","Merchant go-live passed through many teams and slow handoffs, and nobody owned the whole."],["What I didn’t assume","That the delay sat with the bank because the bank was the last step."],["What I checked","Mapped every stage and handoff across stakeholder teams, removed the friction points, and wrote requirements for a bulk configuration tool."],["Result","Go-live turnaround cut 53% for Cards and 40% for NetBanking; 360 merchants live in one upload."]],
+  k:["Process design","Acquirer MIDs","Requirements"]}
+];
+$('#cases').innerHTML=CASES.map(c=>`<article class="case"><div class="num"><div><b>${c.n}</b><span>${c.u}</span></div><small>${c.w}</small></div><div class="body"><h3>${c.t}</h3><div class="steps">${c.s.map(([h,p])=>`<div><b>${h}</b><p>${p}</p></div>`).join('')}</div><div class="skills">${c.k.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');
+
+/* ---------- synthetic data ---------- */
+const DAYS=42,FIX=27,INC=17;
+const dates=[...Array(DAYS)].map((_,i)=>new Date(2026,8,1+i));
+const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const ACQ={A:.45,B:.35,C:.20},SCH={Visa:.6,Mastercard:.4},AUTH=['Frictionless','3DS challenge'];
+const SEGS=[];for(const a in ACQ)for(const s in SCH)for(const t of AUTH)SEGS.push({a,s,t,id:a+'|'+s+'|'+t});
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const chShare=d=>d>FIX?0.34:0.30;
+function shock(d,g){
+  if(g.a!=='B')return 0;
+  if(g.t==='3DS challenge'){
+    if(d>=INC&&d<FIX)return g.s==='Visa'?-.09:-.14;
+    if(d===FIX)return g.s==='Visa'?-.03:-.10;
+    if(d>FIX)return g.s==='Visa'?0:-.07;
+  }
+  if(g.s==='Mastercard'&&d>=INC&&d<FIX)return -.02;
+  return 0;
+}
+const rows=[];
+dates.forEach((dt,d)=>{
+  const dow=dt.getDay(),vol=140000*(dow===4||dow===5?1.12:1);
+  SEGS.forEach(g=>{
+    const sh=ACQ[g.a]*SCH[g.s]*(g.t==='3DS challenge'?chShare(d):1-chShare(d));
+    const base=(g.t==='3DS challenge'?.83:.945)+({A:0,B:-.004,C:-.012})[g.a]+(g.s==='Mastercard'?-.005:0)+(dow===5?-.003:0);
+    const ar=base+shock(d,g)+(rnd()-.5)*.008;
+    const att=Math.round(vol*sh);rows.push({d,g,att,app:att*ar});
+  });
+});
+function agg(f,d0,d1){let att=0,app=0;for(const r of rows)if(r.d>=d0&&r.d<=d1&&f(r.g)){att+=r.att;app+=r.app}return{att,app,ar:att?app/att:0}}
+const ALL=()=>true;
+const series=f=>dates.map((_,d)=>agg(f,d,d).ar);
+const W0=[0,INC-1],W1=[INC,FIX-1],W2=[FIX+1,DAYS-1];
+const pct=x=>(x*100).toFixed(1)+'%',pp=x=>Math.abs(x)<.0005?'0.0 pp':(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+' pp';
+const nf=x=>Math.round(x).toLocaleString('en-US');
+
+const SEGOPTS=[
+ ["B all","Acquirer B · all traffic",g=>g.a==='B'],
+ ["B|Mastercard|3DS challenge","Acquirer B · Mastercard · 3DS challenge",g=>g.id==='B|Mastercard|3DS challenge'],
+ ["B|Visa|3DS challenge","Acquirer B · Visa · 3DS challenge",g=>g.id==='B|Visa|3DS challenge'],
+ ["B|Mastercard|Frictionless","Acquirer B · Mastercard · frictionless",g=>g.id==='B|Mastercard|Frictionless'],
+ ["B|Visa|Frictionless","Acquirer B · Visa · frictionless",g=>g.id==='B|Visa|Frictionless'],
+ ["A all","Acquirer A · all traffic",g=>g.a==='A'],
+ ["C all","Acquirer C · all traffic",g=>g.a==='C'],
+ ["chal","All acquirers · 3DS challenge",g=>g.t==='3DS challenge'],
+ ["fric","All acquirers · frictionless",g=>g.t==='Frictionless']
+];
+const segF=k=>(SEGOPTS.find(o=>o[0]===k)||SEGOPTS[0])[2];
+const segN=k=>(SEGOPTS.find(o=>o[0]===k)||SEGOPTS[0])[1];
+const headline=series(ALL);
+
+/* ---------- chart ---------- */
+function chart(el,segKey,opts){
+  const draw=()=>{
+    const Wd=el.clientWidth,H=el.clientHeight,narrow=Wd<520;
+    const L=narrow?40:46,R=narrow?10:16,T=26,B=28,gap=30;
+    const ph=(H-T-B-gap)/2,x=d=>L+(Wd-L-R)*d/(DAYS-1);
+    const seg=series(segF(segKey));
+    const panel=(vals,y0,lo,hi,step,col,name)=>{
+      const y=v=>y0+ph*(1-(v-lo)/(hi-lo));let s='';
+      for(let v=lo;v<=hi+1e-9;v+=step)s+=`<line x1="${L}" x2="${Wd-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`;
+      s+=`<text class="lab" x="${L}" y="${y0-8}">${esc(name)}</text>`;
+      s+=`<path d="${vals.map((v,d)=>(d?'L':'M')+x(d).toFixed(1)+' '+y(Math.max(lo,Math.min(hi,v))).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"/>`;
+      return s;
+    };
+    const rng=v=>{const lo=Math.floor((Math.min(...v)-.01)*50)/50,hi=Math.ceil((Math.max(...v)+.005)*50)/50;return[lo,hi,(hi-lo)>.08?.04:.02]};
+    let s=`<rect x="${x(INC)-((Wd-L-R)/(DAYS-1))/2}" y="${T-6}" width="${x(FIX)-x(INC)}" height="${H-T-B+6}" fill="var(--or3)" opacity=".55"/>`;
+    s+=`<line x1="${x(FIX)}" x2="${x(FIX)}" y1="${T-6}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+    const [l1,h1,s1]=rng(headline),[l2,h2,s2]=rng(seg);
+    s+=panel(headline,T,l1,h1,s1,'var(--chart)','All card payments');
+    s+=panel(seg,T+ph+gap,l2,h2,s2,'var(--or)',narrow?segN(segKey).replace('Acquirer ','Acq. '):segN(segKey));
+    const ft=x(FIX)+6,anchorEnd=x(FIX)>Wd*.6;
+    s+=`<text class="lab" x="${anchorEnd?x(FIX)-6:ft}" y="${T+ph*.92}" text-anchor="${anchorEnd?'end':'start'}">“Resolved”, ${fmtD(dates[FIX])}</text>`;
+    const every=narrow?14:7;
+    dates.forEach((dt,d)=>{if(d%every===0)s+=`<text x="${x(d)}" y="${H-8}" text-anchor="${d?'middle':'start'}">${fmtD(dt)}</text>`});
+    if(opts&&opts.gapNote){const p2=agg(segF(segKey),W2[0],W2[1]).ar,p0=agg(segF(segKey),W0[0],W0[1]).ar;
+      s+=`<text class="lab" x="${Wd-R}" y="${H-B-10}" text-anchor="end" style="fill:var(--bad)">${pp(p2-p0)} vs before</text>`}
+    el.innerHTML=`<svg role="img" aria-label="Acceptance rate chart: all card payments and ${esc(segN(segKey))}">${s}</svg>`;
+  };
+  draw();return draw;
+}
+const heroFig=$('#heroFig');let heroDraw=chart(heroFig,'B|Mastercard|3DS challenge',{gapNote:true});
+const roH=new ResizeObserver(()=>heroDraw());roH.observe(heroFig);
+
+/* ---------- lab ---------- */
+const sel=$('#seg');sel.innerHTML=SEGOPTS.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');
+const labFig=$('#labFig');let labSeg='B all',labDraw=chart(labFig,labSeg);
+const roL=new ResizeObserver(()=>labDraw());roL.observe(labFig);
+const setSeg=k=>{labSeg=k;sel.value=k;labDraw=chart(labFig,k,{gapNote:k.indexOf('|')>0});};
+sel.addEventListener('change',()=>setSeg(sel.value));
+
+const H0=agg(ALL,...W0).ar,H1=agg(ALL,...W1).ar,H2=agg(ALL,...W2).ar;
+/* shift-share between baseline and post-fix */
+const T0=agg(ALL,...W0).att,T2=agg(ALL,...W2).att;
+const dec=SEGS.map(g=>{const f=x=>x.id===g.id;const a=agg(f,...W0),b=agg(f,...W2);const s0=a.att/T0,s2=b.att/T2;
+  return{g,mix:(s2-s0)*(a.ar-H0),rate:s2*(b.ar-a.ar),ar0:a.ar,ar2:b.ar}});
+const MIX=dec.reduce((t,r)=>t+r.mix,0),RATE=dec.reduce((t,r)=>t+r.rate,0);
+const top=[...dec].sort((p,q)=>Math.abs(q.mix+q.rate)-Math.abs(p.mix+p.rate));
+const mcB=agg(segF('B|Mastercard|3DS challenge'),...W0),mcB2=agg(segF('B|Mastercard|3DS challenge'),...W2);
+const lostDay=mcB2.att/(W2[1]-W2[0]+1)*(mcB.ar-mcB2.ar);
+const segName=g=>`${g.a} · ${g.s==='Mastercard'?'MC':'Visa'} · ${g.t==='3DS challenge'?'challenge':'frictionless'}`;
+
+const barRow=(name,v,max,col)=>{const w=Math.min(50,Math.abs(v)/max*50);return `<div class="br"><span>${esc(name)}</span><span class="tr"><i style="background:${col};${v<0?`right:50%;width:${w}%`:`left:50%;width:${w}%`}"></i><i style="left:50%;width:1px;background:var(--mute)"></i></span><span class="v">${pp(v)}</span></div>`};
+const CODES=[["51 · Insufficient funds","Issuer",6.0,6.1],["05 · Do not honour","Issuer",4.5,5.0],["3DS authentication failed / not completed","3DS",5.5,10.8],["14 / 54 · Invalid card or expired","Issuer",1.0,1.0],["59 · Suspected fraud","Issuer",0.8,0.9],["91 / 96 · Issuer or switch unavailable","Network/acquirer",0.2,1.2]];
+
+const STEPS=[
+ ["The claim",'B all',()=>`<p class="claim">Acquirer B: “The dip from 18 Sep was driven by issuer declines and has been resolved since 28 Sep.”</p>
+   <h3 style="margin-top:16px">The headline almost agrees</h3>
+   <table><tr><th>All card payments</th><th>Acceptance</th><th>vs before</th></tr>
+   <tr><td>Before, 1–17 Sep</td><td>${pct(H0)}</td><td></td></tr>
+   <tr><td>Incident, 18–27 Sep</td><td>${pct(H1)}</td><td class="neg">${pp(H1-H0)}</td></tr>
+   <tr><td>After “fix”, 29 Sep–12 Oct</td><td>${pct(H2)}</td><td class="neg">${pp(H2-H0)}</td></tr></table>
+   <p>The headline climbed back part of the way, so the ticket gets closed. But ${pp(H2-H0)} on a large card book is not noise, and “issuer-side” is a claim about cause that the headline can’t confirm. Next: is the remaining gap a change in traffic mix or a real fall in rate?</p>`],
+ ["Mix or rate?",'B all',()=>{const mx=Math.max(...top.slice(0,6).map(r=>Math.max(Math.abs(r.mix),Math.abs(r.rate))));
+   return `<h3>Split the gap before explaining it</h3>
+   <div class="bars">${barRow('Total change',H2-H0,Math.abs(H2-H0),'var(--ink)')}${barRow('Mix: more 3DS challenges',MIX,Math.abs(H2-H0),'var(--mute)')}${barRow('Rate: segments got worse',RATE,Math.abs(H2-H0),'var(--bad)')}</div>
+   <p>Challenge flows rose from 30% to 34% of traffic after 28 Sep, and challenges always approve less. That ${pp(MIX)} is mix: it hits every acquirer and it is nobody’s outage, so it should not be blamed on anyone. The other ${pp(RATE)} is a real fall in approval rates. Where?</p>
+   <div class="bars">${top.slice(0,4).map(r=>barRow(segName(r.g),r.rate,mx,r.rate<0?'var(--bad)':'var(--ok)')).join('')}</div>
+   <p>Rate effect by segment, largest first. One segment carries almost all of it.</p>`}],
+ ["Which segment",'B|Mastercard|3DS challenge',()=>`<h3>Visa recovered. Mastercard challenges didn’t.</h3>
+   <div class="scroll"><table><tr><th>Acquirer B</th><th>Before</th><th>Incident</th><th>After</th><th>Gap</th></tr>
+   ${SEGS.filter(g=>g.a==='B').map(g=>{const f=x=>x.id===g.id,a=agg(f,...W0).ar,b=agg(f,...W1).ar,c=agg(f,...W2).ar;return `<tr><td>${esc(segName(g).slice(4))}</td><td>${pct(a)}</td><td>${pct(b)}</td><td>${pct(c)}</td><td class="${c-a<-.01?'neg':'pos'}">${pp(c-a)}</td></tr>`}).join('')}
+   </table></div>
+   <p>If issuers were the cause, the same issuers would decline on Acquirers A and C too. They don’t: Mastercard challenges on A and C approved ${pct(agg(g=>g.a!=='B'&&g.s==='Mastercard'&&g.t==='3DS challenge',...W0).ar)} before and ${pct(agg(g=>g.a!=='B'&&g.s==='Mastercard'&&g.t==='3DS challenge',...W2).ar)} after. The fault follows the acquirer, not the issuer.</p>`],
+ ["Decline codes",'B|Mastercard|3DS challenge',()=>{const mx=11;
+   return `<h3>The declines that grew aren’t issuer decisions</h3>
+   <div class="scroll"><table><tr><th>Acq. B · MC · challenge, % of attempts</th><th>Before</th><th>After</th></tr>
+   ${CODES.map(([n,w,a,b])=>`<tr><td>${esc(n)} <span style="color:var(--mute)">(${w})</span></td><td>${a.toFixed(1)}</td><td class="${b-a>.6?'neg':''}">${b.toFixed(1)}</td></tr>`).join('')}</table></div>
+   <p>Insufficient funds and fraud declines, the codes issuers own, are flat. The growth is in 3DS authentications that fail or never complete, and in 91/96 “unavailable” responses. That points at the 3DS server or the acquirer’s connection to Mastercard’s directory server, not at cardholders’ banks.</p>
+   <p>The question to send back: the 3DS2 transStatus split (Y / N / U / R) for Mastercard before and after 18 Sep, and timestamps for the 91/96 responses.</p>`}],
+ ["Verdict",'B|Mastercard|3DS challenge',()=>`<div class="verdict bad">Not resolved. Partially fixed, and not on the issuer side.</div>
+   <p>Mastercard 3DS challenge payments on Acquirer B are still <b>${(Math.abs(mcB2.ar-mcB.ar)*100).toFixed(1)} pp</b> below baseline: about <b>${nf(lostDay)}</b> lost approvals a day in this sample, while the headline looks almost fine.</p>
+   <ol class="act">
+    <li>Reopen the incident with the evidence: segment table, decline-code shift, the control comparison on Acquirers A and C.</li>
+    <li>Until it’s fixed, route Mastercard traffic likely to be challenged to Acquirer A. Guardrails: cost per transaction and A’s own acceptance.</li>
+    <li>Agree a definition of “resolved”: five consecutive days within 0.5 pp of baseline for the affected segment, not the headline.</li>
+    <li>Add a segment-level alert so the next one is caught in a day, not a fortnight.</li>
+   </ol>`]
+];
+const tabs=$('#tabs'),find=$('#find');
+tabs.innerHTML=STEPS.map((s,i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="${i===0}">${i+1}. ${s[0]}</button>`).join('');
+const go=i=>{[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));setSeg(STEPS[i][1]);find.innerHTML=STEPS[i][2]()+(i<STEPS.length-1?`<div class="cta"><button class="btn o" id="nx">Next: ${STEPS[i+1][0]}</button></div>`:'');const n=$('#nx');if(n)n.onclick=()=>go(i+1)};
+[...tabs.children].forEach((b,i)=>b.onclick=()=>go(i));
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:-1)+STEPS.length)%STEPS.length;go(n);tabs.children[n].focus()}});
+go(0);
+
+/* ---------- 90 days ---------- */
+const ROAD=[
+ ["Weeks 1–4","Build my own baseline",["Acceptance by market, acquirer, scheme, BIN country, wallet and 3DS outcome, from raw transactions","Reconcile it to each acquirer’s own reports, and list every gap","Payment cost per order by market: MDR, scheme fees, FX, refunds and chargebacks"],"Output: one trusted view, and the discrepancies it surfaces"],
+ ["Weeks 5–8","Re-test what’s been declared fixed",["Every incident closed in the last two quarters, re-checked on pre and post windows with a control segment","Separate mix from rate in each acceptance or CPO movement","Check seasonality before blaming anyone: Ramadan, Eid, paydays, weekends"],"Output: which “resolved” items actually were, with the evidence"],
+ ["Weeks 9–12","Size two levers and start one",["Network tokens for stored cards (I launched PAR at PhonePe): acceptance and fraud upside","Acquirer failover and routing by segment, with cost and latency guardrails","Settlement and fee audit against contracted rates"],"Output: business cases with targets, guardrails and owners"]
+];
+$('#road').innerHTML=ROAD.map(([w,h,l,m])=>`<div><div class="wk">${w}</div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="m">${m}</p></div>`).join('');
+
+/* ---------- calculator ---------- */
+const ids=['c1','c2','c3','c4'];
+const calc=()=>{const g=+$('#c1').value,c=+$('#c2').value/100,d=+$('#c3').value,l=+$('#c4').value/100,ar=.9;
+  $('#o1').textContent='$'+g.toFixed(1)+'B';$('#o2').textContent=Math.round(c*100)+'%';$('#o3').textContent='+'+d.toFixed(2)+' pp';$('#o4').textContent=Math.round(l*100)+'%';
+  const att=g*1e3*c/ar,kept=att*d/100*l;
+  $('#r1').textContent='$'+(kept>=10?Math.round(kept):kept.toFixed(1))+'M';
+  $('#r2').textContent=`$${g.toFixed(1)}B × ${Math.round(c*100)}% card ÷ 90% current acceptance = $${(att/1e3).toFixed(2)}B attempted · × ${d.toFixed(2)} pp = $${(att*d/100).toFixed(1)}M more approved · × ${Math.round(l*100)}% not otherwise rescued = $${kept.toFixed(1)}M. The 90% starting acceptance is also an assumption.`};
+ids.forEach(i=>$('#'+i).addEventListener('input',calc));calc();
+
+/* ---------- domains ---------- */
+const DOM=[
+ ["Acquirer processing","<b>PhonePe:</b> acquiring-bank allocation, routing and a 95% traffic migration across acquirers. <b>Since:</b> an acquirer SLA dashboard and MID workflow for six acquirers."],
+ ["Issuer decline logic","<b>PhonePe:</b> weekly reads of success rates and error codes by bank to decide routing. I separate issuer decisions (51, 05, 59) from technical failures (91, 96)."],
+ ["3DS and tokenisation","<b>PhonePe:</b> launched CVV-less payments and the PAR API with card networks, where tokenised credentials change how a card is authenticated and approved."],
+ ["Scheme rules","<b>PhonePe:</b> took Visa Direct and Mastercard MoneySend push payments to go-live, which meant working to each network’s requirements and certification."],
+ ["Settlement mechanics","<b>PhonePe:</b> ₹15+ Cr recovered from historical reconciliation. <b>Since:</b> ReconOS traces every order from sale to bank across 6 gateways."],
+ ["SQL, Excel, BI","SQL dashboards at PhonePe; driver-tree and unit-economics models in Excel; event-sourced apps with tests I write myself. Certified in financial modelling."]
+];
+$('#dom').innerHTML=DOM.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* ---------- more work ---------- */
+const WORK=[
+ ["Live build · acquirer ops","99%","MID Procurement Automation","Event-sourced app for MID requests to six acquirers: reads bank replies, checks intake before it costs a bank cycle, and judges each bank on its slowest response round, not on days the request sat with us. 99% of replies processed automatically at 100% precision on a seeded dataset of 626 bank emails.","https://workflowmidprocurement.vercel.app/","Open the build"],
+ ["Live product · reconciliation","15+","ReconOS","Audits gateway and courier charges against agreed rate cards for Shopify D2C brands, across 6 gateways and 9 couriers, and drafts the claim email. Under-claims on purpose when a file is ambiguous: being right matters more than finding more.","https://www.reconos.in","Open reconos.in"],
+ ["PRD · payment routing","≥ 2 pp","RouteIQ","A dynamic routing engine specified as a PRD: success-rate target with four guardrails (cost per transaction, latency, merchant complaints) and six deliberate non-goals. Generalises the PhonePe routing work.","https://route-wise-ai-51.lovable.app","Open the prototype"],
+ ["Cogent Infotech · product & pricing","~65 → ~300","H2H career-prep launch","Moved a pay-after-placement product to upfront pricing after 60+ interviews and 15+ competitors, built three tiers ($499 / $899 / $1,300), and aligned four teams for launch. Sign-ups grew from ~65 to ~300 in two months by fixing the funnel.","",""],
+ ["Pitched to Perfora’s CEO","₹3 → ₹6 Cr","A monthly revenue plan built on fixing leaks","Driver tree from sessions to delivered orders, two randomised tests before more spend, and a gated roadmap where 70% of the growth comes from RTO, checkout and repeat purchase.","",""],
+ ["Placed 3rd · WOW! Momo","₹5.2 Cr","Commercial viability of a new category","Owned pricing, contribution for every SKU and a pilot-first market size, with five gates before a ₹29 L scale-up.","",""]
+];
+$('#work').innerHTML=WORK.map(([tag,n,t,p,u,l])=>`<div class="wk2"><span class="tag">${tag}</span><b class="n">${n}</b><h3>${t}</h3><p>${p}</p>${u?`<a href="${u}">${l} →</a>`:''}</div>`).join('');
+
+const HOW=[
+ ["“Resolved” is a claim until the segment says so","A headline can recover while the segment that broke stays broken. I define what fixed means before the fix ships."],
+ ["Split the change before explaining it","Mix or rate, which acquirer, which scheme, which 3DS outcome. Most wrong explanations are right about the total and wrong about the cause."],
+ ["Find a control","If issuers caused it, other acquirers would see it too. A comparison that should be unaffected settles most arguments faster than a meeting."],
+ ["Write it so a director can act on it","Finding, size, evidence, ask, owner. One page, with the data underneath for anyone who wants to check me."]
+];
+$('#how').innerHTML=HOW.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+</script>

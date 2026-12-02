@@ -15,3 +15,12 @@ Every figure is labelled Result, Built, Modelled, Target or Sourced. Pocket FM f
 Static site: open `index.html` or serve the folder (`python3 -m http.server`). Content lives in `assets/data.js`.
 
 Independent job-application portfolio. Not affiliated with or endorsed by Pocket FM or PhonePe. The logo mark is an original drawing.
+
+## talabat edition
+
+`talabat.html` is a separate one-page portfolio for talabat's fintech payments role. PhonePe is the lead section. It includes:
+- a receipt that maps each line of the job description to evidence
+- five PhonePe case files
+- an interactive acceptance-rate investigation built on synthetic data (it re-checks an acquirer's "resolved" claim)
+- a 90-day plan and a calculator for what one point of acceptance is worth
+It uses the same `assets/portrait.jpg` and résumé PDF. Open it at `/talabat.html` on the deployed site.
