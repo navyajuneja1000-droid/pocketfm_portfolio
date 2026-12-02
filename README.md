@@ -23,4 +23,4 @@ Independent job-application portfolio. Not affiliated with or endorsed by Pocket
 - five PhonePe case files
 - an interactive acceptance-rate investigation built on synthetic data (it re-checks an acquirer's "resolved" claim)
 - a 90-day plan and a calculator for what one point of acceptance is worth
-It uses the same `assets/portrait.jpg` and résumé PDF. Open it at `/talabat.html` on the deployed site.
+It uses `assets/portrait.jpg` and `Navya_Juneja_Resume_2026.pdf` (the current résumé, the same one the Comet portfolio uses). It is deployed on its own at https://talabat-portfolio-navya.vercel.app.
