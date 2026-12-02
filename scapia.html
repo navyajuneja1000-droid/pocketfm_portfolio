@@ -212,7 +212,7 @@ footer h2{font-size:clamp(34px,5vw,60px);max-width:16ch;margin-inline:auto}
 <nav aria-label="Sections"><div class="in">
   <a class="mark" href="#top">navya</a>
   <div class="links"><a class="hm" href="#results">Results</a><a href="#cases">Cases</a><a href="#prototype">Prototype</a><a class="hm" href="#fit">The fit</a><a class="hm" href="#plan">90 days</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="Navya_Juneja_Resume_Product.pdf">Get my résumé</a>
+  <a class="btn" href="Navya_Juneja_Scapia_Resume.pdf">Get my résumé</a>
 </div></nav>
 
 <header class="hero band" id="top">
@@ -275,7 +275,7 @@ footer h2{font-size:clamp(34px,5vw,60px);max-width:16ch;margin-inline:auto}
         <div class="tile t1"><b>₹15 Cr</b><span>recovered in processing leakages</span></div>
         <div class="tile t6"><b>₹8 Cr</b><span>projected annual savings found</span></div>
         <div class="tile t3"><b>95%+</b><span>card traffic to dedicated MIDs</span></div>
-        <div class="tile t4"><b>53%</b><span>faster Cards MID onboarding</span></div>
+        <div class="tile t4"><b>12 → 5–6</b><span>days to onboard a Cards MID</span></div>
         <div class="tile t5"><b>360</b><span>merchants per batch, not 25 min each</span></div>
       </div></div>
   </div>
@@ -361,7 +361,7 @@ footer h2{font-size:clamp(34px,5vw,60px);max-width:16ch;margin-inline:auto}
 <footer class="band center" id="contact"><div class="in">
   <h2>Let's take this <em class="s">somewhere</em></h2>
   <p class="lede" style="color:#cfcfcf">Based in Gurgaon. I worked in Bengaluru for two years at PhonePe and I'm happy to move back.</p>
-  <div class="cta" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px"><a class="btn" href="mailto:navyajuneja1000@gmail.com?subject=Product%20Manager%2C%20Travel%20at%20Scapia%20%2F%20Navya%20Juneja">Email me</a><a class="btn ghost" style="color:#fff" href="Navya_Juneja_Resume_Product.pdf">Résumé (PDF)</a></div>
+  <div class="cta" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px"><a class="btn" href="mailto:navyajuneja1000@gmail.com?subject=Product%20Manager%2C%20Travel%20at%20Scapia%20%2F%20Navya%20Juneja">Email me</a><a class="btn ghost" style="color:#fff" href="Navya_Juneja_Scapia_Resume.pdf">Résumé (PDF)</a></div>
   <div class="cgrid2">
     <div>Email<a href="mailto:navyajuneja1000@gmail.com">navyajuneja1000@gmail.com</a></div>
     <div>Phone<a href="tel:+918556817288">+91 85568 17288</a></div>
@@ -394,12 +394,12 @@ const CASES=[
   res:["Travel payment success ~78% → ~82%","Travel TPV up 13 to 15% a year, from better success rates, faster go-lives and routing","₹8 Cr in projected annual savings from merchant-level routing and payment cost work","₹15 Cr of processing leakages recovered through reconciliation and negotiation with bank partners"],
   scapia:"Scapia's booking step mixes coins, a card and a price that can change. I've spent two years on exactly where that step breaks, and I read decline and error codes before I guess."},
  {key:"tools",nm:"ops tools",sub:"PhonePe internal platforms: onboarding in batches",head:"Merchant go-live",small:"PhonePe · Operations Analyst · 2023 to 2024",
-  rows:[["Setup","25 to 30 min → batch",1],["Merchants per batch","360"],["Cards onboarding time","−53%"],["NetBanking onboarding","−40%"]],btn:"Salesforce · UAT · sign-off",
+  rows:[["Setup","25 to 30 min → batch",1],["Merchants per batch","360"],["Cards onboarding, days","12 → 5–6"],["NetBanking onboarding, days","15–16 → 8"]],btn:"Salesforce · UAT · sign-off",
   title:"Turning a 10-stage manual onboarding into a product",
-  kpis:[["360","merchants per batch"],["−53%","Cards MID onboarding time"],["−40%","NetBanking onboarding time"]],
+  kpis:[["360","merchants per batch"],["12 → 5–6","days, Cards MID onboarding"],["15–16 → 8","days, NetBanking onboarding"]],
   problem:"Every merchant took 25 to 30 minutes of manual setup, and MID onboarding passed through 10 stages and several teams, with no automatic tracking of SLA breaches.",
-  did:["Took bulk configuration from prototype to rollout","Digitised the 10-stage MID onboarding workflow on Salesforce","Defined Salesforce requirements, led UAT and got cross-team sign-off for automated SLA-breach tracking","Delivered 5+ bank and PSP integrations, owning partner requirements, UAT and go-live"],
-  res:["360-merchant batches replaced 25 to 30 minute one-by-one setups","MID onboarding time cut 53% for Cards and 40% for NetBanking","Mentored and trained analysts on payment workflows, routing and bank-partner onboarding"],
+  did:["Took bulk configuration from prototype to rollout","Digitised the 10-stage MID onboarding workflow on Salesforce","Defined Salesforce requirements, led UAT and got cross-team sign-off for automated SLA-breach tracking","Delivered 5 bank and PSP integrations, owning partner requirements, UAT and go-live"],
+  res:["360-merchant batches replaced 25 to 30 minute one-by-one setups","MID onboarding cut from 12 to 5–6 days for Cards and 15–16 to 8 days for NetBanking","Mentored and trained analysts on payment workflows, routing and bank-partner onboarding"],
   scapia:"Customer delight on a travel app depends on internal tools too: cancellations, refunds and FlexiFly cases. I've written requirements for ops users and got them through UAT."},
  {key:"builds",nm:"builds",sub:"ReconOS and MID Procurement, built myself",head:"Founder builds",small:"Founder & product lead · Sep 2026 to now",
   rows:[["ReconOS leakage checks","15+",1],["Gateways · couriers","6 · 9"],["MID automation","99%"],["Precision, synthetic test","100%"]],btn:"Live MVP · live prototype",
@@ -484,7 +484,7 @@ $('#big3').innerHTML=PLAN.map(([w,h,l],i)=>{const[a,b,c,art]=SCN[i];return `<div
 /* ---------- itinerary ---------- */
 const LEGS=[
  ["BLR","Bengaluru","Christ University","BBA (Hons) Finance, GPA 9.07/10. Dissertation on UPI adoption with 211 users.","2020 to 2023"],
- ["BLR","Bengaluru","PhonePe · Operations Analyst, Payments","Bulk configuration, Salesforce onboarding, SQL dashboards, 5+ integrations.","Jun 2023 to Jun 2024"],
+ ["BLR","Bengaluru","PhonePe · Operations Analyst, Payments","Bulk configuration, Salesforce onboarding, SQL dashboards, 5 integrations.","Jun 2023 to Jun 2024"],
  ["BLR","Bengaluru","PhonePe · Senior Operations Analyst, Product & Payments","Travel payment success ~78% → ~82%, ₹15 Cr recovered, ₹8 Cr savings identified.","Jul 2024 to Jun 2025"],
  ["REM","Remote","Cogent Infotech · Assistant Project Manager, Product Development","H2H from discovery to launch: ~$95K in 2 months.","Aug 2025 to Jun 2026"],
  ["GGN","Gurgaon","Masters' Union · PGP in Technology & Business Management","2 revenue-making ventures (₹7.3L combined), ReconOS, 3rd of 60+ teams at WOW! Momo.","2026 to 2027"],
