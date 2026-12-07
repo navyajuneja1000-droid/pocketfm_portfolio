@@ -67,11 +67,11 @@
   function home() {
     var feat = ["mid", "reconos", "h2h", "phonepe-analytics"].map(byId);
     return '<section class="hero"><div class="wrap hero-in">' +
-      '<div class="acct rise"><div class="hi"><img src="assets/portrait.jpg" alt="Portrait of Navya Juneja" width="58" height="58"><div><b>Hi, Airtel Digital team</b><span>' + esc(P.location) + "</span></div></div>" +
+      '<div class="acct hero-acct rise"><figure class="ph"><img src="assets/portrait.jpg" alt="Portrait of Navya Juneja" width="600" height="750"><figcaption><b>Navya Juneja</b><span>PM – AI/ML</span></figcaption></figure><div class="ht"><div class="hi"><div><b>Hi, Airtel Digital team</b><span>' + esc(P.location) + "</span></div></div>" +
       "<h1>Customer-first product, built and checked with data.</h1>" +
       '<p class="lede">I find the customer and business problem, turn it into requirements and a success metric, then prototype it with AI-assisted development and measure whether it works. ~3 years across consumer products, fintech and 0→1 builds.</p>' +
       '<div class="cta"><a class="btn white" href="#/work">See the work ' + ic("arrow") + '</a><a class="btn line-w" href="' + esc(P.cv) + '" download>' + ic("dl") + "Download CV</a></div>" +
-      '<div class="chips"><span>Product discovery</span><span>SQL & experimentation</span><span>AI-assisted prototyping</span><span>Human-in-the-loop automation</span></div></div>' +
+      '<div class="chips"><span>Product discovery</span><span>SQL & experimentation</span><span>AI-assisted prototyping</span><span>Human-in-the-loop automation</span></div></div></div>' +
       '<div class="card plan rise"><div class="plan-top"><div><div class="eyebrow">Your plan</div><h3 style="margin-top:8px">Product Manager – AI/ML</h3></div><span class="tag">Recommended</span></div>' +
       '<div class="price">~3 yrs <small>experience</small></div><ul>' +
       ["0→1 product from discovery to launch (H2H, ~$95K in 2 months)", "SQL-led RCA and split-traffic experiments at PhonePe scale", "2 live products built with AI-assisted development", "Automation judged on precision, with a person for the uncertain cases"].map(function (b) { return "<li>" + ic("check") + "<span>" + esc(b) + "</span></li>"; }).join("") +
@@ -205,7 +205,7 @@
   function li(r) { return '<div class="it"><span>' + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }
 
   function contact() {
-    return sec('<div class="crumbs"><a href="#/">Home</a> / Contact</div><div class="contact"><div class="acct"><div class="eyebrow" style="color:#fff;opacity:.85">Get in touch</div><h2 style="color:#fff;margin-top:10px;position:relative;z-index:1">Let\'s talk about the PM – AI/ML role.</h2><p class="lede" style="font-size:15px">I reply within a day. The CV is one page and matches every number on this site.</p><ul class="cl">' +
+    return sec('<div class="crumbs"><a href="#/">Home</a> / Contact</div><div class="contact"><div class="acct"><img class="cph" src="assets/portrait.jpg" alt="Portrait of Navya Juneja" width="600" height="750"><div class="eyebrow" style="color:#fff;opacity:.85">Get in touch</div><h2 style="color:#fff;margin-top:10px;position:relative;z-index:1">Let\'s talk about the PM – AI/ML role.</h2><p class="lede" style="font-size:15px">I reply within a day. The CV is one page and matches every number on this site.</p><ul class="cl">' +
       '<li><a href="mailto:' + esc(P.email) + '">' + ic("mail") + esc(P.email) + "</a></li>" +
       '<li><a href="' + esc(P.phoneHref) + '">' + ic("phone") + esc(P.phone) + "</a></li>" +
       '<li><a href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">' + ic("in") + esc(P.linkedinShort) + "</a></li>" +
