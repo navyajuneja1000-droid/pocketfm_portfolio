@@ -34,8 +34,8 @@
   function chrome() {
     $("#hdr").innerHTML = '<div class="wrap"><a class="brand" href="#/"><span class="mark" aria-hidden="true">nj</span><span>Navya Juneja<small>Product Manager – AI/ML · for Airtel Digital</small></span></a>' +
       '<nav class="nav" aria-label="Primary">' + NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</nav>" +
-      '<a class="btn" href="' + esc(P.cv) + '" download>' + ic("dl") + "Download CV</a>" +
-      '<a class="cvmini" href="' + esc(P.cv) + '" download>CV</a></div>';
+      '<a class="btn" href="' + esc(P.cv) + '" target="_blank" rel="noopener">' + ic("cv") + "Resume</a>" +
+      '<a class="cvmini" href="' + esc(P.cv) + '" target="_blank" rel="noopener">Resume</a></div>';
     $("#tabs").innerHTML = NAV.filter(function (n) { return n[2] !== "exp"; }).map(function (n) { return '<a href="' + n[0] + '">' + ic(n[2]) + "<span>" + n[1] + "</span></a>"; }).join("");
     $("#ftr").innerHTML = '<div class="wrap"><span>© 2026 Navya Juneja · An independent job-application portfolio. Not affiliated with or endorsed by Bharti Airtel or Airtel Digital. No Airtel logos or artwork are used.</span>' +
       '<span><a href="' + esc(P.portfolio) + '" target="_blank" rel="noopener">General portfolio</a> · <a href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:' + esc(P.email) + '">' + esc(P.email) + "</a></span></div>";
@@ -70,7 +70,7 @@
       '<div class="acct hero-acct rise"><figure class="ph"><img src="assets/portrait.jpg" alt="Portrait of Navya Juneja" width="600" height="750"><figcaption><b>Navya Juneja</b><span>PM – AI/ML</span></figcaption></figure><div class="ht"><div class="hi"><div><b>Hi, Airtel Digital team</b><span>' + esc(P.location) + "</span></div></div>" +
       "<h1>Customer-first product, built and checked with data.</h1>" +
       '<p class="lede">I find the customer and business problem, turn it into requirements and a success metric, then prototype it with AI-assisted development and measure whether it works. ~3 years across consumer products, fintech and 0→1 builds.</p>' +
-      '<div class="cta"><a class="btn white" href="#/work">See the work ' + ic("arrow") + '</a><a class="btn line-w" href="' + esc(P.cv) + '" download>' + ic("dl") + "Download CV</a></div>" +
+      '<div class="cta"><a class="btn white" href="#/work">See the work ' + ic("arrow") + '</a><a class="btn line-w" href="' + esc(P.cv) + '" target="_blank" rel="noopener">' + ic("cv") + "Resume</a></div>" +
       '<div class="chips"><span>Product discovery</span><span>SQL & experimentation</span><span>AI-assisted prototyping</span><span>Human-in-the-loop automation</span></div></div></div>' +
       '<div class="card plan rise"><div class="plan-top"><div><div class="eyebrow">Your plan</div><h3 style="margin-top:8px">Product Manager – AI/ML</h3></div><span class="tag">Recommended</span></div>' +
       '<div class="price">~3 yrs <small>experience</small></div><ul>' +
@@ -78,8 +78,8 @@
       '</ul><div class="val"><span>Notice: <b>Available</b></span><a href="#/contact"><b style="color:var(--red-2)">Get in touch →</b></a></div></div>' +
       "</div></section>" +
       sec('<nav class="qa" aria-label="Quick links">' +
-        [["#/work", "work", "Work"], ["#/lab", "lab", "AI Lab"], ["#/fit", "fit", "JD fit"], ["#/experience", "exp", "Experience"], [P.cv, "cv", "CV (PDF)"], ["#/contact", "mail", "Contact"]].map(function (q) {
-          return '<a href="' + esc(q[0]) + '"' + (q[1] === "cv" ? " download" : "") + "><i>" + ic(q[1]) + "</i>" + q[2] + "</a>"; }).join("") + "</nav>", "") +
+        [["#/work", "work", "Work"], ["#/lab", "lab", "AI Lab"], ["#/fit", "fit", "JD fit"], ["#/experience", "exp", "Experience"], [P.cv, "cv", "Resume"], ["#/contact", "mail", "Contact"]].map(function (q) {
+          return '<a href="' + esc(q[0]) + '"' + (q[1] === "cv" ? ' target="_blank" rel="noopener"' : "") + "><i>" + ic(q[1]) + "</i>" + q[2] + "</a>"; }).join("") + "</nav>", "") +
       sec(head("Usage", "What the numbers say", "Every figure is labelled: what happened, what I built, and what was measured on synthetic data.") + '<div class="grid g3">' + D.meters.map(meter).join("") + "</div>") +
       sec(head("Featured", "Built, shipped, measured", null, '<a class="more" href="#/work">All work →</a>') + '<div class="grid g4">' + feat.map(workCard).join("") + "</div>") +
       sec(head("How I work", "Discover → define → prioritise → build → evaluate") + '<div class="loop">' + D.loop.map(function (s) {
@@ -191,7 +191,7 @@
   }
 
   function experience() {
-    return sec('<div class="crumbs"><a href="#/">Home</a> / Experience</div>' + head("Experience", "~3 years, three roles", null, '<a class="btn" href="' + esc(P.cv) + '" download>' + ic("dl") + "Download CV</a>") +
+    return sec('<div class="crumbs"><a href="#/">Home</a> / Experience</div>' + head("Experience", "~3 years, three roles", null, '<a class="btn" href="' + esc(P.cv) + '" target="_blank" rel="noopener">' + ic("cv") + "Resume</a>") +
       '<div class="tl">' + D.roles.map(function (r) {
         return '<article class="card role rise"><div class="lg"><img src="' + esc(r.logo) + '" alt="' + esc(r.org) + ' logo"></div><div><h3>' + esc(r.org) + " · " + esc(r.role) + '</h3><div class="meta"><span>' + esc(r.when) + "</span><span>" + esc(r.where) + '</span><a href="#/case/' + r.c + '">Case study →</a></div>' + (r.line ? '<div class="line">' + esc(r.line) + "</div>" : "") +
           r.groups.map(function (g) { return "<h4>" + esc(g.h) + "</h4><ul>" + g.b.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"; }).join("") + "</div></article>"; }).join("") + "</div>") +
@@ -210,7 +210,7 @@
       '<li><a href="' + esc(P.phoneHref) + '">' + ic("phone") + esc(P.phone) + "</a></li>" +
       '<li><a href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">' + ic("in") + esc(P.linkedinShort) + "</a></li>" +
       '<li><a href="' + esc(P.portfolio) + '" target="_blank" rel="noopener">' + ic("globe") + "General portfolio</a></li>" +
-      '<li><a href="' + esc(P.cv) + '" download>' + ic("dl") + "Download CV (PDF, 1 page)</a></li></ul></div>" +
+      '<li><a href="' + esc(P.cv) + '" target="_blank" rel="noopener">' + ic("cv") + "Open resume (PDF, 1 page)</a></li></ul></div>" +
       '<form class="card" id="cform"><div><div class="eyebrow">Compose</div><h3 style="margin-top:8px">Draft an email</h3><p class="small">This opens your email app with the message filled in. Nothing is sent from this site.</p></div>' +
       '<div class="fld"><label for="cn">Your name</label><input id="cn" autocomplete="name" required></div>' +
       '<div class="fld"><label for="ct">What would you like?</label><select id="ct"><option>Schedule an interview for Product Manager – AI/ML</option><option>An intro call</option><option>A question about a case study</option></select></div>' +

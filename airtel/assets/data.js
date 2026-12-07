@@ -21,7 +21,7 @@ window.NJ = {
     linkedin: "https://www.linkedin.com/in/junejanavya/",
     linkedinShort: "linkedin.com/in/junejanavya",
     portfolio: "https://personalportfolio-lilac-tau.vercel.app/",
-    cv: "Navya_Juneja_CV_Airtel_PM_AIML.pdf"
+    cv: "Navya_Juneja_Airtel_PM.pdf"
   },
 
   labels: {
@@ -35,7 +35,7 @@ window.NJ = {
 
   /* ---------- home: usage meters ---------- */
   meters: [
-    { v: "78→82%", n: 82, l: "travel payment success after SQL-led RCA and offer-mapping fixes", p: "result", c: "phonepe-analytics", ring: "PhonePe" },
+    { v: "~78→82%", n: 82, l: "travel payment success after SQL-led RCA and offer-mapping fixes", p: "result", c: "phonepe-analytics", ring: "PhonePe" },
     { v: "99%", n: 99, l: "automation at 100% precision on 1,250 records from 626 bank emails", p: "synthetic", c: "mid", ring: "MID build" },
     { v: "4.6×", n: 100, l: "monthly sign-ups (65→300), grown organically", p: "result", c: "h2h", ring: "Cogent" },
     { v: "72→45%", n: 45, l: "sign-up drop-off after optimising the flow", p: "result", c: "h2h", ring: "Cogent" },
@@ -168,7 +168,7 @@ window.NJ = {
     { id: "phonepe-analytics", cat: "analytics", org: "PhonePe", tag: "Analytics & experimentation", when: "Jul 2024 – Jun 2025",
       name: "Travel payment success and routing experiments",
       kicker: "Senior Operations Analyst – Product & Payments",
-      head: { v: "78→82%", u: "travel payment success", p: "result" },
+      head: { v: "~78→82%", u: "travel payment success", p: "result" },
       hook: "Every failed payment is a customer who wanted to buy and couldn't.",
       problem: "Travel merchants saw too many payments fail, and the cause was hidden across acquirers, issuers, card networks, instruments and decline codes.",
       did: [
@@ -176,10 +176,10 @@ window.NJ = {
         "A/B tested payment routes on split traffic, validating the performance uplift against processing-cost trade-offs before scaling.",
         "Analysed payment performance in SQL across acquirers, issuers, card networks, instruments and decline codes."
       ],
-      landed: "Travel payment success rose from 78% to 82%, and the work contributed to 13–15% annual travel TPV growth through higher payment success, faster go-lives and routing optimisation.",
+      landed: "Travel payment success rose from ~78% to ~82%. Faster merchant go-lives and routing optimisation supported 13–15% annual travel TPV growth.",
       metrics: [
-        { v: "+4 pp", l: "travel payment success, 78% to 82%", p: "result" },
-        { v: "13–15%", l: "annual travel TPV growth contributed to", p: "result" }
+        { v: "+4 pp", l: "travel payment success, ~78% to ~82%", p: "result" },
+        { v: "13–15%", l: "annual travel TPV growth supported", p: "result" }
       ],
       eval: [
         ["Primary metric", "Payment success rate"],
@@ -214,16 +214,16 @@ window.NJ = {
       kicker: "Operations Analyst – Payments",
       head: { v: "360", u: "merchants per batch", p: "result" },
       hook: "Faster go-live is revenue that starts sooner.",
-      problem: "Merchant set-up took 25–30 minutes each, by hand, and MID onboarding took 12 days on Cards and 15–16 on NetBanking with no shared view of SLA breaches.",
+      problem: "Merchant set-up took 25–30 minutes each, by hand, and MID onboarding ran through a slow 10-stage workflow with no shared view of SLA breaches.",
       did: [
         "Took bulk configuration from prototype to rollout, replacing one-by-one set-ups with 360-merchant batches.",
         "Defined Salesforce product requirements, led UAT and secured cross-team sign-off for SLA breach tracking.",
         "Delivered 5 bank and PSP integrations, owning partner requirements, UAT and go-live coordination."
       ],
-      landed: "MID onboarding TAT cut from 12 to 5–6 days on Cards and from 15–16 to 8 days on NetBanking via Salesforce.",
+      landed: "MID onboarding TAT cut by 53% on Cards and 40% on NetBanking by digitising the 10-stage workflow on Salesforce.",
       metrics: [
-        { v: "12→5–6", l: "days, Cards onboarding TAT", p: "result" },
-        { v: "15–16→8", l: "days, NetBanking onboarding TAT", p: "result" },
+        { v: "53%", l: "faster Cards onboarding TAT", p: "result" },
+        { v: "40%", l: "faster NetBanking onboarding TAT", p: "result" },
         { v: "5", l: "bank and PSP integrations delivered", p: "result" }
       ],
       eval: [["Ownership", "Requirements, UAT and roll-out; Engineering owned the build"]],
@@ -303,7 +303,7 @@ window.NJ = {
       { k: "Customer research & empathy", s: 4, e: "60+ user interviews for H2H; 211-user UPI study", c: "h2h" },
       { k: "Competitive analysis", s: 4, e: "15+ competitor reviews behind the pricing pivot", c: "h2h" },
       { k: "Product discovery", s: 4, e: "Found ReconOS's problem from reconciliation work; MID from PhonePe ops", c: "reconos" },
-      { k: "Customer experience", s: 3, e: "Payment success 78→82%; sign-up drop-off 72→45%", c: "phonepe-analytics" } ] },
+      { k: "Customer experience", s: 3, e: "Payment success ~78→82%; sign-up drop-off 72→45%", c: "phonepe-analytics" } ] },
     { g: "Strategy & definition", items: [
       { k: "Roadmapping & MVP prioritisation", s: 4, e: "ReconOS MVP roadmap and scope trade-offs; 20 US states prioritised", c: "reconos" },
       { k: "Product requirements", s: 4, e: "Salesforce requirements, UAT, sign-off; MID PRD", c: "phonepe-workflow" },
@@ -349,12 +349,12 @@ window.NJ = {
     { org: "PhonePe", logo: "assets/logos/phonepe.svg", role: "Senior Operations Analyst – Product & Payments (Full-time)", when: "Jul '24 – Jun '25", where: "Bengaluru",
       line: "Drove data-led product optimisation, customer experience improvements and scalable payment initiatives", c: "phonepe-analytics",
       groups: [
-        { h: "Product Analytics & Experimentation", b: ["Improved travel payment success from 78% to 82% through SQL-led RCA and offer-mapping fixes", "A/B tested payment routes on split traffic, validating performance uplift and processing-cost trade-offs", "Contributed to 13–15% annual travel TPV growth via higher payment success, faster go-lives and routing optimisation"] },
-        { h: "Business Impact & Scalable Execution", b: ["Recovered ₹15 Cr in excess processing charges through historical MDR reconciliation and acquirer negotiations", "Identified ₹8 Cr in projected annual savings through acquirer MDR analysis and merchant-level routing optimisation", "Migrated 95%+ of card traffic to dedicated MIDs in ~5 months, coordinating acquirers and internal teams"] } ] },
+        { h: "Business Impact & Scalable Execution", b: ["Recovered ₹15 Cr in excess processing charges through historical MDR reconciliation and acquirer negotiations", "Identified ₹8 Cr in projected annual savings via acquirer MDR analysis and merchant-level routing optimisation", "Migrated 95%+ of card traffic to dedicated MIDs in ~5 months, coordinating acquirers and internal teams"] },
+        { h: "Product Analytics & Experimentation", b: ["Lifted travel payment success from ~78% to ~82% through SQL-led root cause analysis and offer-mapping fixes", "A/B tested payment routes on split traffic, validating performance uplift and processing-cost trade-offs", "Sped up merchant go-lives and optimised routing, supporting 13–15% annual travel TPV growth"] } ] },
     { org: "PhonePe", logo: "assets/logos/phonepe.svg", role: "Operations Analyst – Payments (Full-time)", when: "Jun '23 – Jun '24", where: "Bengaluru", c: "phonepe-workflow",
       groups: [
-        { h: "Product Requirements & Workflow Automation", b: ["Replaced 25–30 min setups with 360-merchant batches by taking bulk configuration from prototype to rollout", "Defined Salesforce product requirements, led UAT and secured cross-team sign-off for SLA breach tracking", "Cut MID onboarding TAT from 12 to 5–6 days (Cards) and 15–16 to 8 days (NetBanking) via Salesforce"] },
-        { h: "Data Analytics & Partner Integrations", b: ["Analysed payment performance using SQL across acquirers, issuers, card networks, instruments and decline codes", "Delivered 5 bank and PSP integrations, owning partner requirements, UAT and go-live coordination"] } ] }
+        { h: "Product Requirements & Workflow Automation", b: ["Replaced 25–30 min setups with 360-merchant batches by taking bulk configuration from prototype to rollout", "Defined Salesforce product requirements, led UAT and secured cross-team sign-off for SLA breach tracking", "Cut MID onboarding TAT by 53% (Cards) and 40% (NetBanking) by digitising the 10-stage workflow on Salesforce"] },
+        { h: "Data Analytics & Partner Integrations", b: ["Analysed payment performance in SQL across acquirers, issuers, card networks, instruments and decline codes", "Delivered 5 bank and PSP integrations, owning partner requirements, UAT and go-live coordination"] } ] }
   ],
 
   education: [

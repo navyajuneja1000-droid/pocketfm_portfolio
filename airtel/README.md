@@ -10,7 +10,7 @@ A portfolio site in an app-like style: red and white, card-first, with a mobile 
 
 Static site with vanilla JS and no build step. Serve this folder (`python3 -m http.server`). Content is in `assets/data.js`.
 
-CV: `Navya_Juneja_CV_Airtel_PM_AIML.pdf` / `.docx`. To rebuild it, edit `cv/content.py`, then run:
+Resume served by the site: `Navya_Juneja_Airtel_PM.pdf` (final version supplied by Navya). The generated draft and its source are in `cv/`. To rebuild the draft, edit `cv/content.py`, then run:
 
     cd cv && python3 build_cv.py && soffice --headless --convert-to pdf Navya_Juneja_CV_Airtel_PM_AIML.docx && python3 validate.py Navya_Juneja_CV_Airtel_PM_AIML.pdf
 
