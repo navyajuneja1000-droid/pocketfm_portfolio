@@ -123,7 +123,8 @@
     { h: "#/simulator/collections", t: "Collections queue", i: "flow", r: "collections" },
     { sec: "Account" },
     { h: "#/experience", t: "Experience ledger", i: "book", r: "experience" },
-    { h: "#/hire", t: "Sanction letter", i: "send", r: "hire" }
+    { h: "#/hire", t: "Sanction letter", i: "send", r: "hire" },
+    { h: "Navya_Juneja_Loans24_PM.pdf", t: "Résumé", i: "file", ext: true, s: "Opens the PDF" }
   ];
   function navLink(n) {
     if (n.ext) return '<li><a href="' + n.h + '" target="_blank" rel="noopener" title="' + esc(n.s) + ' (opens in a new tab)">' + I[n.i] + '<span>' + n.t + '<small class="nsub">' + esc(n.s) + '</small></span><i class="xi" aria-hidden="true">' + I.ext + '</i><span class="vh"> (opens in a new tab)</span></a></li>';
@@ -144,7 +145,7 @@
         if (n.sec) return '<li class="sec">' + n.sec + "</li>";
         return navLink(n);
       }).join("") + "</ul>" +
-      '<div class="side-foot"><a href="' + P.resume + '" download>Résumé (PDF)</a> · <a href="' + P.portfolio + '" target="_blank" rel="noopener">Main portfolio</a></div>';
+      '<div class="side-foot"><a href="' + P.resume + '" target="_blank" rel="noopener">Résumé (PDF)</a> · <a href="' + P.portfolio + '" target="_blank" rel="noopener">Main portfolio</a></div>';
     $("#top").innerHTML =
       '<a class="brand-m" href="#/" aria-label="Overview">' + mark(30) + "<b>Navya</b></a>" +
       '<div class="crumb" id="crumb"></div>' +
@@ -202,10 +203,10 @@
       '<div class="panel hero-main"><div class="who"><img src="assets/portrait.jpg" alt="Navya Juneja"><div><b>Navya Juneja</b><small>Product Manager · Lending · Gurgaon</small></div></div>' +
       '<p class="eyebrow">For Product Manager – Lending · Loans24 by CARS24</p>' +
       '<h1 class="h1">I turn messy, multi-party financial workflows into products that run on rules, data and AI.</h1>' +
-      '<p class="lede">Two years at PhonePe in the rails between a platform and many bank partners: allocation, partner integrations, onboarding workflows and reconciliation, for ₹500+ Cr TPV merchants. Then a 0→1 launch at Cogent, and two live builds: an event-sourced partner workflow and an AI-assisted recovery engine. Every number below says where it came from.</p>' +
-      '<div class="row"><a class="btn pri" href="#/fit">Why Loans24 ' + I.next + '</a><a class="btn" href="#/hire">' + I.send + ' Request an interview</a><a class="btn ghost" href="' + P.resume + '" download>' + I.file + " Résumé</a></div></div>" +
-      '<div class="panel balance"><div class="row" style="justify-content:space-between"><span class="eyebrow">Impact at PhonePe</span>' + statusChip("result") + '</div><div class="big">₹20+ Cr</div><p class="muted" style="font-size:13px">Savings and recoveries across two years, as stated on my CV.</p>' +
-      '<div class="split"><div><b>₹8 Cr</b><small>saved a year, routing</small></div><div><b>₹15+ Cr</b><small>recovered, reconciliation</small></div><div><b>₹500+ Cr</b><small>TPV of merchants I owned</small></div><div><b>+4 pp</b><small>travel payment success</small></div></div>' +
+      '<p class="lede">Two years at PhonePe in the rails between a platform and many bank partners: allocation, partner integrations, onboarding workflows and reconciliation, including payment integrations for 5+ lending partners such as Aditya Birla Capital and Piramal. Then a 0→1 launch at Cogent, and two live builds: an event-sourced partner workflow and an AI-assisted recovery engine. Every number below says where it came from.</p>' +
+      '<div class="row"><a class="btn pri" href="#/fit">Why Loans24 ' + I.next + '</a><a class="btn" href="#/hire">' + I.send + ' Request an interview</a><a class="btn ghost" href="' + P.resume + '" target="_blank" rel="noopener">' + I.file + " Résumé</a></div></div>" +
+      '<div class="panel balance"><div class="row" style="justify-content:space-between"><span class="eyebrow">Impact at PhonePe</span>' + statusChip("result") + '</div><div class="big">₹15 Cr</div><p class="muted" style="font-size:13px">Excess processing charges recovered through MDR reconciliation, as stated on my CV.</p>' +
+      '<div class="split"><div><b>5+</b><small>lending partners integrated</small></div><div><b>₹8 Cr</b><small>projected annual savings identified</small></div><div><b>95%+</b><small>card traffic to dedicated MIDs</small></div><div><b>~78 → ~82%</b><small>travel payment success</small></div></div>' +
       noteData() + "</div></section>" +
       fitStrip() +
       '<section aria-label="Headline results"><div class="kpis">' + D.kpis.map(function (k) {
@@ -222,8 +223,8 @@
   function vPhonePe() {
     var pp = D.cases.filter(function (c) { return c.group === "phonepe"; });
     var sr = D.ledger.filter(function (l) { return l.org === "PhonePe"; });
-    return '<section class="panel dhead" style="margin-bottom:16px"><div><span class="eyebrow">Jun 2023 – Jun 2025 · Bengaluru</span><h1>PhonePe: two years in the partner rails</h1><p class="hook">Operations Analyst – Payments, then Senior Operations Analyst – Product & Payments. I owned integrations, routing and onboarding for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip.</p><div class="meta">' +
-      D.stages.filter(function (s) { return pp.some(function (c) { return c.stages.indexOf(s.id) > -1; }); }).map(function (s) { return '<a class="tag" href="#/lifecycle/' + s.id + '">' + s.n + " " + esc(s.name) + "</a>"; }).join("") + '</div></div><div class="amtbox"><img src="assets/logos/phonepe.svg" alt="" width="48" height="48" style="margin-left:auto;border-radius:12px"><b>₹20+ Cr</b><small>impact, as stated on my CV</small></div></section>' +
+    return '<section class="panel dhead" style="margin-bottom:16px"><div><span class="eyebrow">Jun 2023 – Jun 2025 · Bengaluru</span><h1>PhonePe: two years in the partner rails</h1><p class="hook">Operations Analyst – Payments, then Senior Operations Analyst – Product & Payments. I owned payment infrastructure, partner implementations and routing across lending, fintech and enterprise merchants, including payment integrations for 5+ lending partners such as Aditya Birla Capital and Piramal.</p><div class="meta">' +
+      D.stages.filter(function (s) { return pp.some(function (c) { return c.stages.indexOf(s.id) > -1; }); }).map(function (s) { return '<a class="tag" href="#/lifecycle/' + s.id + '">' + s.n + " " + esc(s.name) + "</a>"; }).join("") + '</div></div><div class="amtbox"><img src="assets/logos/phonepe.svg" alt="" width="48" height="48" style="margin-left:auto;border-radius:12px"><b>5+</b><small>lending partners integrated, as on my CV</small></div></section>' +
       '<div class="kpis">' + D.kpis.map(function (k) { return '<a class="panel kpi" href="#/case/' + k.c + '"><span class="kt">' + chip(k.p) + '</span><span class="kv">' + esc(k.v) + '</span><span class="kl">' + esc(k.l) + "</span></a>"; }).join("") + "</div>" +
       '<section class="panel" style="margin-bottom:16px">' + panelHead("Roles", "Promoted after one year.") + '<ol class="ledger">' + sr.map(ledgerRow).join("") + "</ol></section>" +
       '<section class="panel" style="margin-bottom:16px">' + panelHead("Five workstreams", "Each opens to problem, what I did, where it landed, and what it means for lending.") + pp.map(function (c) {
@@ -360,7 +361,7 @@
       '<label class="toggle"><input type="checkbox" id="retry"' + (st.retry ? " checked" : "") + "> Cascade declines once to the next-best lender (approves at 40% of its usual rate, since declines are correlated)</label>" +
       '<div class="out"><div class="hl"><b id="oSR">–</b><small>blended approval rate</small></div><div><b id="oFee">–</b><small>average customer rate, disbursed loans</small></div><div><b id="oCap">–</b><small>cars financed</small></div><div><b id="oLost">–</b><small>applications not funded</small></div><div class="hl"><b id="oNet">–</b><small>platform earn a month</small></div><div><b id="oFeeAbs">–</b><small>amount disbursed</small></div></div>' +
       '<div class="verdict" id="verdict"></div>' +
-      '<div class="pb"><h3 style="font-size:15px;margin-bottom:8px">What is +x pp of approval worth?</h3>' + slider("up", "Uplift", st.uplift, 0.5, 10, 0.5, " pp") + '<div class="out" style="padding:10px 0 0"><div><b id="oUpM">–</b><small>more cars financed a month</small></div><div class="hl"><b id="oUpY">–</b><small>more disbursed a year</small></div></div><p class="note" style="margin-top:10px">' + I.info + '<span>For scale: at PhonePe, A/B tested allocation across bank partners lifted travel payment success by 4 pp and saved ₹8 Cr a year (Result, as on my CV). Everything else on this page is Modelled.</span></p></div></section></div>';
+      '<div class="pb"><h3 style="font-size:15px;margin-bottom:8px">What is +x pp of approval worth?</h3>' + slider("up", "Uplift", st.uplift, 0.5, 10, 0.5, " pp") + '<div class="out" style="padding:10px 0 0"><div><b id="oUpM">–</b><small>more cars financed a month</small></div><div class="hl"><b id="oUpY">–</b><small>more disbursed a year</small></div></div><p class="note" style="margin-top:10px">' + I.info + '<span>For scale: at PhonePe, A/B tested allocation across bank partners lifted travel payment success from ~78% to ~82%, and MDR analysis and routing identified ₹8 Cr in projected annual savings (Result, as on my CV). Everything else on this page is Modelled.</span></p></div></section></div>';
   }
   function slider(id, label, v, min, max, step, unit) {
     return '<div class="sl"><label for="' + id + '">' + label + '</label><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '" data-unit="' + unit + '"><output for="' + id + '" id="' + id + 'o">' + v + unit + "</output></div>";
@@ -504,7 +505,7 @@
       '<section class="panel" style="margin-bottom:16px"><ol class="ledger">' + D.ledger.map(ledgerRow).join("") + "</ol></section>" +
       '<div class="grid g2"><section class="panel">' + panelHead("How I work") + '<div class="habits">' + D.habits.map(function (h) { return "<div><b>" + esc(h[0]) + "</b><p>" + esc(h[1]) + "</p></div>"; }).join("") + "</div></section>" +
       '<section class="panel">' + panelHead("Skills") + '<dl class="kv" style="grid-template-columns:minmax(0,1fr)">' + D.skills.map(function (c) { return "<dt style=\"color:var(--ink);font-weight:800\">" + esc(c[0]) + "</dt><dd class=\"muted\" style=\"margin-bottom:8px\">" + esc(c[1]) + "</dd>"; }).join("") + "</dl></section>" +
-      '<section class="panel">' + panelHead("Certifications") + '<dl class="kv" style="grid-template-columns:minmax(0,1fr)">' + D.certs.map(function (c) { return "<dt style=\"color:var(--ink);font-weight:800\">" + esc(c[0]) + "</dt><dd class=\"muted\" style=\"margin-bottom:8px\">" + esc(c[1]) + "</dd>"; }).join("") + '</dl><div class="pb"><a class="btn" href="' + D.person.resume + '" download>' + I.file + " Download résumé (PDF)</a></div></section></div>";
+      '<section class="panel">' + panelHead("Certifications") + '<dl class="kv" style="grid-template-columns:minmax(0,1fr)">' + D.certs.map(function (c) { return "<dt style=\"color:var(--ink);font-weight:800\">" + esc(c[0]) + "</dt><dd class=\"muted\" style=\"margin-bottom:8px\">" + esc(c[1]) + "</dd>"; }).join("") + '</dl><div class="pb"><a class="btn" href="' + D.person.resume + '" target="_blank" rel="noopener">' + I.file + " Open résumé (PDF)</a></div></section></div>";
   }
 
   /* ---------- hire ---------- */
@@ -515,14 +516,14 @@
       '<div class="grid g2" style="align-items:start"><section class="panel report"><div class="rhead"><div><span class="eyebrow">Sanction NJ-2026-L24 · applicant</span><h2>Navya Juneja</h2><p class="muted" style="font-size:13.5px">' + esc(P.role) + "</p></div>" + statusChip("result") + '</div><div class="rlines">' +
       '<div class="rl"><span>Experience</span><b>PhonePe (partner rails), Jun 2023 – Jun 2025<br>Cogent Infotech (0→1 product), Aug 2025 – Jun 2026</b></div>' +
       '<div class="rl"><span>Live builds</span><b>MID Procurement · ReconOS</b></div>' +
-      '<div class="rl"><span>Impact at PhonePe</span><b>₹20+ Cr (as on CV)</b></div>' +
+      '<div class="rl"><span>At PhonePe</span><b>5+ lending partners integrated · ₹15 Cr recovered (as on CV)</b></div>' +
       '<div class="rl"><span>Roles</span><b>' + D.roles.map(esc).join("<br>") + "</b></div>" +
       '<div class="rl"><span>Location</span><b>' + esc(P.location) + "</b></div>" +
       '<div class="rl"><span>Email</span><b><a href="mailto:' + P.email + '">' + P.email + '</a> <button class="btn sm ghost" type="button" data-act="copy" data-v="' + P.email + '" aria-label="Copy email address">' + I.copy + "</button></b></div>" +
       '<div class="rl"><span>Phone</span><b><a href="' + P.phoneHref + '">' + P.phone + "</a></b></div>" +
       '<div class="rl"><span>LinkedIn</span><b><a href="' + P.linkedin + '" target="_blank" rel="noopener">' + P.linkedinShort + "</a></b></div>" +
       '<div class="rl"><span>Main portfolio</span><b><a href="' + P.portfolio + '" target="_blank" rel="noopener">' + host(P.portfolio) + "</a></b></div>" +
-      '<div class="rl"><span>Résumé</span><b><a href="' + P.resume + '" download>Navya_Juneja_Resume.pdf</a></b></div></div>' +
+      '<div class="rl"><span>Résumé</span><b><a href="' + P.resume + '" target="_blank" rel="noopener">Open résumé (PDF)</a></b></div></div>' +
       '<div class="qr"><img src="assets/qr-linkedin.svg" alt="QR code linking to Navya Juneja\'s LinkedIn profile"><p class="muted" style="font-size:13px">Scan for LinkedIn. Or call ' + P.phone + ".</p></div></section>" +
       '<section class="panel"><div class="ph"><div><h2>Request an interview</h2><p>Fills an email to ' + P.email + '.</p></div></div><form class="form" id="hireForm" novalidate>' +
       '<div class="two"><label>Your name<input name="name" autocomplete="name" placeholder="Your name"></label><label>Company<input name="company" autocomplete="organization" value="' + esc(company) + '" placeholder="Company"></label></div>' +
@@ -533,7 +534,7 @@
   }
 
   function vMenu() {
-    return '<div style="margin-bottom:16px"><p class="eyebrow">Menu</p><h1 class="h1">Everything in this console</h1></div><section class="panel"><ul class="snav" style="padding:10px">' + NAV.map(function (n) { return n.sec ? '<li class="sec">' + n.sec + "</li>" : navLink(n); }).join("") + '</ul><div class="pb row"><button class="btn" type="button" data-act="theme">' + themeIcon() + ' Switch theme</button><a class="btn" href="' + D.person.resume + '" download>' + I.file + " Résumé</a></div></section>";
+    return '<div style="margin-bottom:16px"><p class="eyebrow">Menu</p><h1 class="h1">Everything in this console</h1></div><section class="panel"><ul class="snav" style="padding:10px">' + NAV.map(function (n) { return n.sec ? '<li class="sec">' + n.sec + "</li>" : navLink(n); }).join("") + '</ul><div class="pb row"><button class="btn" type="button" data-act="theme">' + themeIcon() + ' Switch theme</button><a class="btn" href="' + D.person.resume + '" target="_blank" rel="noopener">' + I.file + " Résumé</a></div></section>";
   }
   function vNotFound() { return '<section class="panel"><div class="ph"><div><h2>Application declined: no such page</h2><p>That link doesn\'t lead anywhere.</p></div><a class="btn pri" href="#/">Back to overview</a></div></section>'; }
 

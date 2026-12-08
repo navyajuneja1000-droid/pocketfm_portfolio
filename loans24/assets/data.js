@@ -18,7 +18,7 @@ window.NJ = {
     phoneHref: "tel:+918556817288",
     linkedin: "https://www.linkedin.com/in/junejanavya/",
     linkedinShort: "linkedin.com/in/junejanavya",
-    resume: "Navya_Juneja_Resume.pdf",
+    resume: "Navya_Juneja_Loans24_PM.pdf",
     portfolio: "https://personalportfolio-lilac-tau.vercel.app/"
   },
 
@@ -32,19 +32,19 @@ window.NJ = {
 
   /* ---------- headline KPIs (overview tiles) ---------- */
   kpis: [
-    { v: "₹8 Cr", l: "saved a year by allocating volume across bank partners on cost and success", p: "result", c: "pp-routing", spark: [3,4,4,5,6,6,7,8] },
-    { v: "+4 pp", l: "travel payment success, from A/B tested routes across banks", p: "result", c: "pp-routing", spark: [2,2,3,3,4,5,5,6] },
-    { v: "₹15+ Cr", l: "recovered by tracing reconciliation mismatches with Finance", p: "result", c: "pp-recon", spark: [1,3,4,6,8,10,13,15] },
-    { v: "53% / 40%", l: "faster partner go-live (Cards / NetBanking) from a 10-stage workflow redesign", p: "result", c: "pp-golive", spark: [9,8,8,7,6,5,5,4] },
-    { v: "99.0%", l: "of partner (bank) replies auto-applied by an event-sourced workflow I built", p: "built", c: "mid", spark: [40,55,68,80,88,94,97,99] },
-    { v: "4.6×", l: "sign-ups in a 0→1 launch, by fixing the funnel rather than adding budget", p: "result", c: "h2h", spark: [1,1,2,2,3,4,5,6] }
+    { v: "5+", l: "lending partners integrated at PhonePe, incl. Aditya Birla Capital and Piramal", p: "result", c: "pp-launches", spark: [1,1,2,2,3,4,4,5] },
+    { v: "₹15 Cr", l: "excess processing charges recovered via MDR reconciliation and acquirer negotiations", p: "result", c: "pp-recon", spark: [1,3,4,6,8,10,13,15] },
+    { v: "₹8 Cr", l: "projected annual savings identified via acquirer MDR analysis and routing", p: "result", c: "pp-routing", spark: [3,4,4,5,6,6,7,8] },
+    { v: "53% / 40%", l: "faster MID onboarding (Cards / NetBanking) by digitising a 10-stage workflow", p: "result", c: "pp-golive", spark: [9,8,8,7,6,5,5,4] },
+    { v: "99%", l: "automation at 100% precision on partner replies, in synthetic testing of my LOS-like build", p: "built", c: "mid", spark: [40,55,68,80,88,94,97,99] },
+    { v: "4.6×", l: "monthly sign-ups (65 → 300) in a 0→1 launch, by fixing the journey", p: "result", c: "h2h", spark: [1,1,2,2,3,4,5,6] }
   ],
 
   /* ---------- the car-loan lifecycle ---------- */
   stages: [
     { id: "intent", n: "01", name: "Intent & application",
       what: "A buyer picks a car and is offered finance inside the buying journey. Most of the loss happens here, before a lender ever sees the file: a long form, a doubt about eligibility, a question nobody answers.",
-      mine: "At Cogent I took a 0→1 product from ~65 to ~300 sign-ups in two months by fixing the funnel: form drop-off from 72% to 45%, 18% of drop-offs won back by email, and a free first step that converted 8% to paid. Perfora was the same diagnosis on a D2C checkout.",
+      mine: "At Cogent I grew a 0→1 product's monthly sign-ups 4.6× (65 → 300) by optimising the journey: form drop-off cut from 72% to 45%, and a free résumé audit plus purchase flow that reached ~8% paid conversion. ~$95K gross bookings in 2 months. Perfora was the same diagnosis on a D2C checkout.",
       terms: ["dl", "dla"], cases: ["h2h", "perfora"] },
     { id: "kyc", n: "02", name: "KYC, documents & consent",
       what: "Identity, income and the car's papers are collected and checked. A missing or wrong document found late costs a whole lender cycle and, often, the customer.",
@@ -56,15 +56,15 @@ window.NJ = {
       terms: ["credit", "apr"], cases: ["routeiq", "reconos", "pp-routing"] },
     { id: "allocate", n: "04", name: "Lender allocation & partner APIs",
       what: "A marketplace NBFC sends each file to its own book, a partner bank or a co-lender. Which lender gets which file decides approval, the customer's rate, the platform's economics and the time to disbursal.",
-      mine: "At PhonePe I allocated travel merchants' volume across acquiring-bank partners on success and cost: ₹8 Cr a year saved, +4 pp success. I migrated 95% of traffic across bank partners in three months and owned requirements, UAT and go-live for 5+ bank and PSP integrations.",
+      mine: "At PhonePe I enabled payment integrations for 5+ lending partners, including Aditya Birla Capital and Piramal, via MIDs and routing, and delivered 5 bank/PSP integrations end to end. Acquirer MDR analysis and routing identified ₹8 Cr in projected annual savings; 95%+ of card traffic moved to dedicated MIDs in ~5 months.",
       terms: ["colend", "lsp"], cases: ["pp-routing", "pp-migration", "pp-launches"] },
     { id: "sanction", n: "05", name: "Sanction, KFS & disbursal",
       what: "The offer is fixed, the Key Fact Statement shown, the agreement signed, the car hypothecated and the money paid out. Each handoff between ops, credit, the lender and the dealer is a place for days to disappear.",
-      mine: "I mapped PhonePe's MID-to-live process as a 10-stage workflow with its handoffs, removed the friction points and cut go-live time by 53% (Cards) and 40% (NetBanking). A bulk configuration tool I specified put 360 merchants live in one upload. MID Procurement times every party separately, so a delay always has an owner.",
+      mine: "I digitised PhonePe's 10-stage Salesforce onboarding workflow and cut onboarding TAT by 53% (Cards) and 40% (NetBanking). Bulk configuration with maker-checker validation replaced 25–30 minute setups with 360-merchant batches, and ~1,000 requests ran on eligibility rules, SLAs and exception management. MID Procurement times every party separately, so a delay always has an owner.",
       terms: ["kfs", "cooling"], cases: ["pp-golive", "mid"] },
     { id: "repay", n: "06", name: "Repayment & reconciliation",
       what: "EMIs come in, partner and co-lender shares are split, and the books must agree with the bank. Mismatches don't throw errors. They drift.",
-      mine: "₹15+ Cr recovered at PhonePe by tracing historical reconciliation mismatches and coordinating settlement fixes with Finance. ReconOS automates the same expected-vs-actual check for D2C brands across 6 gateways and 9 couriers.",
+      mine: "₹15 Cr of excess processing charges recovered at PhonePe through historical MDR reconciliation and acquirer negotiations. ReconOS automates the same expected-vs-actual check for D2C brands across 6 gateways and 9 couriers.",
       terms: ["flows"], cases: ["pp-recon", "reconos"] },
     { id: "collect", n: "07", name: "Collections & recovery",
       what: "Overdue accounts are prioritised, contacted, visited and resolved, within RBI's conduct rules. The hard parts are deciding who to call first and getting a reliable outcome back from the field.",
@@ -120,91 +120,94 @@ window.NJ = {
      l24 = why it matters for lending at Loans24 (a hypothesis, not a finding) */
   cases: [
     /* ---- PhonePe ---- */
-    { id: "pp-routing", ref: "PP-01", seller: "phonepe", group: "phonepe", stages: ["allocate", "decide"],
-      name: "Partner allocation and routing across acquiring banks",
-      short: "Bank-partner allocation", when: "Jul 2024 – Jun 2025",
-      amt: { v: "₹8 Cr", u: "saved a year", p: "result" }, sub: "+4 pp travel payment success",
-      hook: "Which partner gets which transaction decides both whether it goes through and what it costs. Lender allocation is the same problem.",
-      l24: "A file sent to the wrong lender is a decline, a worse rate or a slow disbursal. I'd read lender allocation the way I read routing: approval, customer rate, platform economics and turnaround on one screen, A/B tested, reviewed weekly.",
+    { id: "pp-launches", ref: "PP-01", seller: "phonepe", group: "phonepe", stages: ["allocate", "kyc"],
+      name: "Lending-partner and bank integrations: MIDs, routing and go-live",
+      short: "Lending-partner integrations", when: "Jun 2023 – Jun 2025",
+      amt: { v: "5+", u: "lending partners integrated", p: "result" }, sub: "incl. Aditya Birla Capital and Piramal · 5 bank/PSP integrations",
+      hook: "Requirements, configuration, UAT and go-live with partners who each have their own systems, risk teams and calendar.",
+      l24: "Onboarding a bank or NBFC partner is an integration program: API contracts, eligibility rules, UAT, exception handling and a go-live date several organisations must hit together. I've run that for lenders, from the payments side.",
       summary: {
-        problem: "Travel merchants including ixigo and MakeMyTrip push ₹500+ Cr of TPV through card and netbanking rails. A poor allocation across bank partners costs fees on every payment and conversions on every failure.",
-        did: "Optimised acquiring-bank allocation and routing across Cards and NetBanking. A/B tested routes with Growth, Engineering, Success and Testing, and made weekly allocation calls from SQL dashboards of success rates, bank traffic and error codes.",
-        landed: "₹8 Cr saved a year, and a 4 pp lift in travel payment success."
+        problem: "Lending and fintech partners need payment rails that work on day one: the right MIDs, the right routing, and banks whose risk and compliance teams will approve them.",
+        did: "Enabled payment integrations for 5+ lending partners, including Aditya Birla Capital and Piramal, via MIDs and routing. Delivered 5 bank/PSP integrations, owning requirements, configuration, UAT and go-live coordination. Secured multi-MID coverage for CheQ after 2 acquirer rejections by working through bank risk and compliance reviews.",
+        landed: "5+ lending partners and 5 bank/PSP integrations live; CheQ covered across multiple MIDs after two rejections."
       },
       metrics: [
-        { v: "₹8 Cr", l: "saved annually", p: "result" },
-        { v: "+4 pp", l: "travel payment success from A/B tested routes", p: "result" },
-        { v: "₹500+ Cr", l: "TPV of the travel merchants I owned, incl. ixigo and MakeMyTrip", p: "result" },
-        { v: "Weekly", l: "allocation decisions from SQL dashboards of success, traffic and error codes", p: "result" }
+        { v: "5+", l: "lending partners integrated, incl. Aditya Birla Capital and Piramal", p: "result" },
+        { v: "5", l: "bank/PSP integrations: requirements, configuration, UAT, go-live", p: "result" },
+        { v: "2 → 0", l: "acquirer rejections turned into multi-MID coverage for CheQ via risk and compliance reviews", p: "result" },
+        { v: "4", l: "card-network launches coordinated: CVV-less, PAR API, Visa Direct, MoneySend", p: "result" }
       ],
-      details: [["Role", "Senior Operations Analyst – Product & Payments"], ["Where", "PhonePe · Bengaluru"], ["Partners", "Growth, Engineering, Success, Testing"], ["Data", "As stated on my CV. No internal data shown."]] },
+      details: [["Roles", "Operations Analyst → Senior Operations Analyst – Product & Payments"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV. No internal data shown."]] },
 
-    { id: "pp-recon", ref: "PP-02", seller: "phonepe", group: "phonepe", stages: ["repay", "collect"],
-      name: "Historical reconciliation recovery",
-      short: "Recon recovery", when: "Jul 2024 – Jun 2025",
-      amt: { v: "₹15+ Cr", u: "recovered", p: "result" }, sub: "with Finance and Recon",
-      hook: "The expensive failures don't throw errors. They drift.",
-      l24: "A lending book has the same drift: EMIs received vs posted, co-lender shares, partner payouts, dealer disbursals. Recovering money starts with knowing, per account, what should have happened.",
+    { id: "pp-routing", ref: "PP-02", seller: "phonepe", group: "phonepe", stages: ["allocate", "decide"],
+      name: "Acquirer allocation, MDR analysis and routing",
+      short: "Partner allocation", when: "Jul 2024 – Jun 2025",
+      amt: { v: "₹8 Cr", u: "projected annual savings identified", p: "result" }, sub: "travel success ~78% → ~82%",
+      hook: "Which partner gets which transaction decides both whether it goes through and what it costs. Lender allocation is the same problem.",
+      l24: "A file sent to the wrong lender is a decline, a worse rate or a slow disbursal. I'd read lender allocation the way I read routing: approval, customer rate, platform economics and turnaround on one screen, root-caused in SQL, tested, reviewed weekly.",
       summary: {
-        problem: "Mismatches between what was transacted and what settled don't raise an alarm. They sit in the books until someone traces them.",
-        did: "Traced historical reconciliation mismatches and coordinated settlement fixes with the Finance and Recon teams.",
-        landed: "₹15+ Cr recovered. It is also the reason ReconOS exists."
+        problem: "Across lending, fintech and enterprise merchants, a poor allocation across acquiring banks costs fees on every payment and conversions on every failure.",
+        did: "Analysed acquirer MDR and optimised merchant-level routing. For travel, ran SQL-led root-cause analysis on failures, fixed offer mapping and tested routes.",
+        landed: "₹8 Cr in projected annual savings identified, and travel payment success lifted from ~78% to ~82%."
       },
-      metrics: [{ v: "₹15+ Cr", l: "recovered", p: "result" }],
-      details: [["Teams", "Finance, Recon"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
+      metrics: [
+        { v: "₹8 Cr", l: "projected annual savings identified via acquirer MDR analysis and merchant-level routing", p: "result" },
+        { v: "~78% → ~82%", l: "travel payment success, via SQL-led RCA, offer-mapping fixes and routing tests", p: "result" }
+      ],
+      details: [["Role", "Senior Operations Analyst – Product & Payments"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV. No internal data shown."]] },
 
-    { id: "pp-migration", ref: "PP-03", seller: "phonepe", group: "phonepe", stages: ["allocate"],
-      name: "Traffic migration across bank partners",
-      short: "Partner migration", when: "Jul 2024 – Jun 2025",
-      amt: { v: "95%", u: "of traffic in 3 months", p: "result" }, sub: "across acquiring-bank partners",
+    { id: "pp-recon", ref: "PP-03", seller: "phonepe", group: "phonepe", stages: ["repay", "collect"],
+      name: "Historical MDR reconciliation and recovery",
+      short: "Recon recovery", when: "Jul 2024 – Jun 2025",
+      amt: { v: "₹15 Cr", u: "recovered", p: "result" }, sub: "excess processing charges",
+      hook: "The expensive failures don't throw errors. They drift.",
+      l24: "A lending book has the same drift: EMIs received vs posted, co-lender shares, partner payouts, dealer disbursals. Recovering money starts with knowing, per account, what should have happened, and then negotiating from evidence.",
+      summary: {
+        problem: "Processing charges above the agreed rate don't raise an alarm. They sit in the books until someone reconciles them against the contract.",
+        did: "Ran a historical MDR reconciliation to find excess processing charges, then negotiated the recovery with the acquirers.",
+        landed: "₹15 Cr recovered. It is also the reason ReconOS exists."
+      },
+      metrics: [{ v: "₹15 Cr", l: "excess processing charges recovered through MDR reconciliation and acquirer negotiations", p: "result" }],
+      details: [["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
+
+    { id: "pp-migration", ref: "PP-04", seller: "phonepe", group: "phonepe", stages: ["allocate"],
+      name: "Card traffic migration to dedicated MIDs",
+      short: "MID migration", when: "Jul 2024 – Jun 2025",
+      amt: { v: "95%+", u: "of card traffic in ~5 months", p: "result" }, sub: "to dedicated MIDs",
       hook: "A migration is won by phasing and monitoring, not by a launch date.",
       l24: "Moving a lender's share of files, onboarding a new co-lender or cutting over to a new LOS carries the same risk. Tranches, a guardrail metric per tranche, and a rollback rule.",
       summary: {
-        problem: "Moving payment traffic between bank partners puts merchant success rates at risk at every step.",
-        did: "Shifted traffic across acquiring-bank partners in phases, watching success rates as each tranche moved.",
-        landed: "95% of payment traffic migrated in three months, which made routing scalable."
+        problem: "Moving card traffic onto dedicated MIDs puts merchant success rates at risk at every step, and needs acquirers and internal teams moving together.",
+        did: "Migrated traffic in phases, coordinating acquirers and internal teams and watching success rates as each tranche moved.",
+        landed: "95%+ of card traffic moved to dedicated MIDs in about five months."
       },
-      metrics: [{ v: "95%", l: "of payment traffic migrated", p: "result" }, { v: "3 months", l: "end to end", p: "result" }],
+      metrics: [{ v: "95%+", l: "of card traffic migrated to dedicated MIDs", p: "result" }, { v: "~5 months", l: "end to end", p: "result" }],
       details: [["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
 
-    { id: "pp-golive", ref: "PP-04", seller: "phonepe", group: "phonepe", stages: ["sanction", "kyc"],
-      name: "10-stage onboarding workflow and bulk configuration tool",
-      short: "Go-live workflow", when: "Jun 2023 – Jun 2024",
-      amt: { v: "53%", u: "faster Cards go-live", p: "result" }, sub: "40% NetBanking · 360 go-lives in one upload",
+    { id: "pp-golive", ref: "PP-05", seller: "phonepe", group: "phonepe", stages: ["sanction", "kyc"],
+      name: "Digitised 10-stage onboarding workflow, bulk configuration and SLA governance",
+      short: "Onboarding workflow", when: "Jun 2023 – Jun 2024",
+      amt: { v: "53%", u: "faster Cards onboarding", p: "result" }, sub: "40% NetBanking · 360-merchant batches",
       hook: "Many teams, slow handoffs, one record at a time. Sound like loan ops?",
-      l24: "Application-to-disbursal is the same shape: ops, credit, the lender, the dealer, each a handoff. Mapping it stage by stage, with who holds the file at each step, is usually where the days come back.",
+      l24: "Application-to-disbursal is the same shape: eligibility rules, maker-checker, SLAs and exceptions across ops, credit, the lender and the dealer. Digitising it stage by stage, with who holds the file at each step, is where the days come back.",
       summary: {
-        problem: "Getting a merchant from MID to live involved many teams and slow handoffs, one merchant at a time.",
-        did: "Mapped MID-to-live onboarding as a 10-stage workflow with its handoffs across stakeholder teams, removed the friction points, and defined the requirements for a bulk configuration tool.",
-        landed: "Go-live turnaround cut by 53% for Cards and 40% for NetBanking, and 360 merchant go-lives in one upload."
+        problem: "MID onboarding ran across many teams with slow handoffs, one merchant at a time, with 25–30 minute manual setups and no shared view of SLAs.",
+        did: "Digitised the 10-stage Salesforce onboarding workflow, drove its requirements and UAT, and got cross-team sign-off for SLA tracking. Replaced manual setups with bulk configuration and maker-checker validations. Managed ~1,000 onboarding requests through bank eligibility rules, SLA governance and exception management.",
+        landed: "Onboarding TAT cut by 53% (Cards) and 40% (NetBanking); 25–30 minute setups replaced by 360-merchant batches."
       },
       metrics: [
-        { v: "53%", l: "cut in Cards go-live turnaround", p: "result" },
-        { v: "40%", l: "cut in NetBanking go-live turnaround", p: "result" },
-        { v: "10", l: "stages mapped, MID to live", p: "result" },
-        { v: "360", l: "merchant go-lives in one upload", p: "result" }
+        { v: "53%", l: "cut in Cards MID onboarding TAT", p: "result" },
+        { v: "40%", l: "cut in NetBanking MID onboarding TAT", p: "result" },
+        { v: "360", l: "merchants per batch, replacing 25–30 min setups, with maker-checker validation", p: "result" },
+        { v: "~1,000", l: "onboarding requests run on eligibility rules, SLAs and exception management", p: "result" }
       ],
-      details: [["Role", "Operations Analyst – Payments"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
-
-    { id: "pp-launches", ref: "PP-05", seller: "phonepe", group: "phonepe", stages: ["allocate"],
-      name: "Partner launches: card networks, banks and PSPs",
-      short: "Partner launches", when: "Jun 2023 – Jun 2025",
-      amt: { v: "5+", u: "bank & PSP integrations", p: "result" }, sub: "4 card-network launches",
-      hook: "Requirements, UAT and go-live with partners who each have their own systems and calendar.",
-      l24: "Onboarding a bank or NBFC partner is an integration program: API contracts, UAT, exception handling and a go-live date several organisations must hit together. I've run that, five times over.",
-      summary: {
-        problem: "New capabilities only work if the network, the banks and the PSPs go live together.",
-        did: "Owned requirements, UAT and go-live for 5+ bank and PSP integrations, and coordinated go-live with the card networks for four launches: CVV-less payments, PAR API, Visa Direct and MoneySend.",
-        landed: "5+ integrations live and four network launches shipped."
-      },
-      metrics: [{ v: "5+", l: "bank and PSP integrations, requirements to go-live", p: "result" }, { v: "4", l: "launches: CVV-less, PAR API, Visa Direct, MoneySend", p: "result" }],
-      details: [["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
+      details: [["Role", "Operations Analyst – Payments"], ["Where", "PhonePe · Bengaluru"], ["Tools", "Salesforce, SQL"], ["Data", "As stated on my CV."]] },
 
     /* ---- own builds ---- */
     { id: "mid", ref: "BLD-01", seller: "navya", group: "builds", stages: ["sanction", "kyc", "collect"],
       name: "MID Procurement: an event-sourced, multi-partner workflow platform",
       short: "MID Procurement", when: "Sep 2026 – present",
-      amt: { v: "99.0%", u: "partner replies auto-applied", p: "built" }, sub: "283 tests · synthetic data",
+      amt: { v: "99%", u: "automation, 100% precision", p: "built" }, sub: "283 tests · synthetic data",
       hook: "Four teams, six bank partners, and nobody could say where the weeks went. The closest thing I've built to an LOS.",
       l24: "Configurable states, intake rules, partner-specific files, parsed partner replies, SLA clocks per party and a full event log: that is most of what a loan origination system needs, at smaller scale. The same design answers 'where is this file, whose time is it, and what happened before'.",
       media: [
@@ -218,10 +221,10 @@ window.NJ = {
       summary: {
         problem: "A merchant can't go live until an acquiring bank issues a MID. Four parties (BD, onboarding, ops, the bank) touch every request across six or seven banks, and the tracker could show that a request was late but not whose time it was.",
         did: "An event-sourced web app that times each party separately, checks intake data before it costs a bank cycle, builds each bank's file, reads bank replies out of the inbox, and chases only what is actually late.",
-        landed: "99.0% of bank replies applied without a person, measured on a seeded synthetic dataset (360 merchants, 1,376 requests, 626 bank emails), not live traffic. No real MID has been procured through it."
+        landed: "99.0% of bank replies applied without a person, measured at 100% precision in synthetic testing on 1,250 records from 626 bank emails, not live traffic. No real MID has been procured through it."
       },
       metrics: [
-        { v: "99.0%", l: "of partner replies applied automatically, synthetic data", p: "built" },
+        { v: "99% / 100%", l: "automation / precision on partner replies, synthetic testing (1,250 records, 626 emails)", p: "built" },
         { v: "283", l: "tests, each a rule from the PRD", p: "built" },
         { v: "6", l: "bank partners on the synthetic panel, names invented", p: "built" },
         { v: "30–40%", l: "of requests that bounce for missing data in the process it models", p: "modelled" }
@@ -238,7 +241,7 @@ window.NJ = {
     { id: "reconos", ref: "BLD-02", seller: "navya", group: "builds", stages: ["repay", "collect", "decide", "kyc"],
       name: "ReconOS: an AI-assisted recovery engine for D2C brands",
       short: "ReconOS", when: "Oct 2026 – present",
-      amt: { v: "17", u: "leakage checks", p: "built" }, sub: "57 engine tests · live",
+      amt: { v: "15+", u: "configurable leakage checks", p: "built" }, sub: "57 engine tests · live",
       hook: "Traces every order from sale to bank, says which money is provably owed, and writes the claim.",
       l24: "Collections and recovery need the same two things: a ranked queue of what to act on, and an honest confidence level on each item. Claim vs Check is that split, and 'AI drafts, a human approves anything that reaches the customer' is how I'd keep an AI collections assistant compliant.",
       media: [{ type: "video", src: "assets/work/reconos-teaser.mp4", poster: "assets/work/reconos-teaser-poster.jpg", alt: "ReconOS, 30-second product teaser" }],
@@ -249,7 +252,7 @@ window.NJ = {
         landed: "Live at reconos.in in early access. No customers or recovered amounts yet, and the site says so. Plan: one free audit, then ₹999 a month."
       },
       metrics: [
-        { v: "17", l: "leakage checks in five families", p: "built" },
+        { v: "15+", l: "leakage checks on configurable rules", p: "built" },
         { v: "57", l: "engine tests: one fails if a planted leak is missed or a clean order is flagged", p: "built" },
         { v: "6 + 9", l: "gateways and couriers read by name (beta until real exports are added)", p: "built" }
       ],
@@ -271,7 +274,7 @@ window.NJ = {
       summary: {
         problem: "A partner that was right this morning can be wrong this afternoon. Static rules keep sending volume into a degraded path until a person notices, and by then the customers are lost.",
         did: "A PRD for an MVP decision engine: success and guardrail metrics, six deliberate non-goals, edge cases, and a working prototype.",
-        landed: "A specification and prototype, not a shipped product. It generalises the allocation work behind the ₹8 Cr a year at PhonePe."
+        landed: "A specification and prototype, not a shipped product. It generalises the allocation work behind the ₹8 Cr of projected annual savings identified at PhonePe."
       },
       metrics: [
         { v: "≥ 2 pp", l: "success rate improvement", p: "target" },
@@ -290,24 +293,25 @@ window.NJ = {
     { id: "h2h", ref: "BLD-04", seller: "cogent", group: "builds", stages: ["intent"],
       name: "H2H: a 0→1 product launch, fixed at the funnel",
       short: "H2H at Cogent", when: "Aug 2025 – Jun 2026",
-      amt: { v: "4.6×", u: "sign-ups in 2 months", p: "result" }, sub: "~65 → ~300 · form drop-off 72% → 45%",
+      amt: { v: "~$95K", u: "gross bookings in 2 months", p: "result" }, sub: "monthly sign-ups 4.6× (65 → 300)",
       hook: "A pricing pivot and a launch, grown by removing blockers in the journey rather than adding budget.",
       l24: "A car-loan journey loses people the same way: a long form, a step that feels risky, nobody following up. Find the blocker per stuck cohort, remove it, and win back the ones who left. That is the AI-native journeys brief.",
       summary: {
         problem: "US job seekers bought CV writers, LinkedIn optimisers and coaching separately and still got no callbacks. Pay after placement (an ISA) left revenue waiting on each customer's job search.",
-        did: "Drove the pivot to upfront pricing after 60+ customer interviews and benchmarking 15+ competitors. Defined MVP scope, requirements and customer journeys across Marketing, Sales, Delivery and Tech; mapped website flows with Engineering, adding CTAs and a free résumé audit as a no-risk first step; built 3-tier pricing ($499 / $899 / $1,300) tied to SLAs.",
-        landed: "Sign-ups grew from ~65 to ~300 in 2 months (4.6×): form drop-off cut from 72% to 45%, 18% of drop-offs recovered by email, 8% of 1,500+ sign-ups converted to paid. ~$110K in 2 months at 6x ROAS."
+        did: "Owned H2H from discovery to launch and iteration: the launch roadmap, pricing and packages, a pricing pivot and MVP priorities from 60+ user interviews and 15+ competitor reviews, MVP requirements and customer journeys for 2 personas, and a free résumé audit and purchase flow shipped with Engineering. Built a 0–100 rule-based scoring framework for LinkedIn audits.",
+        landed: "~$95K gross bookings in 2 months. Monthly sign-ups grew 4.6× (65 → 300) with form drop-off cut from 72% to 45%, ~8% paid conversion (120 of 1,580), and 90% on-time delivery across 130+ orders."
       },
       metrics: [
-        { v: "4.6×", l: "sign-ups, ~65 to ~300 in 2 months", p: "result" },
+        { v: "~$95K", l: "gross bookings in 2 months", p: "result" },
+        { v: "4.6×", l: "monthly sign-ups, 65 → 300", p: "result" },
         { v: "72% → 45%", l: "form drop-off", p: "result" },
-        { v: "18%", l: "of drop-offs recovered by email", p: "result" },
-        { v: "8%", l: "of 1,500+ sign-ups converted to paid via a free first step", p: "result" },
+                { v: "~8%", l: "paid conversion (120 of 1,580) via a free résumé audit and purchase flow", p: "result" },
+        { v: "90%", l: "on-time delivery across 130+ orders", p: "result" },
         { v: "60+", l: "customer interviews behind the pivot", p: "result" }
       ],
       sections: [
-        { h: "Blockers, not budget", list: ["The form: cut drop-off from 72% to 45%", "The leavers: followed up by email, 18% came back", "The risk: a free résumé audit as the first step, so trying cost nothing", "The price: three tiers named for where the buyer was stuck"] },
-        { h: "Aligning four teams", p: "Owned GTM planning, success metrics and funnel tracking across Marketing, Sales, Delivery and Tech, with SLAs written into the tiers so delivery could keep the promise sales made." }
+        { h: "Blockers, not budget", list: ["The form: cut drop-off from 72% to 45%", "The risk: a free résumé audit as the first step, so trying cost nothing", "The price: three tiers named for where the buyer was stuck"] },
+        { h: "Rules and SLAs, not heroics", p: "A 0–100 rule-based score (search fit, demand, executive appeal) made each LinkedIn audit consistent. SLAs, SOPs and hand-offs across 3 teams held on-time delivery at 90% across 130+ orders, with 4 cross-functional teams aligned on the MVP." }
       ],
       details: [["Role", "Assistant Project Manager – Product Development"], ["Where", "Cogent Infotech · Remote"]] },
 
@@ -353,7 +357,7 @@ window.NJ = {
     { id: "wowworld", ref: "RNG-02", seller: "mu", group: "beyond", stages: [],
       name: "WOW! World: WOW! Momo's next FMCG category, priced and sized",
       short: "WOW! World", when: "2026",
-      amt: { v: "3rd", u: "place, pitched to the CEO", p: "result" }, sub: "I owned pricing, unit economics, SOM",
+      amt: { v: "3rd", u: "of 60+ teams, pitched to the CEO", p: "result" }, sub: "I owned pricing, unit economics, SOM",
       hook: "A ₹10 sachet to try, an ₹89 carton to keep cooking.",
       media: [
         { type: "img", src: "assets/work/wow-pricing.jpg", alt: "Pricing slide: price ladder against the shelf" },
@@ -376,7 +380,7 @@ window.NJ = {
       summary: {
         problem: "Build an ethnic and lifestyle retail venture from nothing with a Masters' Union team, and make it pay inside three months.",
         did: "Led sourcing, sales and people; ran it on a weekly P&L tracking landed costs; opened corporate gifting through cold outreach and catalogues.",
-        landed: "₹6.94 L revenue from real customers at 13.1% gross margin and 10.1% EBT. Gifting brought 62%."
+        landed: "₹6.94 L revenue from real customers at 13.1% gross margin and 10.1% EBT. B2B corporate sales brought ~₹4 L."
       },
       metrics: [{ v: "62%", l: "of revenue from B2B gifting", p: "result" }, { v: "13.1%", l: "gross margin", p: "result" }],
       details: [["Team", "Masters' Union venture"]] },
@@ -417,7 +421,7 @@ window.NJ = {
     },
     loans24: {
       name: "Loans24 by CARS24", short: "Loans24",
-      line: "Loans24 is building car-loan journeys, a loan origination platform, lending partnerships and NBFC collections. I've spent my career in the rails between a customer, a platform and many bank partners, which is where all four live.",
+      line: "Loans24 is building car-loan journeys, a loan origination platform, lending partnerships and NBFC collections. At PhonePe I integrated 5+ lending partners, including Aditya Birla Capital and Piramal, whose lending arms are on Loans24's own partner list. I've spent my career in the rails between a customer, a platform and many partners, which is where all four areas live.",
       facts: [
         { t: "Cars24 Financial Services Pvt Ltd (CFSPL), a wholly owned subsidiary of Cars24 Services, is registered with the RBI as a Middle Layer, non-deposit-taking NBFC.", u: "https://www.loans24.co.in/about-us/" },
         { t: "Products: used car loans, loan against car, top-up loans, personal loans and credit cards; inventory finance is also listed.", u: "https://www.loans24.co.in/" },
@@ -433,7 +437,7 @@ window.NJ = {
         ["Intelligent decisioning", ["routeiq", "pp-routing"]]
       ],
       hyp: [
-        { h: "AI journeys: a reason code for every stuck application", w: "Treat each application as a state with a reason it is stuck (document missing, thin bureau file, income proof unclear, car valuation pending) and attach a next-best action to each. Run KYC, bureau and valuation checks in parallel, not one after another. At H2H, fixing the form and following up the leavers took drop-off from 72% to 45% and won back 18%." },
+        { h: "AI journeys: a reason code for every stuck application", w: "Treat each application as a state with a reason it is stuck (document missing, thin bureau file, income proof unclear, car valuation pending) and attach a next-best action to each. Run KYC, bureau and valuation checks in parallel, not one after another. At H2H, optimising the journey took form drop-off from 72% to 45% and grew monthly sign-ups 4.6×." },
         { h: "LOS: events, per-party clocks and rules as config", w: "The design of MID Procurement carries over: the unit of work is application × product × lender, every change is an event (so the audit trail is free), each party's time is measured separately, and partner-specific rules live in configuration, not code. Then 'where is this file and whose time is it' always has an answer." },
         { h: "Partnerships: allocate on the outcome, judge partners fairly", w: "Allocate each file on approval odds, the customer's rate, platform economics and turnaround together, and cascade declines to the next-best lender. Score each partner on its own response time (the slowest round), not total elapsed time, and validate intake before a file costs a lender cycle." },
         { h: "Collections: rank by what a contact changes", w: "Prioritise accounts by the cure a contact adds, not by how overdue or how large they are (the collections queue tool shows why). Capture field outcomes as structured codes, not free text. AI can draft and summarise the repayment context; a person approves anything that reaches the customer, and the borrower always knows who is authorised to contact them." }
@@ -451,29 +455,32 @@ window.NJ = {
   /* ---------- experience ledger ---------- */
   ledger: [
     { id: "mu", type: "Education", org: "Masters' Union", logo: "assets/logos/masters-union.svg",
-      title: "PGP in Technology & Business Management", when: "2026 – present", where: "Gurgaon", status: "Open",
+      title: "PGP in Technology & Business Management", when: "2026 – 2027", where: "Gurgaon", status: "Open",
       body: "Co-launched 2 revenue-generating ventures (₹7.3 L combined) and a live AI product.", cases: ["foundit", "wowworld", "perfora", "prolectro"] },
     { id: "cogent", type: "Work", org: "Cogent Infotech", logo: "assets/logos/cogent.svg",
       title: "Assistant Project Manager – Product Development", when: "Aug 2025 – Jun 2026", where: "Remote", status: "Closed",
-      body: "Drove the pivot from a long-cycle ISA product to H2H, an expert-led US career-prep program, and owned discovery, requirements, pricing and GTM.",
-      lines: [["~65 → ~300", "sign-ups in 2 months through funnel-led CTAs and a free first step"], ["60+", "customer interviews; 15+ competitors benchmarked"], ["3 tiers", "$499 / $899 / $1,300, tied to SLAs"], ["4 teams", "aligned for launch: Marketing, Sales, Delivery, Tech"]],
+      body: "Owned H2H, a 0→1 US career-prep product, from discovery to launch and iteration.",
+      lines: [["~$95K", "gross bookings in 2 months, owning the launch roadmap, pricing and packages"], ["4.6×", "monthly sign-ups (65 → 300); form drop-off cut from 72% to 45%"], ["~8%", "paid conversion (120 of 1,580) from a free résumé audit and purchase flow"], ["90%", "on-time delivery across 130+ orders via SLAs, SOPs and hand-offs across 3 teams"], ["60+ / 15+", "user interviews / competitor reviews behind the pricing pivot and MVP priorities"]],
       cases: ["h2h"] },
     { id: "phonepe-sr", type: "Work", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Senior Operations Analyst – Product & Payments", when: "Jul 2024 – Jun 2025", where: "Bengaluru", status: "Closed",
-      body: "Owned integrations, routing and onboarding for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip.",
-      lines: [["₹8 Cr", "saved a year: acquiring-bank allocation and routing, Cards and NetBanking"], ["+4 pp", "travel payment success from A/B tested routes"], ["₹15+ Cr", "recovered through historical reconciliation"], ["95%", "of traffic migrated across bank partners in 3 months"], ["4", "launches: CVV-less, PAR API, Visa Direct, MoneySend"]],
-      cases: ["pp-routing", "pp-recon", "pp-migration", "pp-launches"] },
+      body: "Owned payment infrastructure, partner implementations and routing across lending, fintech and enterprise merchants. Mentored and trained analysts on payment workflows, routing and bank-partner onboarding.",
+      lines: [["5+", "lending partners integrated, incl. Aditya Birla Capital and Piramal, via MIDs and routing"], ["₹15 Cr", "excess processing charges recovered via MDR reconciliation and acquirer negotiations"], ["₹8 Cr", "projected annual savings identified via acquirer MDR analysis and routing"], ["95%+", "of card traffic migrated to dedicated MIDs in ~5 months"], ["~78% → ~82%", "travel payment success via SQL-led RCA, offer-mapping fixes and routing tests"], ["CheQ", "multi-MID coverage secured after 2 acquirer rejections via risk and compliance reviews"]],
+      cases: ["pp-launches", "pp-routing", "pp-recon", "pp-migration"] },
     { id: "phonepe", type: "Work", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Operations Analyst – Payments", when: "Jun 2023 – Jun 2024", where: "Bengaluru", status: "Closed",
-      body: "Workflow design and process automation for merchant onboarding, bank integrations and go-live.",
-      lines: [["53% / 40%", "faster go-live, Cards / NetBanking, from a 10-stage MID-to-live map"], ["360", "go-lives in one upload via a bulk configuration tool"], ["5+", "bank and PSP integrations: requirements, UAT, go-live"], ["Weekly", "routing decisions from SQL dashboards"]],
+      body: "Workflow automation, platform execution, partner integrations and SLA governance.",
+      lines: [["53% / 40%", "cut in MID onboarding TAT (Cards / NetBanking) by digitising the 10-stage Salesforce workflow"], ["360", "merchants per batch via bulk configuration and maker-checker, replacing 25–30 min setups"], ["5", "bank/PSP integrations: requirements, configuration, UAT, go-live"], ["~1,000", "onboarding requests via eligibility rules, SLA governance and exception management"]],
       cases: ["pp-golive", "pp-launches"] },
     { id: "christ", type: "Education", org: "Christ University", logo: "assets/logos/christ.svg",
       title: "BBA (Hons), Finance · GPA 9.07/10", when: "2020 – 2023", where: "Bengaluru", status: "Closed",
-      body: "Dissertation on UPI adoption (211 users). Head of the theatre club; Student Council, Cultural Society and HR Club.", cases: ["upi"] },
+      body: "Dissertation on UPI adoption (211 users). Head, Live Illusion Productions (theatre club); Student Council, Cultural Society and HR Club.", cases: ["upi"] },
     { id: "school", type: "Education", org: "Saint Kabir Public School", logo: "assets/logos/school.svg",
-      title: "CBSE Class XII (Commerce) · 94.8%", when: "2018", where: "Chandigarh", status: "Closed",
-      body: "Outclass Team President." }
+      title: "CBSE Class XII (Commerce) · 94.8%", when: "2020", where: "Chandigarh", status: "Closed",
+      body: "Ranked in the top 5% of the batch. Outclass Team President." },
+    { id: "gurukul", type: "Education", org: "The Gurukul School", logo: "assets/logos/school.svg",
+      title: "CBSE Class X · 93.4%", when: "2018", where: "Panchkula", status: "Closed",
+      body: "Senior School Prefect." }
   ],
 
   certs: [
@@ -483,22 +490,22 @@ window.NJ = {
 
   skills: [
     ["Product", "0→1 builds, PRDs, roadmaps, funnel and conversion, A/B testing, north-star and guardrail metrics, user research, workflow design"],
-    ["Data", "SQL, Excel, cohort analysis, dashboards for weekly decisions"],
+    ["Data", "SQL-led RCA and experimentation, A/B testing, Excel, cohort analysis"],
     ["AI & build", "Claude Code, LLM and agent workflows, event-sourced apps, test suites that encode the PRD"],
-    ["Delivery", "Requirements, UAT and go-live with banks and partners; Jira; Figma"]
+    ["Delivery", "Requirements, UAT and go-live with banks and lending partners; Salesforce; Jira; stakeholder management"]
   ],
 
   habits: [
     ["Every delay has an owner", "If a file is late, the system should say whose time it is. Per-party clocks, not one elapsed number."],
     ["Confidence before automation", "Let AI act alone where the evidence is complete; send the rest to a person, with the reason. Claim vs Check."],
     ["Say what not to build", "Non-goals and guardrails are part of the spec, not a footnote."],
-    ["Phase it, watch it", "95% of traffic moved in three months by moving it in tranches and watching a guardrail at each step."]
+    ["Phase it, watch it", "95%+ of card traffic moved to dedicated MIDs in ~5 months by moving it in tranches and watching a guardrail at each step."]
   ],
 
   roles: ["Product Manager – AI-native customer journeys", "Product Manager – Core lending platform / LOS", "Product Manager – Lending partnerships", "Product Manager – NBFC collections"],
 
   faq: [
-    ["Have you worked inside a lender?", "Not yet, and I'd rather say so. My two years at PhonePe were in payments: allocation across bank partners, partner integrations and go-live, onboarding workflows and reconciliation. Those are the rails a lending platform runs on, and this site shows where each one maps."],
+    ["Have you worked inside a lender?", "Not yet, and I'd rather say so. My two years at PhonePe were on the payments side of lending: I enabled payment integrations for 5+ lending partners (including Aditya Birla Capital and Piramal), plus bank allocation, onboarding workflows and reconciliation. Those are the rails a lending platform runs on, and this site shows where each one maps."],
     ["Is any PhonePe data shown here?", "No. PhonePe figures are as stated on my CV. Transaction data and internal documents belong to PhonePe and are not reproduced."],
     ["What do Disbursed, Sanctioned, In-principle, Under review and Verified mean?", "They are the provenance of each number, written as loan statuses. Disbursed = Result (it happened). Sanctioned = Built (a working product). In-principle = Target (a success criterion). Under review = Modelled (my assumption). Verified = Sourced (external, linked)."],
     ["Where do the Loans24 facts come from?", "Loans24's own public pages (loans24.co.in and its About page), read in December 2026 and linked next to each fact. What I would do there is written as a hypothesis, not a finding, and uses no internal information."],
