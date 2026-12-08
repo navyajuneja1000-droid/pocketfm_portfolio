@@ -200,7 +200,7 @@
     var P = D.person;
     var main = D.cases.filter(function (c) { return c.group !== "beyond"; });
     return '<section class="hero">' +
-      '<div class="panel hero-main"><div class="who"><img src="assets/portrait.jpg" alt="Navya Juneja"><div><b>Navya Juneja</b><small>Product Manager · Lending · Gurgaon</small></div></div>' +
+      '<div class="panel hero-main"><div class="who"><img src="assets/portrait.jpg" alt="Portrait of Navya Juneja" width="132" height="165"><div><b>Navya Juneja</b><small>Product Manager · Lending · Gurgaon</small><span class="otw"><span class="live-dot"></span>Open to work · Loans24 PM, Lending</span></div></div>' +
       '<p class="eyebrow">For Product Manager – Lending · Loans24 by CARS24</p>' +
       '<h1 class="h1">I turn messy, multi-party financial workflows into products that run on rules, data and AI.</h1>' +
       '<p class="lede">Two years at PhonePe in the rails between a platform and many bank partners: allocation, partner integrations, onboarding workflows and reconciliation, including payment integrations for 5+ lending partners such as Aditya Birla Capital and Piramal. Then a 0→1 launch at Cogent, and two live builds: an event-sourced partner workflow and an AI-assisted recovery engine. Every number below says where it came from.</p>' +
@@ -513,7 +513,7 @@
     var P = D.person, f = fit(), caseId = (qs.match(/case=([a-z0-9-]+)/) || [])[1], c = CASE[caseId];
     var company = S.fit === "generic" ? "" : f.name;
     return '<div style="margin-bottom:16px"><p class="eyebrow">Sanction letter</p><h1 class="h1">Hire me: the terms, and the request</h1><p class="lede" style="margin-top:6px">Everything you need to reach me, and a form that writes the email for you. Nothing is sent from this page; your email app opens with the message filled in.</p></div>' +
-      '<div class="grid g2" style="align-items:start"><section class="panel report"><div class="rhead"><div><span class="eyebrow">Sanction NJ-2026-L24 · applicant</span><h2>Navya Juneja</h2><p class="muted" style="font-size:13.5px">' + esc(P.role) + "</p></div>" + statusChip("result") + '</div><div class="rlines">' +
+      '<div class="grid g2" style="align-items:start"><section class="panel report"><div class="rhead"><div><img class="rp" src="assets/portrait.jpg" alt="Portrait of Navya Juneja"><span class="eyebrow" style="display:block">Sanction NJ-2026-L24 · applicant</span><h2>Navya Juneja</h2><p class="muted" style="font-size:13.5px">' + esc(P.role) + "</p></div>" + statusChip("result") + '</div><div class="rlines">' +
       '<div class="rl"><span>Experience</span><b>PhonePe (partner rails), Jun 2023 – Jun 2025<br>Cogent Infotech (0→1 product), Aug 2025 – Jun 2026</b></div>' +
       '<div class="rl"><span>Live builds</span><b>MID Procurement · ReconOS</b></div>' +
       '<div class="rl"><span>At PhonePe</span><b>5+ lending partners integrated · ₹15 Cr recovered (as on CV)</b></div>' +
