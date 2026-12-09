@@ -5,7 +5,7 @@ window.NJ = {
   person: {
     email: "navyajuneja1000@gmail.com",
     linkedin: "https://www.linkedin.com/in/junejanavya/",
-    resume: "Navya_Juneja_Resume.pdf"
+    resume: "Navya_Juneja_Elevest_PM.pdf"
   },
 
   returns: [["4.6×", "monthly sign-ups", "65 → 300"], ["−27 pp", "form drop-off", "72% → 45%"], ["+4 pp", "payment success", "~78% → ~82%"]],
@@ -37,7 +37,7 @@ window.NJ = {
     { req: "At least 1–2 years on a B2C fintech app", st: "adj", ev: "2 years at PhonePe, on payments product and operations: payment success, routing and partner onboarding. That was the merchant and partner side, not the consumer app’s PM seat.", c: "checkout" },
     { req: "Experience in investing, broking or lending products", st: "adj", ev: "Lending: payment integrations for 5+ lending partners incl. Aditya Birla Capital and Piramal. Investing: BBA (Hons) Finance (GPA 9.07) and financial modelling; no investing product shipped yet.", c: "partners" },
     { req: "Strong grasp of mobile UX, onboarding funnels and growth metrics", st: "yes", ev: "Cut form drop-off 72% → 45% and grew sign-ups 4.6×; lifted payment success ~78% → ~82%; researched trust and usability as adoption drivers (211 users).", c: "h2h" },
-    { req: "Hands-on experience with Mixpanel, CleverTap or GA4", st: "ramp", ev: "Funnel analysis and A/B tests done in SQL in production. Not yet used these tools in production; my tracking plan for them is in the section above.", c: null, link: "#tracking" },
+    { req: "Hands-on experience with Mixpanel, CleverTap or GA4", st: "adj", ev: "Google Analytics (GA4) certified in 2026: user behaviour analysis, conversion tracking and reporting. Funnel analysis and A/B tests done in SQL in production. Not yet used Mixpanel or CleverTap; my tracking plan for all three is in the section above.", c: null, link: "#tracking" },
     { req: "Good understanding of APIs, integrations and PRD writing", st: "yes", ev: "5 bank/PSP integrations end to end (requirements, configuration, UAT, go-live); PRDs for RouteIQ and MID Procurement; built two live products with rules engines and audit trails.", c: "mid" }
   ],
 
@@ -92,8 +92,8 @@ window.NJ = {
       big: "+4 pp", unit: "payment success", p: "res",
       hook: "A failed payment at the last step is the most expensive drop-off in any funnel.",
       problem: "High-intent travel checkouts were failing at payment. Poor allocation across banks also cost fees on every success.",
-      did: ["Ran SQL-led root-cause analysis on failures by bank, method and error code", "Fixed offer mapping and ran routing tests", "Analysed acquirer MDR and optimised merchant-level routing", "Migrated 95%+ of card traffic to dedicated MIDs in ~5 months, coordinating acquirers and internal teams"],
-      metrics: [["~78% → ~82%", "travel payment success", "res"], ["₹8 Cr", "projected annual savings identified", "res"], ["95%+", "card traffic to dedicated MIDs in ~5 months", "res"]],
+      did: ["Ran SQL-led root-cause analysis on failures by bank, method and error code", "Fixed offer mapping and A/B tested payment routes on split traffic, weighing success rate against processing cost", "Analysed acquirer MDR and optimised merchant-level routing", "Migrated 95%+ of card traffic to dedicated MIDs in ~5 months, coordinating acquirers and internal teams"],
+      metrics: [["~78% → ~82%", "travel payment success", "res"], ["13–15%", "annual travel TPV growth supported", "res"], ["₹8 Cr", "projected annual savings identified", "res"], ["95%+", "card traffic to dedicated MIDs in ~5 months", "res"]],
       fit: "Lumpsum investments, bond purchases and UPI AutoPay mandates all fail in bank-specific ways. A weekly read of success by bank, UPI app and error code is cheap and moves activation directly." },
 
     { id: "partners", icon: "link", cats: ["pay", "build"], org: "PhonePe", when: "Jun 2023 – Jun 2025",
@@ -219,7 +219,7 @@ window.NJ = {
   faq: [
     ["Why Elevest?", "Because the B2C launch is the hard, interesting part: taking a platform that already works for 8,000+ partners and making it work for someone opening an investing app for the first time. Onboarding, KYC and the first transaction are exactly where I’ve done my best work."],
     ["Have you been the PM on a consumer fintech app?", "Not as the app’s PM, and I’d rather say so. At PhonePe I worked on payments product and operations (success rates, routing, partner onboarding). My B2C PM work is H2H, where I owned the funnel end to end."],
-    ["Have you used Mixpanel, CleverTap or GA4?", "Not in production yet. I’ve done funnel analysis and A/B tests in SQL. The tracking plan on this page is how I’d spec events for those tools, and I expect to be fluent in whichever one you use within my first weeks."],
+    ["Have you used Mixpanel, CleverTap or GA4?", "I’m Google Analytics (GA4) certified, and I’ve done funnel analysis and A/B tests in SQL in production. I haven’t used Mixpanel or CleverTap yet. The tracking plan on this page is how I’d spec events for those tools, and I expect to be fluent in whichever one you use within my first weeks."],
     ["Is the funnel lab Elevest’s data?", "No. The baselines and uplifts are my assumptions, labelled Modelled. It shows how I’d reason about the funnel and size an experiment, not what Elevest’s numbers are."],
     ["Where are you based?", "Gurugram."]
   ]
