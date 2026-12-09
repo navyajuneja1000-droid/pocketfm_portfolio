@@ -6,7 +6,7 @@ window.NJ = {
     email: "navyajuneja1000@gmail.com",
     phone: "+91 85568 17288",
     linkedin: "https://www.linkedin.com/in/junejanavya/",
-    resume: "Navya_Juneja_Resume.pdf"
+    resume: "Navya_Juneja_Pronto_PM.pdf"
   },
 
   marquee: ["PhonePe", "Cogent Infotech", "Masters' Union", "Christ University", "Aditya Birla Capital · lending partner", "Piramal · lending partner", "CheQ · merchant", "ReconOS · live MVP", "MID Procurement · live build", "Found It · venture"],
@@ -55,8 +55,8 @@ window.NJ = {
       price: "+4 pp", unit: "payment success (~78% → ~82%)", p: "res",
       hook: "A booking that fails at payment is a home that calls someone else.",
       problem: "Payment failures on high-intent travel checkouts lose the sale at the last step; poor allocation across banks costs fees on every success.",
-      did: ["Ran SQL-led root-cause analysis on failures by bank, method and error code", "Fixed offer mapping and ran routing tests", "Analysed acquirer MDR and optimised merchant-level routing", "Migrated 95%+ of card traffic to dedicated MIDs in ~5 months, coordinating acquirers and internal teams"],
-      metrics: [["~78% → ~82%", "travel payment success", "res"], ["₹8 Cr", "projected annual savings identified", "res"], ["95%+", "card traffic to dedicated MIDs in ~5 months", "res"]],
+      did: ["Ran SQL-led root-cause analysis on failures by bank, method and error code", "Fixed offer mapping and A/B tested payment routes on split traffic, weighing success rate against processing cost", "Analysed acquirer MDR and optimised merchant-level routing", "Migrated 95%+ of card traffic to dedicated MIDs in ~5 months, coordinating acquirers and internal teams"],
+      metrics: [["~78% → ~82%", "travel payment success", "res"], ["13–15%", "annual travel TPV growth supported", "res"], ["₹8 Cr", "projected annual savings identified", "res"], ["95%+", "card traffic to dedicated MIDs in ~5 months", "res"]],
       pronto: "Instant bookings are paid in seconds, often by UPI. Failure rate by bank and method, and a retry that keeps the slot, is cheap to build and protects the 15-minute promise." },
 
     { id: "recon", icon: "search", cats: ["pay", "ops"], org: "PhonePe", when: "Jul 2024 – Jun 2025",
