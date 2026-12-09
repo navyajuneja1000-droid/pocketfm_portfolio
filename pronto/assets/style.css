@@ -65,9 +65,9 @@ kbd{font-family:var(--m);font-size:11px;background:var(--alt);border:1px solid v
 .chip{font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff;transition:all .15s}
 .chip:hover{border-color:var(--g);color:var(--gd);background:var(--mint2)}
 
-.hero-art{position:relative;min-height:540px;display:grid;place-items:center}
-.blob{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E3F7EC,var(--mint) 55%,#9FDDBE);filter:blur(.5px);animation:float 9s ease-in-out infinite}
-.pro{position:relative;width:min(380px,78%);aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px;box-shadow:var(--sh2);border:6px solid #fff}
+.hero-art{position:relative;min-height:470px;display:grid;place-items:center}
+.blob{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E3F7EC,var(--mint) 55%,#9FDDBE);filter:blur(.5px);animation:float 9s ease-in-out infinite}
+.pro{position:relative;width:min(290px,62%);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px;box-shadow:var(--sh2);border:6px solid #fff}
 .float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);padding:12px 14px;animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .f-eta{left:-4%;bottom:10%;width:230px;animation-delay:-2s}
@@ -334,7 +334,7 @@ kbd{font-family:var(--m);font-size:11px;background:var(--alt);border:1px solid v
 }
 @media (max-width:860px){
   .hero-in,.how,.faqw,.book{grid-template-columns:1fr}
-  .hero-art{min-height:460px}
+  .hero-art{min-height:420px}
   .svc{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:repeat(2,1fr)}
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -347,8 +347,9 @@ kbd{font-family:var(--m);font-size:11px;background:var(--alt);border:1px solid v
   .hide-s,.kbtn span{display:none}
   .sec{padding:64px 0}
   .hero{padding-top:32px}
-  .hero-art{min-height:420px}
-  .f-eta{left:0;width:200px;bottom:4%}
+  .hero-art{min-height:400px;align-content:start;padding-top:20px}
+  .pro{width:min(220px,58%)}
+  .f-eta{left:0;width:190px;bottom:-2%}
   .f-ver{right:0;top:6%}
   .f-rate{display:none}
   .svc,.stats{grid-template-columns:1fr}
