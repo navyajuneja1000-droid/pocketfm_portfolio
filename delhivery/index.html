@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navya Juneja · Technical Product Manager, Wallet &amp; Payments</title>
+<meta name="description" content="Navya Juneja's portfolio for the Technical Product Manager – Wallet &amp; Payments role at Delhivery: payments routing, partner integrations, reconciliation, and an interactive wallet lifecycle lab.">
+<meta property="og:title" content="Navya Juneja · Wallet &amp; Payments PM">
+<meta property="og:description" content="Routing, partner integrations and ₹15 Cr of reconciliation at PhonePe. An interactive wallet architecture and transaction lifecycle lab.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101218">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Navya Juneja, home"><span class="sq" aria-hidden="true"></span>NAVYA<b>JUNEJA</b></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#architecture">Architecture</a><a href="#lifecycle">Lifecycle lab</a><a href="#fit">Role fit</a><a href="#work">Work</a><a href="#delhivery">For Delhivery</a>
+    </nav>
+    <div class="top-act">
+      <button class="kbtn" id="kOpen" type="button" aria-label="Open command palette"><span>Search</span><kbd>⌘K</kbd></button>
+      <a class="btn red sm" href="Navya_Juneja_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</header>
+
+<div class="alert" aria-label="Highlights"><div class="alert-track" id="alerts"></div></div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy rv">
+      <p class="eyebrow"><span class="sq sm"></span>Application · Technical Product Manager – Wallet &amp; Payments</p>
+      <h1>I build the <em>money layer</em> under products people rely on every day.</h1>
+      <p class="lede">Two years in payments at PhonePe: routing, partner integrations, onboarding and reconciliation. Since then, two live payments builds of my own. This page shows how I’d think about a wallet for India’s fleet owners.</p>
+      <div class="hero-cta">
+        <a class="btn red" href="#lifecycle">Try the lifecycle lab</a>
+        <a class="btn ghost" href="#architecture">Explore the architecture</a>
+      </div>
+      <dl class="stats">
+        <div><dt>₹15 Cr</dt><dd>recovered via reconciliation</dd></div>
+        <div><dt>78→82%</dt><dd>payment success</dd></div>
+        <div><dt>5</dt><dd>partner integrations</dd></div>
+      </dl>
+    </div>
+    <div class="hero-side rv">
+      <div class="photo">
+        <span class="blk b1" aria-hidden="true"></span><span class="blk b2" aria-hidden="true"></span>
+        <img src="assets/portrait.jpg" alt="Navya Juneja" width="600" height="750">
+        <span class="ptag"><i></i>Gurugram, India</span>
+      </div>
+      <div class="track" id="track">
+        <div class="track-h"><span>Track application</span><span class="mono">AWB</span></div>
+        <div class="ttabs" role="tablist" aria-label="Track by">
+          <button role="tab" aria-selected="true" data-tt="awb">AWB</button><button role="tab" aria-selected="false" data-tt="role">Role</button><button role="tab" aria-selected="false" data-tt="skill">Skill</button>
+        </div>
+        <form class="tform" id="tform">
+          <label class="sr" for="tinput">Tracking number</label>
+          <input id="tinput" value="NJ-TPM-WALLET-2026" autocomplete="off" spellcheck="false">
+          <button class="btn dark" type="submit">Track</button>
+        </form>
+        <ol class="scans" id="scans" aria-live="polite"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="architecture">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <p class="kick">01 · Wallet architecture</p>
+      <h2>One wallet, many rails, partners on every side</h2>
+      <p class="sub">Click any block to see what it does, the questions I’d ask in week one, and the work of mine that maps to it. Or trace a flow end to end. <span class="note">Illustrative, built from public information; not Delhivery’s actual system.</span></p>
+    </div>
+    <div class="traces rv" id="traces" role="group" aria-label="Trace a flow"></div>
+    <div class="arch rv">
+      <div class="layers" id="layers"></div>
+      <aside class="detail" id="ndetail" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="lifecycle">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <p class="kick">02 · Transaction lifecycle lab</p>
+      <h2>Break a payment on purpose and watch the ledger stay balanced</h2>
+      <p class="sub">Pick a flow, a KYC level and a failure. The lab runs limit checks from the RBI PPI rules, moves the transaction through its states, posts double-entry ledger lines, and shows how reconciliation closes it out.</p>
+    </div>
+    <div class="lab rv">
+      <div class="lab-ctl">
+        <fieldset><legend>Flow</legend><div class="chips" id="flows"></div></fieldset>
+        <fieldset><legend>KYC level</legend>
+          <div class="seg" id="kyc"><button type="button" data-k="small">Small PPI</button><button type="button" data-k="full" class="on">Full-KYC</button></div>
+        </fieldset>
+        <div class="sl"><label for="amt">Amount <b id="amtV"></b></label><input type="range" id="amt" min="100" max="50000" step="100" value="2000"></div>
+        <div class="sl"><label for="bal">Wallet balance <b id="balV"></b></label><input type="range" id="bal" min="0" max="200000" step="500" value="8000"></div>
+        <fieldset><legend>Inject a failure</legend><div class="chips" id="fails"></div></fieldset>
+        <button class="btn red wide" id="run" type="button">Run transaction ▶</button>
+        <p class="tiny" id="limitNote"></p>
+      </div>
+      <div class="lab-out">
+        <div class="states" id="states" aria-label="Transaction states"></div>
+        <div class="console" id="console" role="log" aria-live="polite"><p class="dim">// press Run to start</p></div>
+        <div class="lgrid">
+          <div class="card ledger"><h3>Ledger <span class="bal" id="balPill"></span></h3><table><thead><tr><th>Step</th><th>Debit</th><th>Credit</th><th class="r">₹</th></tr></thead><tbody id="ledger"><tr><td colspan="4" class="dim">No postings yet</td></tr></tbody></table><p class="chk" id="chk"></p></div>
+          <div class="card recon"><h3>T+1 reconciliation</h3><div id="recon"><p class="dim">Runs after the transaction.</p></div></div>
+        </div>
+        <div class="takeaway" id="takeaway"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="spec">
+  <div class="wrap spec">
+    <div class="sec-h rv">
+      <p class="kick">03 · How I’d spec it</p>
+      <h2>The contract matters more than the screen</h2>
+      <p class="sub">What I’d put in a PRD for engineering: idempotent APIs, signed webhooks, one-way states and a recon query. Written by me as a spec; engineers own the implementation.</p>
+      <ul class="ticks">
+        <li><b>Idempotency key</b> on every money-moving call, scoped to the request body</li>
+        <li><b>Status query, never re-pay</b>, when a partner times out</li>
+        <li><b>Event ids</b> to de-duplicate webhooks; ack fast, process from a queue</li>
+        <li><b>States only move forward</b>; corrections are new ledger entries</li>
+        <li><b>Paise as integers</b>, never floats</li>
+      </ul>
+    </div>
+    <div class="code rv">
+      <div class="ctabs" role="tablist" id="ctabs"></div>
+      <pre id="code" tabindex="0"></pre>
+      <button class="copy" id="copy" type="button">Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fit">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <p class="kick">04 · Role fit</p>
+      <h2>The JD, line by line, with the gaps left in</h2>
+      <p class="sub">Every requirement under “What we’re looking for”, with my evidence. Where I haven’t done it, I say so.</p>
+    </div>
+    <div class="fbar rv" id="fbar" role="group" aria-label="Filter by fit"></div>
+    <div class="fit rv" id="fitList"></div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <p class="kick">05 · Work</p>
+      <h2>Shipments delivered</h2>
+      <p class="sub">Each card opens the full story, with a note on why it matters for a wallet. <span class="legend"><span class="tg res">Result</span> on my résumé · <span class="tg bld">Built</span> in my own products · <span class="tg tgt">Target</span> set in a PRD</span></p>
+    </div>
+    <div class="cats rv" id="cats" role="group" aria-label="Filter work"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec dark" id="delhivery">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <p class="kick">06 · For Delhivery</p>
+      <h2>What I read, what I’d test, how I’d start</h2>
+      <p class="sub">Public facts with sources, then five hypotheses. They are hypotheses from outside, to be checked against your data in the first weeks.</p>
+    </div>
+    <div class="facts rv" id="facts"></div>
+    <h3 class="h3 rv">Five hypotheses</h3>
+    <div class="hyps rv" id="hyps"></div>
+    <h3 class="h3 rv">First 90 days</h3>
+    <div class="plan rv" id="plan"></div>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="wrap two">
+    <div>
+      <div class="sec-h rv"><p class="kick">07 · Shipment history</p><h2>Experience &amp; education</h2></div>
+      <ol class="tl rv">
+        <li><span class="tl-d">Sep 2026 – now</span><h3>Independent builds</h3><p>ReconOS (live) and MID Procurement (prototype): reconciliation and partner onboarding workflows.</p></li>
+        <li><span class="tl-d">2026 – 2027</span><h3>Masters’ Union · PGP in Technology &amp; Business Management</h3><p>Two revenue-generating ventures (Found It, ₹6.94L), a live AI product. Google Analytics (GA4) certified.</p></li>
+        <li><span class="tl-d">Aug 2025 – Jun 2026</span><h3>Cogent Infotech · Product (H2H)</h3><p>0→1 B2C product: ~$95K bookings in 2 months, sign-ups 4.6×, onboarding drop-off 72% → 45%.</p></li>
+        <li><span class="tl-d">Jul 2024 – Jun 2025</span><h3>PhonePe · Senior Operations Analyst, Payments</h3><p>₹15 Cr recovered, ₹8 Cr savings identified, 95%+ card traffic migrated, success 78% → 82%.</p></li>
+        <li><span class="tl-d">Jun 2023 – Jun 2024</span><h3>PhonePe · Operations Analyst, Payments</h3><p>5 partner integrations, onboarding −53% / −40%, 360 merchants in one run.</p></li>
+        <li><span class="tl-d">2020 – 2023</span><h3>Christ University · BBA (Hons) Finance</h3><p>GPA 9.07. Dissertation on UPI adoption, 211 users.</p></li>
+      </ol>
+    </div>
+    <div>
+      <div class="sec-h rv"><p class="kick">08 · Straight answers</p><h2>FAQ</h2></div>
+      <div class="faq rv" id="faq"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="contact">
+  <div class="wrap contact">
+    <div class="sec-h rv">
+      <p class="kick">09 · Book a pickup</p>
+      <h2>Let’s talk about the wallet</h2>
+      <p class="sub">Happy to walk through any of this, or to take a payments case study.</p>
+      <ul class="clinks">
+        <li><a href="mailto:navyajuneja1000@gmail.com">navyajuneja1000@gmail.com</a></li>
+        <li><a href="tel:+918556817288">+91 85568 17288</a></li>
+        <li><a href="https://www.linkedin.com/in/junejanavya/" target="_blank" rel="noopener">linkedin.com/in/junejanavya</a></li>
+        <li><a href="Navya_Juneja_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+      </ul>
+    </div>
+    <form class="pickup rv" id="pickup">
+      <div class="pk-h"><span class="sq sm"></span>Pickup request</div>
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Pickup slot
+        <select name="slot"><option>Intro call · 20 min</option><option>Case study walkthrough · 45 min</option><option>Interview loop</option></select>
+      </label>
+      <label>Message<textarea name="m" rows="3" placeholder="What would you like to discuss?"></textarea></label>
+      <button class="btn red wide" type="submit">Schedule pickup</button>
+      <p class="tiny">Opens your email app; nothing is stored here.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="sq sm"></span><b>Navya Juneja</b> · built for the Technical Product Manager – Wallet &amp; Payments application.</p>
+    <p class="disc">Personal portfolio, not affiliated with or endorsed by Delhivery Ltd. Design is inspired by public brand styling; no Delhivery logos, app screens or proprietary material are used. Delhivery, RBI and NPCI facts link to public sources. Simulators are illustrative and not financial or regulatory advice.</p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+  <div class="sheet-bg" data-close></div>
+  <article class="sheet-in" tabindex="-1">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div id="shBody"></div>
+  </article>
+</div>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="pal-bg" data-pclose></div>
+  <div class="pal-in">
+    <input id="palQ" placeholder="Jump to a section or case…" autocomplete="off" aria-label="Search">
+    <ul id="palL" role="listbox"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
