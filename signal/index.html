@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navya Juneja · Signal</title>
+<meta name="description" content="Navya Juneja: payments at PhonePe, a US product launch at Cogent Infotech, categories and ventures at Masters' Union. Four numbers, then a map of the work, with every figure labelled by where it came from.">
+<meta property="og:title" content="Navya Juneja · Signal">
+<meta property="og:description" content="Four numbers, then the map. Every line ends in a result.">
+<meta name="theme-color" content="#05060A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-to="top"><i></i>Navya Juneja</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#signal" data-to="signal"><span>01</span>Signal</a>
+    <a href="#map" data-to="map"><span>02</span>Map</a>
+    <a href="#record" data-to="record"><span>03</span>Record</a>
+    <a href="#path" data-to="path"><span>04</span>Trajectory</a>
+    <a href="#contact" data-to="contact"><span>05</span>Contact</a>
+  </nav>
+  <div class="nav-r">
+    <button class="kbtn" id="kbtn" aria-label="Search (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
+    <a class="pill" href="Navya_Juneja_Resume.pdf" target="_blank" rel="noopener">Résumé <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+    <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a href="#signal" data-to="signal"><span>01</span>Signal</a>
+  <a href="#map" data-to="map"><span>02</span>Map</a>
+  <a href="#record" data-to="record"><span>03</span>Record</a>
+  <a href="#path" data-to="path"><span>04</span>Trajectory</a>
+  <a href="#contact" data-to="contact"><span>05</span>Contact</a>
+  <a href="Navya_Juneja_Resume.pdf" target="_blank" rel="noopener"><span>↓</span>Résumé</a>
+</div>
+
+<main id="top">
+  <!-- 01 · SIGNAL -->
+  <section class="signal" id="signal" aria-label="Four numbers">
+    <div class="pin">
+      <div class="s-tag" id="sTag" aria-hidden="true"></div>
+      <div class="caps" id="caps"></div>
+      <ol class="rail" id="rail"></ol>
+      <a class="skip" href="#map" data-to="map">Skip to the map <svg viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg></a>
+      <div class="cue" id="cue"><span>Scroll</span><i></i></div>
+      <div class="sr-only" id="srNums"></div>
+    </div>
+  </section>
+
+  <!-- 02 · MAP -->
+  <section class="map" id="map" aria-label="Skill map">
+    <div class="map-g">
+      <div class="map-l">
+        <div class="eyebrow"><b>02</b> The map</div>
+        <h2 class="h2">Pick a skill.<br><em>Follow the light.</em></h2>
+        <p class="lede">Skills sit on the inside, the work in the middle, results at the edge. Every line ends in a number.</p>
+        <div class="chips" id="chips" role="tablist" aria-label="Skills"></div>
+        <p class="hint" id="hint"><span class="dot"></span><span id="hintT">Touring the map · hover or tap to take over</span></p>
+      </div>
+      <div class="map-c" id="mapC">
+        <svg id="sky2" role="img" aria-label="Constellation linking skills to cases and results"></svg>
+        <div class="map-legend"><span><i class="lg-s"></i>Skill</span><span><i class="lg-p"></i>Case</span><span><i class="lg-r"></i>Result</span><span class="mute">Drag to rotate</span></div>
+      </div>
+      <aside class="map-r"><div class="card glass" id="card" aria-live="polite"></div></aside>
+    </div>
+  </section>
+
+  <!-- 03 · RECORD -->
+  <section class="record" id="record" aria-label="The record">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><div class="eyebrow"><b>03</b> The record</div><h2 class="h2">Thirteen cases. <em>Every number labelled.</em></h2></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="rec" id="rec"></div>
+    </div>
+  </section>
+
+  <!-- 04 · TRAJECTORY -->
+  <section class="path" id="path" aria-label="Trajectory">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><div class="eyebrow"><b>04</b> Trajectory</div><h2 class="h2">Payments, then product, <em>then my own.</em></h2></div>
+        <div class="me"><img src="assets/portrait.jpg" alt="Navya Juneja"><div><b>Navya Juneja</b><span>Gurgaon · open to relocating · immediate joiner</span></div></div>
+      </div>
+      <div class="orbit" id="orbit"></div>
+      <div class="facts3" id="facts3"></div>
+    </div>
+  </section>
+
+  <!-- 05 · CONTACT -->
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <div class="eyebrow"><b>05</b> Contact</div>
+      <h2 class="h-xl">Open a <em>channel.</em></h2>
+      <p class="lede">The quickest route is an email or a 20-minute call. I reply within a day.</p>
+      <div class="ch" id="ch"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Navya Juneja · 2026</span>
+      <span class="legend" id="legend2"></span>
+      <a href="#top" data-to="top">Back to the signal ↑</a>
+    </div>
+  </footer>
+</main>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case" hidden><div class="case-sc" id="caseSc"></div></div>
+
+<div class="pal" id="pal" hidden>
+  <div class="pal-b" data-close></div>
+  <div class="pal-in glass" role="dialog" aria-label="Search">
+    <div class="pal-q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palQ" placeholder="Jump to a case, skill or section…" autocomplete="off" spellcheck="false"><kbd>ESC</kbd></div>
+    <div class="pal-l" id="palL" role="listbox"></div>
+  </div>
+</div>
+<div class="lb" id="lb" hidden><button class="lb-x" aria-label="Close" data-close>✕</button><div class="lb-in" id="lbIn"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/sig.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
