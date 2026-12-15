@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{background:#05060a;color:#e9ecf5;font-family:Geist;height:100vh;overflow:hidden}
+canvas{position:absolute;inset:0}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 48px;font-family:'Geist Mono';font-size:12px;letter-spacing:.12em;color:#8b93ab;z-index:2}
+.top b{color:#e9ecf5;font-weight:400}.top .r span{margin-left:28px}
+.cap{position:absolute;left:48px;bottom:56px;z-index:2;max-width:520px}
+.cap .k{font-family:'Geist Mono';font-size:12px;letter-spacing:.16em;color:#7cf2c9}
+.cap h2{font-family:'Instrument Serif';font-weight:400;font-size:44px;line-height:1.05;margin:12px 0}
+.cap p{color:#9aa2b8;font-size:15px;line-height:1.6}
+.prog{position:absolute;right:48px;bottom:56px;z-index:2;font-family:'Geist Mono';font-size:12px;color:#5d6580;text-align:right;line-height:2.2}
+.prog .on{color:#7cf2c9}.prog i{display:inline-block;width:40px;height:1px;background:currentColor;vertical-align:middle;margin-left:12px}
+.tag{position:absolute;z-index:2;left:50%;top:22%;transform:translateX(-50%);font-family:'Geist Mono';font-size:12px;letter-spacing:.2em;color:#7cf2c9;border:1px solid #7cf2c955;padding:6px 14px;border-radius:99px;background:#7cf2c90d}
+</style></head><body><canvas id="c"></canvas>
+<div class="top"><b>NAVYA JUNEJA</b><div class="r"><span>01 SIGNAL</span><span>02 MAP</span><span>03 CASES</span><span>CONTACT ↗</span></div></div>
+<div class="tag">● RESULT · PHONEPE</div>
+<div class="cap"><div class="k">SCROLL 01 / 04</div><h2>Excess charges recovered from two years of bank fee data.</h2><p>Reconciled MDR across acquirers and banks. Scroll and the number breaks apart into the case behind it.</p></div>
+<div class="prog"><div class="on">₹15 Cr recovered<i></i></div><div>4.6× sign-ups<i></i></div><div>~$95K bookings<i></i></div><div>95%+ migrated<i></i></div></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=c.width=innerWidth*2,H=c.height=innerHeight*2;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const o=document.createElement('canvas');o.width=W;o.height=H;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.font='400 '+(H*.42)+'px "Instrument Serif"';ox.textAlign='center';ox.textBaseline='middle';
+document.fonts.ready.then(()=>{ox.fillText('₹15 Cr',W/2,H*.52);const d=ox.getImageData(0,0,W,H).data;const pts=[];for(let y=0;y<H;y+=7)for(let i=0;i<W;i+=7)if(d[(y*W+i)*4+3]>128)pts.push([i,y]);
+x.fillStyle='#05060a';x.fillRect(0,0,W,H);
+const g=x.createRadialGradient(W/2,H*.52,0,W/2,H*.52,W*.5);g.addColorStop(0,'#123a3355');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<1600;i++){x.fillStyle=`rgba(140,160,210,${R()*.35})`;x.fillRect(R()*W,R()*H,2,2)}
+pts.forEach(([px,py])=>{const drift=px>W*.62?Math.pow((px-W*.62)/(W*.38),2)*260:0;const a=R()*6.28;const nx=px+Math.cos(a)*drift*R()+drift*.8,ny=py+Math.sin(a)*drift*R();
+const col=drift>40?`rgba(124,242,201,${.5-drift/700})`:`rgba(${200+R()*55},${235+R()*20},255,${.75+R()*.25})`;x.fillStyle=col;x.beginPath();x.arc(nx,ny,2.2+R()*1.6,0,7);x.fill()});
+});
+</script></body></html>

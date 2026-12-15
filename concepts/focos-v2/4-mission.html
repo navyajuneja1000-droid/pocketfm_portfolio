@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{background:#07090d;color:#d8dee9;font-family:Geist;height:100vh;overflow:hidden;padding:20px;display:grid;grid-template-rows:auto 1fr;gap:14px;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:32px 32px}
+.m{font-family:'Geist Mono';font-size:11px;letter-spacing:.12em;color:#6b7590}
+.bar{display:flex;justify-content:space-between;align-items:center;border:1px solid #1c2230;border-radius:12px;padding:12px 18px;background:#0b0e14}
+.bar b{font-weight:500;color:#fff;letter-spacing:.08em}.live{color:#ff8a3d}.live:before{content:'● ';animation:p 1s infinite}
+.clock{font-family:'Geist Mono';font-size:20px;color:#fff;letter-spacing:.1em}
+.g{display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.p{border:1px solid #1c2230;border-radius:14px;background:#0b0e14e6;padding:16px;position:relative;overflow:hidden}
+.p h3{font-family:'Geist Mono';font-size:11px;letter-spacing:.14em;color:#ff8a3d;font-weight:400;display:flex;justify-content:space-between}
+.p h3 span{color:#3ddc97}
+.big{font-family:'Instrument Serif';font-size:56px;line-height:1;color:#fff;margin:14px 0 4px}
+.sub{font-size:12.5px;color:#8892a8}
+.center{grid-row:1/3;grid-column:2;display:flex;flex-direction:column}
+svg{width:100%;flex:1}
+.fn{margin-top:14px}.fn div{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px;color:#8892a8}.fn i{height:10px;border-radius:3px;background:linear-gradient(90deg,#ff8a3d,#ffb37a)}
+.pipe{display:flex;gap:6px;margin-top:20px}.pipe i{flex:1;height:26px;border-radius:5px;background:#1a2130;position:relative}.pipe i.d{background:#3ddc9733;border:1px solid #3ddc97}.pipe i.a{background:#ff8a3d33;border:1px solid #ff8a3d;animation:p 1s infinite}
+.log{font-family:'Geist Mono';font-size:11px;color:#6b7590;line-height:2;margin-top:10px}.log b{color:#3ddc97;font-weight:400}
+@keyframes p{50%{opacity:.4}}
+.foot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="bar"><b>NAVYA · MISSION CONTROL</b><span class="m live">ALL SYSTEMS NOMINAL</span><span class="clock">T+ 03Y 06M 12D</span><span class="m">OPEN COMMS ↗</span></div>
+<div class="g">
+<div class="p"><h3>SYS-01 · GROWTH ENGINE <span>● NOMINAL</span></h3><div class="big">4.6×</div><div class="sub">monthly sign-ups, 65 → 300 · H2H, Cogent</div>
+<div class="fn"><div>Sign-ups<i style="width:70%"></i>300</div><div>Drop-off<i style="width:32%"></i>45%</div><div>Bookings<i style="width:58%"></i>~$95K</div></div></div>
+<div class="p center"><h3>GLOBAL OPS · LIVE FOOTPRINT <span>20 US STATES · IN</span></h3><svg id="globe" viewBox="0 0 600 460"></svg>
+<div class="foot m"><span>LAT 28.45 N · LON 77.02 E · GURGAON</span><span>13 MISSIONS LOGGED</span></div></div>
+<div class="p"><h3>SYS-02 · CATEGORY LAB <span>● NOMINAL</span></h3><div class="big">3rd<span style="font-size:24px;color:#8892a8"> / 60+</span></div><div class="sub">WOW! World masala range · priced ₹10 → ₹99</div>
+<div class="log">&gt; pricing ladder ........ <b>OK</b><br>&gt; unit economics ........ <b>OK</b><br>&gt; SOM ₹5.2 Cr ........... <b>MODELLED</b><br>&gt; Found It sales ₹6.94 L <b>RESULT</b></div></div>
+<div class="p"><h3>SYS-03 · PROGRAMME OPS <span>● NOMINAL</span></h3><div class="big">−53%</div><div class="sub">onboarding TAT · 10-stage workflow · PhonePe</div>
+<div class="pipe"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="a"></i><i></i><i></i></div>
+<div class="log">&gt; MCC routing ...... 95%+ migrated<br>&gt; recon recovered .. ₹15 Cr</div></div>
+<div class="p"><h3>SYS-04 · NEW VENTURES <span style="color:#ff8a3d">● BUILDING</span></h3><div class="big">2 live</div><div class="sub">ReconOS MVP · MID procurement prototype</div>
+<div class="log">&gt; reconos: 15+ checks, 9 couriers<br>&gt; mid: 99% automation (synthetic)<br>&gt; status: <b style="color:#ff8a3d">PRE-REVENUE</b></div></div>
+</div>
+<script>
+const g=document.getElementById('globe');let h='';const cx=300,cy=225,r=190;
+h+=`<defs><radialGradient id="gl"><stop offset=".6" stop-color="#ff8a3d00"/><stop offset="1" stop-color="#ff8a3d22"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r+20}" fill="url(#gl)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d121b" stroke="#263047"/>`;
+for(let i=-80;i<=80;i+=20){const y=cy-Math.sin(i*Math.PI/180)*r,rx=Math.cos(i*Math.PI/180)*r;h+=`<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${rx*.12}" fill="none" stroke="#1c2436"/>`}
+for(let i=0;i<180;i+=20){h+=`<ellipse cx="${cx}" cy="${cy}" rx="${Math.abs(Math.cos(i*Math.PI/180))*r}" ry="${r}" fill="none" stroke="#1c2436"/>`}
+let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<500;i++){const a=R()*6.28,d=Math.sqrt(R())*r*.95;const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;const land=(x<260&&y<260&&y>120&&x>110)||(x>330&&x<420&&y>170&&y<280)||(x>360&&y<170&&y>100&&x<470);if(land)h+=`<circle cx="${x}" cy="${y}" r="1.6" fill="#3a4766"/>`}
+const IN=[385,225],US=[[160,170],[180,190],[200,175],[150,200],[210,205],[190,160],[170,215],[225,185]];
+US.forEach(p=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#ff8a3d"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="none" stroke="#ff8a3d" opacity=".4"/>`);
+h+=`<circle cx="${IN[0]}" cy="${IN[1]}" r="5" fill="#3ddc97"/><circle cx="${IN[0]}" cy="${IN[1]}" r="16" fill="none" stroke="#3ddc97" opacity=".5"/><circle cx="${IN[0]}" cy="${IN[1]}" r="28" fill="none" stroke="#3ddc97" opacity=".2"/>`;
+h+=`<path d="M${IN} Q300 60 190 170" fill="none" stroke="#ff8a3d" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+h+=`<text x="${IN[0]+20}" y="${IN[1]+40}" fill="#3ddc97" font-family="Geist Mono" font-size="11">PHONEPE · MU · INDIA</text><text x="120" y="250" fill="#ff8a3d" font-family="Geist Mono" font-size="11">H2H · 20 US STATES</text>`;
+g.innerHTML=h;
+</script></body></html>

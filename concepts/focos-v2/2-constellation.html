@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{background:radial-gradient(ellipse at 50% 45%,#0d1430,#04050b 70%);color:#e9ecf5;font-family:Geist;height:100vh;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 48px;font-family:'Geist Mono';font-size:12px;letter-spacing:.12em;color:#8b93ab}
+.top b{color:#e9ecf5;font-weight:400}
+.side{position:absolute;left:48px;top:110px;width:300px}
+.side h1{font-family:'Instrument Serif';font-weight:400;font-size:48px;line-height:1}
+.side h1 em{color:#b9a4ff}
+.side p{color:#8b93ab;font-size:14px;margin:14px 0 24px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-family:'Geist Mono';font-size:11.5px;padding:7px 12px;border:1px solid #2a3150;border-radius:99px;color:#a8b0c8}
+.chips span.on{background:#b9a4ff;color:#0a0b14;border-color:#b9a4ff}
+.card{position:absolute;right:48px;top:120px;width:300px;background:#0e1328cc;backdrop-filter:blur(12px);border:1px solid #2a3150;border-radius:18px;padding:22px}
+.card .k{font-family:'Geist Mono';font-size:11px;letter-spacing:.14em;color:#b9a4ff}
+.card h3{font-family:'Instrument Serif';font-weight:400;font-size:28px;margin:8px 0 14px;line-height:1.1}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #222944;font-size:13px;color:#a8b0c8}.row b{font-family:'Instrument Serif';font-size:22px;font-weight:400;color:#fff}
+.t{font-family:'Geist Mono';font-size:10px;color:#7cf2c9}
+.hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:'Geist Mono';font-size:11.5px;color:#5d6580;letter-spacing:.14em}
+</style></head><body><svg id="s"></svg>
+<div class="top"><b>NAVYA JUNEJA · SKILL MAP</b><span>DRAG TO ROTATE · ⌘K</span></div>
+<div class="side"><h1>Pick a skill.<br><em>Follow the light.</em></h1><p>Skills on the inside, work in the middle, results at the edge. Every line ends in a number.</p>
+<div class="chips"><span class="on">Pricing</span><span>Funnels</span><span>SLAs</span><span>SQL</span><span>P&amp;L</span><span>Stakeholders</span><span>Research</span><span>Launches</span></div></div>
+<div class="card"><div class="k">PRICING → 3 PROJECTS</div><h3>Where pricing moved a number</h3>
+<div class="row"><span>WOW! World ladder</span><b>3rd/60+</b></div><div class="row"><span>Found It · B2B quotes</span><b>₹6.94 L</b></div><div class="row"><span>PhonePe MDR model</span><b>₹8 Cr</b></div><div style="margin-top:10px" class="t">● RESULT ● RESULT ● MODELLED</div></div>
+<div class="hint">HOVER ANY STAR</div>
+<script>
+const S=document.getElementById('s'),W=innerWidth,H=innerHeight,cx=W*.53,cy=H*.54;let sd=3;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+let h='';for(let i=0;i<260;i++)h+=`<circle cx="${R()*W}" cy="${R()*H}" r="${R()*1.2}" fill="#9fb0ff" opacity="${R()*.5}"/>`;
+const ring=(r,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${ry}" fill="none" stroke="#2a3360" stroke-dasharray="2 6"/>`;h+=ring(110,70)+ring(210,135)+ring(310,200);
+const skills=['Pricing','Funnels','SLAs','SQL','P&L','Research','Launches','Stakeholders'],proj=['H2H','Perfora','WOW! World','Prolectro','Found It','MDR recon','Routing','Onboarding','ReconOS','MID'],res=['₹15 Cr','4.6×','~$95K','3rd/60+','₹6.94 L','95%+','−53% TAT','₹8 Cr','82%'];
+const pos=(n,i,r,ry,off)=>{const a=i/n*6.283+off;return[cx+Math.cos(a)*r,cy+Math.sin(a)*ry]};
+const sp=skills.map((_,i)=>pos(8,i,110,70,.3)),pp=proj.map((_,i)=>pos(10,i,210,135,.1)),rp=res.map((_,i)=>pos(9,i,310,200,.5));
+const lit=[[0,2],[0,4],[0,5],[2,3],[4,4],[5,7]];
+for(let i=0;i<8;i++)for(let j=0;j<10;j++)if(R()<.22)h+=`<line x1="${sp[i][0]}" y1="${sp[i][1]}" x2="${pp[j][0]}" y2="${pp[j][1]}" stroke="#2d3766" stroke-width=".8"/>`;
+for(let j=0;j<10;j++)h+=`<line x1="${pp[j][0]}" y1="${pp[j][1]}" x2="${rp[j%9][0]}" y2="${rp[j%9][1]}" stroke="#2d3766" stroke-width=".8"/>`;
+h+=`<defs><filter id="g"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="lg"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#7cf2c9"/></linearGradient></defs>`;
+[[0,2,3],[0,4,4],[0,5,7]].forEach(([a,b,c])=>{const p=`M${sp[a]} Q${cx} ${cy-40} ${pp[b]} L${rp[c]}`;h+=`<path d="${p}" stroke="#b9a4ff" stroke-width="5" fill="none" filter="url(#g)" opacity=".6"/><path d="${p}" stroke="url(#lg)" stroke-width="1.6" fill="none"/>`});
+const node=(p,t,on,col,sz,serif)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${on?sz+3:sz}" fill="${on?col:'#1a2140'}" stroke="${on?col:'#3a4478'}"/>${on?`<circle cx="${p[0]}" cy="${p[1]}" r="${sz+10}" fill="${col}" opacity=".15"/>`:''}<text x="${p[0]}" y="${p[1]-sz-9}" text-anchor="middle" fill="${on?'#fff':'#7a84a6'}" font-family="${serif?'Instrument Serif':'Geist Mono'}" font-size="${serif?(on?22:17):11}">${t}</text>`;
+skills.forEach((t,i)=>h+=node(sp[i],t,i==0,'#b9a4ff',5));proj.forEach((t,i)=>h+=node(pp[i],t,[2,4,5].includes(i),'#b9a4ff',4));res.forEach((t,i)=>h+=node(rp[i],t,[3,4,7].includes(i),'#7cf2c9',4,1));
+h+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#0d1430" stroke="#b9a4ff"/><text x="${cx}" y="${cy+6}" text-anchor="middle" fill="#fff" font-family="Instrument Serif" font-size="18">NJ</text>`;
+S.innerHTML=h;
+</script></body></html>

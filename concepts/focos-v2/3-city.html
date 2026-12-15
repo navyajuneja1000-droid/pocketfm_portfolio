@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{background:linear-gradient(#1b1240,#3b2266 45%,#e07a5f 100%);color:#fff;font-family:Geist;height:100vh;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 48px;font-family:'Geist Mono';font-size:12px;letter-spacing:.12em;color:#d9d0ff}
+.hd{position:absolute;left:48px;top:96px}.hd h1{font-family:'Instrument Serif';font-weight:400;font-size:58px;line-height:1}.hd h1 em{color:#ffc58a}
+.hd p{color:#d9d0ffcc;margin-top:12px;font-size:15px;max-width:380px;line-height:1.55}
+.yr{position:absolute;left:48px;bottom:44px;right:48px;display:flex;align-items:center;gap:16px;font-family:'Geist Mono';font-size:12px;color:#ffffffaa}
+.yr .bar{flex:1;height:2px;background:#ffffff33;position:relative}.yr .bar i{position:absolute;left:0;top:0;bottom:0;width:78%;background:#ffc58a}.yr .bar b{position:absolute;left:78%;top:-6px;width:14px;height:14px;border-radius:50%;background:#ffc58a;transform:translateX(-50%);box-shadow:0 0 0 6px #ffc58a33}
+.pop{position:absolute;left:61%;top:57%;background:#fffdf7;color:#1b1240;border-radius:14px;padding:14px 18px;width:250px;box-shadow:0 20px 50px -10px #0008}
+.pop .k{font-family:'Geist Mono';font-size:10.5px;letter-spacing:.14em;color:#c1592e}.pop h4{font-family:'Instrument Serif';font-weight:400;font-size:24px;margin:4px 0}.pop p{font-size:12.5px;color:#555}
+.pop:after{content:'';position:absolute;left:30px;bottom:-8px;width:16px;height:16px;background:#fffdf7;transform:rotate(45deg)}
+</style></head><body><svg id="s"></svg>
+<div class="top"><span>NAVYA CITY · POP. 1</span><span>2023 ─ 2026 · SCROLL TO BUILD</span></div>
+<div class="hd"><h1>A career, <em>built<br>block by block.</em></h1><p>Payments laid the roads. A US launch built the tower. Masters' Union opened the market. Ventures still under scaffolding.</p></div>
+<div class="pop"><div class="k">● RESULT · MASTERS' UNION</div><h4>Found It market</h4><p>₹6.94 L in sales from stock · ~₹4 L B2B through cold outreach</p></div>
+<div class="yr"><span>JUN '23</span><div class="bar"><i></i><b></b></div><span>TODAY</span></div>
+<script>
+const S=document.getElementById('s'),W=innerWidth,H=innerHeight,ox=W*.5,oy=H*.5,u=26;
+const P=(x,y,z)=>[ox+(x-y)*u*0.866,oy+(x+y)*u*.5-z*u];
+const poly=(pts,f,st)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${f}" stroke="${st||'#0002'}" stroke-width=".6"/>`;
+const box=(x,y,w,d,h,c)=>{const [t,l,r]=c;return poly([P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)],l)+poly([P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)],r)+poly([P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)],t)};
+const lab=(x,y,z,t,c)=>{const p=P(x,y,z);return `<text x="${p[0]}" y="${p[1]-8}" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="${c||'#fff'}" letter-spacing="1">${t}</text>`};
+let h='';
+h+=poly([P(-8,-8,0),P(10,-8,0),P(10,10,0),P(-8,10,0)],'#2a1d55','#6b5bb0');
+// roads
+h+=poly([P(-8,0,0),P(10,0,0),P(10,1,0),P(-8,1,0)],'#4a3c80')+poly([P(1,-8,0),P(2,-8,0),P(2,10,0),P(1,10,0)],'#4a3c80');
+for(let i=-7;i<10;i+=2)h+=poly([P(i,.45,0),P(i+.8,.45,0),P(i+.8,.55,0),P(i,.55,0)],'#ffc58a');
+const v=['#7c6bd6','#5a49b5','#9a8bef'],g=['#3fbf8f','#2b9a71','#6fe0b5'],o=['#ffb36b','#e8894a','#ffd19c'],b=['#6aa8ff','#4b84d8','#9fc6ff'];
+// PhonePe district (back-left): grid of low buildings + power lines
+[[-7,-7,2,2,3],[-4.5,-7,2,2,4.5],[-7,-4,2,2,2.5],[-4.5,-4,2,2.5,6]].forEach(a=>h+=box(...a,v));
+h+=lab(-3.5,-2.8,6.2,'PHONEPE · PAYMENTS GRID');h+=lab(-6,-3,2.8,'₹15 Cr','#ffc58a');
+// Cogent tower (back-right)
+h+=box(4,-7,2.4,2.4,9,b)+box(4.6,-6.4,1.2,1.2,11,b);h+=lab(5.2,-5.2,11.2,'COGENT · H2H TOWER');h+=lab(7.3,-4.6,5,'4.6× sign-ups','#ffc58a');h+=box(7,-7,1.6,1.6,4,b);
+// MU market (front-right): stalls
+[[3,3],[5,3],[7,3],[3,5.5],[5,5.5]].forEach(([x,y],i)=>{h+=box(x,y,1.6,1.6,1.4,o);h+=poly([P(x-.15,y-.15,1.4),P(x+1.75,y-.15,1.4),P(x+.8,y+.8,2.4)],i%2?'#ffd19c':'#c1592e')});
+h+=lab(8.6,6.4,0,'MASTERS\' UNION MARKET','#fff');
+// Ventures scaffolding (front-left)
+const sc=(x,y,w,d,hh)=>{let s='';for(let z=0;z<=hh;z+=1.2){s+=`<polyline points="${[P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z),P(x,y,z)].map(p=>p.join(',')).join(' ')}" fill="none" stroke="#7cf2c9" stroke-width="1" opacity=".8"/>`}[[x,y],[x+w,y],[x+w,y+d],[x,y+d]].forEach(([a,c])=>s+=`<line x1="${P(a,c,0)[0]}" y1="${P(a,c,0)[1]}" x2="${P(a,c,hh)[0]}" y2="${P(a,c,hh)[1]}" stroke="#7cf2c9" stroke-width="1"/>`);return s};
+h+=box(-6,3,2.2,2.2,2.5,g)+sc(-6,3,2.2,2.2,6);h+=lab(-4.9,4.1,6.6,'RECONOS · LIVE MVP');
+h+=box(-1.5,4,1.8,1.8,1.5,g)+sc(-1.5,4,1.8,1.8,4.8);h+=lab(-0.6,4.9,5.2,'MID · PROTOTYPE');
+// trees
+for(let i=0;i<0;i++){const x=-7+((i*37)%17),y=8+(i%2)*.8;const p=P(x,y,0);h+=`<circle cx="${p[0]}" cy="${p[1]-8}" r="6" fill="#3fbf8f"/>`}
+S.innerHTML=h;
+</script></body></html>
