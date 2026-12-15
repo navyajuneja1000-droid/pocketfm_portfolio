@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>F · Transit map</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;background:#FAFAF7;font-family:Inter,sans-serif;color:#111;overflow:hidden;position:relative}
+.bg{position:absolute;inset:0;background-image:radial-gradient(#E2E2DA 1px,transparent 1px);background-size:24px 24px}
+header{position:absolute;top:28px;left:40px;z-index:2}
+header .t{font:700 13px 'Space Grotesk';letter-spacing:.2em;color:#888}
+header h1{font:700 44px/1 'Space Grotesk';letter-spacing:-.02em;margin-top:8px}
+header p{font-size:14px;color:#666;margin-top:8px;max-width:420px}
+.leg{position:absolute;left:40px;bottom:36px;background:#fff;border:1px solid #E6E6DF;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:9px;font-size:13px;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.leg div{display:flex;align-items:center;gap:10px}.leg i{width:26px;height:6px;border-radius:4px}
+.leg b{font:600 11px 'JetBrains Mono';color:#999;letter-spacing:.1em}
+svg{position:absolute;inset:0}
+.st{font:600 13px 'Space Grotesk';fill:#111}.sd{font:11px 'JetBrains Mono';fill:#888}
+.panel{position:absolute;right:36px;top:110px;width:360px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.12);overflow:hidden;z-index:3}
+.ph{background:#111;color:#fff;padding:20px 22px}
+.lines{display:flex;gap:6px;margin-bottom:10px}.lines span{font:700 11px 'Space Grotesk';width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ph h2{font:700 26px 'Space Grotesk'}.ph small{font:12px 'JetBrains Mono';color:#aaa}
+.pb{padding:18px 22px}
+.pb p{font-size:13.5px;line-height:1.55;color:#444}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.m div{background:#F5F5F0;border-radius:12px;padding:12px}.m b{font:700 22px 'Space Grotesk';display:block}.m small{font-size:11px;color:#777}
+.next{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:14px;font-size:13px;color:#666}
+.next b{color:#111}.go{background:#111;color:#fff;font-weight:600;font-size:12px;padding:9px 14px;border-radius:30px}
+.train{position:absolute;z-index:2}
+</style></head><body><div class="bg"></div>
+<header><div class="t">NAVYA METRO · NETWORK MAP</div><h1>Every stop is a<br>result.</h1><p>Three lines (Growth, Category, Programs) meet at the projects where they intersect. Click a station to board.</p></header>
+<svg viewBox="0 0 1440 900">
+ <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 420 H330 L420 510 H640 L730 420 H900" stroke="#FF5A36"/>
+  <path d="M300 760 L420 640 V510 L500 430 V300 L580 220 H900" stroke="#2F6BFF"/>
+  <path d="M220 640 H420 L520 740 H760 L860 640 V420 H1000" stroke="#13A86B"/>
+ </g>
+ <g fill="#fff" stroke="#111" stroke-width="4">
+  <circle cx="120" cy="420" r="11"/><circle cx="330" cy="420" r="9"/><circle cx="640" cy="510" r="9"/><circle cx="900" cy="420" r="9"/>
+  <circle cx="300" cy="760" r="9"/><circle cx="500" cy="300" r="9"/><circle cx="900" cy="220" r="11"/>
+  <circle cx="220" cy="640" r="9"/><circle cx="760" cy="740" r="9"/><circle cx="1000" cy="420" r="11"/>
+ </g>
+ <g><rect x="400" y="490" width="40" height="40" rx="20" fill="#fff" stroke="#111" stroke-width="5"/><rect x="398" y="620" width="44" height="44" rx="22" fill="#fff" stroke="#111" stroke-width="5"/>
+  <circle cx="860" cy="560" r="18" fill="#111"/><circle cx="860" cy="560" r="8" fill="#fff"/></g>
+ <text class="st" x="96" y="398">Christ University</text><text class="sd" x="96" y="452">B.COM · START</text>
+ <text class="st" x="300" y="398">Funnel diagnostics</text>
+ <text class="st" x="452" y="542">PhonePe</text><text class="sd" x="452" y="558">INTERCHANGE · 2023–25</text>
+ <text class="st" x="590" y="492">Perfora ₹3→₹6 Cr</text>
+ <text class="st" x="860" y="398">H2H launch</text>
+ <text class="st" x="250" y="790">Bank migration · 95%</text>
+ <text class="st" x="484" y="305" text-anchor="end">Go-live −53%</text>
+ <text class="st" x="836" y="198">ReconOS</text><text class="sd" x="836" y="252">LIVE · TERMINUS</text>
+ <text class="st" x="140" y="672">Found It ₹6.94 L</text>
+ <text class="st" x="392" y="676" text-anchor="end">Masters' Union</text>
+ <text class="st" x="700" y="772">Prolectro GTM</text>
+ <text class="st" x="886" y="566">WOW! World</text><text class="sd" x="886" y="582">YOU ARE HERE</text>
+ <text class="st" x="960" y="398">Next role →</text>
+</svg>
+<div class="panel"><div class="ph"><div class="lines"><span style="background:#13A86B">C</span><span style="background:#FF5A36">G</span></div><h2>WOW! World</h2><small>CATEGORY LINE · STOP 4 OF 6 · PLACED 3RD</small></div>
+ <div class="pb"><p>Sized and priced the next FMCG category for a snack brand: global-inspired masalas from ₹10, a cheap way to try and a better deal to keep cooking.</p>
+ <div class="m"><div><b>₹5.2 Cr</b><small>SOM / yr · 3 pilot cities</small></div><div><b>42%</b><small>contribution on hero SKU</small></div><div><b>6 SKUs</b><small>₹10 – ₹99 ladder</small></div><div><b>5 gates</b><small>decide the scale-up</small></div></div>
+ <div class="next"><span>Next stop: <b>Next role</b></span><span class="go">Open case ↗</span></div></div></div>
+<div class="leg"><b>LINES</b><div><i style="background:#FF5A36"></i>Growth line</div><div><i style="background:#13A86B"></i>Category line</div><div><i style="background:#2F6BFF"></i>Program line</div></div>
+</body></html>

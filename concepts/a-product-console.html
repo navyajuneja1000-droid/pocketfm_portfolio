@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>A · Navya, the product</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;background:#07070B;color:#E8E8F0;font-family:Inter,sans-serif;display:flex;overflow:hidden;position:relative}
+body:before{content:"";position:absolute;width:900px;height:900px;left:420px;top:-520px;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 60%);pointer-events:none}
+body:after{content:"";position:absolute;width:700px;height:700px;right:-200px;bottom:-400px;background:radial-gradient(circle,rgba(0,212,200,.18),transparent 60%);pointer-events:none}
+.side{width:248px;border-right:1px solid #1A1A24;padding:22px 16px;display:flex;flex-direction:column;gap:4px;background:rgba(10,10,16,.7);z-index:1}
+.logo{display:flex;align-items:center;gap:10px;font:600 16px 'Space Grotesk';margin-bottom:22px;padding:0 8px}
+.mark{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,#7C5CFF,#00D4C8,#7C5CFF);display:grid;place-items:center;font:700 14px 'Space Grotesk';color:#07070B}
+.ver{font:500 10px 'JetBrains Mono';color:#9A8CFF;border:1px solid #2E2A55;padding:2px 6px;border-radius:20px;margin-left:auto}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13.5px;color:#9C9CB0}
+.nav.on{background:#15151F;color:#fff;box-shadow:inset 0 0 0 1px #23233A}
+.nav i{width:16px;height:16px;border-radius:4px;border:1.5px solid currentColor;opacity:.7}
+.nav .k{margin-left:auto;font:11px 'JetBrains Mono';color:#55556A}
+.sec{font:500 11px 'JetBrains Mono';color:#55556A;text-transform:uppercase;letter-spacing:.08em;margin:18px 10px 6px}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:#11111A;border:1px solid #1F1F2E}
+.me img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.me b{font-size:13px;display:block}.me span{font-size:11px;color:#6EE7B7}
+main{flex:1;padding:20px 28px;z-index:1;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:14px}
+.crumb{font-size:13px;color:#6B6B80}.crumb b{color:#fff;font-weight:500}
+.cmd{margin-left:auto;width:360px;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:10px;background:#101018;border:1px solid #23233A;color:#6B6B80;font-size:13px}
+.cmd kbd{margin-left:auto;font:11px 'JetBrains Mono';background:#1C1C2A;padding:3px 7px;border-radius:5px;color:#B8B8D0}
+.btn{padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;background:#fff;color:#07070B}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.card{background:linear-gradient(180deg,rgba(22,22,34,.85),rgba(14,14,22,.85));border:1px solid #1F1F30;border-radius:16px;padding:22px;backdrop-filter:blur(10px)}
+.live{display:inline-flex;align-items:center;gap:8px;font:500 12px 'JetBrains Mono';color:#6EE7B7;background:rgba(110,231,183,.08);border:1px solid rgba(110,231,183,.25);padding:5px 10px;border-radius:20px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 10px #6EE7B7}
+h1{font:600 46px/1.05 'Space Grotesk';letter-spacing:-.02em;margin:16px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#A996FF,#00D4C8);-webkit-background-clip:text;color:transparent}
+.sub{color:#9C9CB0;font-size:15px;line-height:1.55;max-width:560px}
+.rn{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.rn div{display:flex;gap:10px;font-size:13.5px;color:#C8C8DA;align-items:baseline}
+.tag{font:600 10px 'JetBrains Mono';padding:2px 7px;border-radius:4px;min-width:62px;text-align:center}
+.t1{background:rgba(124,92,255,.15);color:#A996FF}.t2{background:rgba(0,212,200,.12);color:#3EE6DA}.t3{background:rgba(255,184,77,.12);color:#FFC46B}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:#0E0E16;border:1px solid #1D1D2C;border-radius:12px;padding:14px}
+.kpi small{font-size:11.5px;color:#7C7C92}.kpi b{display:block;font:600 26px 'Space Grotesk';margin:6px 0 2px}
+.kpi .p{font:500 10px 'JetBrains Mono';color:#6EE7B7}
+.kpi svg{width:100%;height:28px;margin-top:6px}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;flex:1;min-height:0}
+.ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ht h3{font:600 15px 'Space Grotesk'}.ht span{font:11px 'JetBrains Mono';color:#6B6B80}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.col h4{font:500 11px 'JetBrains Mono';color:#7C7C92;text-transform:uppercase;margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.col h4:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.it{background:#12121C;border:1px solid #20202F;border-radius:10px;padding:11px;margin-bottom:8px}
+.it b{font-size:13px;font-weight:600;display:block}.it p{font-size:11.5px;color:#8A8AA0;margin-top:4px;line-height:1.4}
+.it .m{margin-top:8px;display:flex;gap:6px}.it .m span{font:500 10px 'JetBrains Mono';background:#1A1A28;padding:2px 6px;border-radius:4px;color:#B8B8D0}
+.flag{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1A1A26;font-size:13px}
+.flag small{display:block;color:#6B6B80;font-size:11px;margin-top:2px}
+.sw{width:34px;height:19px;border-radius:20px;background:#2A2A3A;position:relative}
+.sw:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:2px;left:2px}
+.sw.on{background:linear-gradient(90deg,#7C5CFF,#00D4C8)}.sw.on:after{left:17px}
+</style></head><body>
+<aside class="side">
+ <div class="logo"><div class="mark">n</div>navya<span class="ver">v3.0</span></div>
+ <div class="nav on"><i></i>Overview<span class="k">G O</span></div>
+ <div class="nav"><i></i>Changelog<span class="k">G C</span></div>
+ <div class="nav"><i></i>Roadmap<span class="k">G R</span></div>
+ <div class="nav"><i></i>PRDs · case studies<span class="k">8</span></div>
+ <div class="nav"><i></i>Metrics<span class="k">G M</span></div>
+ <div class="sec">Configure</div>
+ <div class="nav"><i></i>Feature flags · skills</div>
+ <div class="nav"><i></i>User reviews</div>
+ <div class="nav"><i></i>Docs · résumé</div>
+ <div class="nav"><i></i>Contact sales</div>
+ <div class="me"><img src="../assets/portrait.jpg"><div><b>Navya Juneja</b><span>● Open to PM roles</span></div></div>
+</aside>
+<main>
+ <div class="top"><div class="crumb">navya / <b>Overview</b></div>
+  <div class="cmd">⌕ Search cases, skills, metrics…<kbd>⌘ K</kbd></div><div class="btn">Book a demo →</div></div>
+ <div class="hero">
+  <div class="card"><span class="live">v3.0 shipped · Dec 2026</span>
+   <h1>A product manager who<br><em>ships, measures, iterates.</em></h1>
+   <p class="sub">Two years scaling payments at a fintech, a 0→1 launch to ~$110K in two months, and live products built end to end. Explore me like you'd explore a product.</p>
+   <div class="rn">
+    <div><span class="tag t1">NEW</span>ReconOS — revenue-recovery product, 17 leakage checks, live</div>
+    <div><span class="tag t2">IMPROVED</span>Pricing: pay-after-placement → upfront tiers, 22% upgrade rate</div>
+    <div><span class="tag t3">FIXED</span>Merchant go-live time cut 53% on Cards</div>
+   </div></div>
+  <div class="card"><div class="ht"><h3>Product metrics</h3><span>all-time · labelled</span></div>
+   <div class="kpis">
+    <div class="kpi"><small>Saved via routing</small><b>₹8 Cr/yr</b><span class="p">● RESULT</span><svg viewBox="0 0 100 28"><path d="M0 24 L15 20 L30 22 L45 14 L60 15 L75 8 L100 3" fill="none" stroke="#A996FF" stroke-width="2"/></svg></div>
+    <div class="kpi"><small>Recovered in recon</small><b>₹15+ Cr</b><span class="p">● RESULT</span><svg viewBox="0 0 100 28"><path d="M0 22 L20 21 L35 16 L50 17 L65 10 L80 9 L100 4" fill="none" stroke="#00D4C8" stroke-width="2"/></svg></div>
+    <div class="kpi"><small>0→1 launch revenue</small><b>~$110K</b><span class="p">● RESULT · 6x ROAS</span><svg viewBox="0 0 100 28"><path d="M0 26 L20 24 L40 19 L55 12 L70 9 L85 5 L100 2" fill="none" stroke="#FFC46B" stroke-width="2"/></svg></div>
+    <div class="kpi"><small>Sign-up lift</small><b>4.6×</b><span class="p">● RESULT</span><svg viewBox="0 0 100 28"><path d="M0 25 L25 24 L45 20 L60 13 L80 7 L100 4" fill="none" stroke="#6EE7B7" stroke-width="2"/></svg></div>
+   </div></div>
+ </div>
+ <div class="row">
+  <div class="card"><div class="ht"><h3>Roadmap · case studies</h3><span>click a card to open its PRD</span></div>
+   <div class="board">
+    <div class="col" style="--c:#6EE7B7"><h4>Shipped</h4>
+     <div class="it"><b>Payment routing engine</b><p>A/B-tested routes for ₹500+ Cr TPV merchants</p><div class="m"><span>+4 pp SR</span><span>fintech</span></div></div>
+     <div class="it"><b>H2H 0→1 launch</b><p>Pricing pivot, funnel fixes, launch</p><div class="m"><span>$110K</span><span>growth</span></div></div></div>
+    <div class="col" style="--c:#A996FF"><h4>In progress</h4>
+     <div class="it"><b>ReconOS</b><p>Traces every order from sale to bank</p><div class="m"><span>57 tests</span><span>0→1</span></div></div>
+     <div class="it"><b>MID Procurement</b><p>Event-sourced ops system, 6 banks</p><div class="m"><span>283 tests</span><span>systems</span></div></div></div>
+    <div class="col" style="--c:#FFC46B"><h4>Spec'd</h4>
+     <div class="it"><b>RouteIQ PRD</b><p>Dynamic payment routing, 6 non-goals</p><div class="m"><span>≥2 pp</span><span>PRD</span></div></div>
+     <div class="it"><b>Prolectro GTM</b><p>Research → pricing → launch plan</p><div class="m"><span>74 users</span><span>research</span></div></div></div>
+   </div></div>
+  <div class="card"><div class="ht"><h3>Feature flags</h3><span>toggle → filters cases</span></div>
+   <div class="flag"><div>Experimentation & A/B<small>4 cases</small></div><div class="sw on"></div></div>
+   <div class="flag"><div>Pricing & monetisation<small>3 cases</small></div><div class="sw on"></div></div>
+   <div class="flag"><div>SQL & dashboards<small>5 cases</small></div><div class="sw"></div></div>
+   <div class="flag"><div>0→1 product builds<small>3 cases</small></div><div class="sw on"></div></div>
+   <div class="flag"><div>Payments & fintech<small>6 cases</small></div><div class="sw"></div></div>
+   <div class="flag" style="border:0"><div>User research<small>2 cases</small></div><div class="sw"></div></div>
+  </div>
+ </div>
+</main></body></html>
