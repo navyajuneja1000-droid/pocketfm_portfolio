@@ -171,9 +171,16 @@
       </section>
 
       <section class="tile profile rv" style="--i:1">
-        <div class="pf-img"><span class="pf-badge"><i class="dot live"></i>Available for PM roles</span><img src="assets/portrait.jpg" alt="Navya Juneja"></div>
+        <div class="pf-top">
+          <div class="pf-img"><img src="assets/portrait.jpg" alt="Navya Juneja"><i class="pf-scan"></i></div>
+          <div class="pf-id">
+            <span class="pf-badge"><i class="dot live"></i>Open to PM roles</span>
+            <div class="pf-name">Navya<br>Juneja</div>
+            <div class="pf-role">Product Manager<br>PGP-TBM · Masters' Union</div>
+            <div class="pf-tag">ID · NJ-2026</div>
+          </div>
+        </div>
         <div class="pf-body">
-          <div><div class="pf-name">Navya Juneja</div><div class="pf-role">Product Manager · PGP-TBM, Masters' Union</div></div>
           <div class="pf-rows">
             <div><small>Local time</small><b id="clock">--:--</b></div>
             <div><small>Based in</small><b>Gurgaon, IN</b></div>
@@ -429,10 +436,10 @@
           <div class="faq">${PM.faq.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
         </article>
         <aside class="side-card">
-          <div class="tile profile rv" style="grid-column:auto;flex-direction:column"><div class="pf-img" style="width:auto;height:230px;border-right:0;border-bottom:1px solid var(--line)"><span class="pf-badge"><i class="dot live"></i>Open to PM roles</span><img src="assets/portrait.jpg" alt="Navya Juneja"></div>
+          <div class="tile profile side rv" style="grid-column:auto"><div class="pf-img"><img src="assets/portrait.jpg" alt="Navya Juneja"><i class="pf-scan"></i><span class="pf-badge"><i class="dot live"></i>Open to PM roles</span></div>
             <div class="pf-body"><div><div class="pf-name">Navya Juneja</div><div class="pf-role">${esc(P.location)}</div></div>
             <a class="btn primary" href="${resume}" download style="justify-content:center">${ic("dl")}<span>Download résumé</span></a>
-            <a class="btn" href="${P.linkedin}" target="_blank" rel="noopener" style="justify-content:center">${ic("in")}<span>${esc(P.linkedinShort)}</span></a></div></div>
+            <a class="btn" href="${P.linkedin}" target="_blank" rel="noopener" style="justify-content:center">${ic("in")}<span>LinkedIn</span></a></div></div>
         </aside>
       </div>`;
   }
