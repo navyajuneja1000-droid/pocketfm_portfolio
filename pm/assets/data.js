@@ -564,7 +564,7 @@ window.NJ = {
     },
     {
       id: "gurukul", type: "edu", org: "The Gurukul School", logo: "assets/logos/school.svg",
-      title: "CBSE Class X · 93.4%", when: "2018", where: "Panchkula",
+      title: "CBSE Class X · 93.4%", when: "2018", where: "Chandigarh",
       status: "delivered", statusText: "Delivered · 2018",
       body: "Senior School Prefect."
     }

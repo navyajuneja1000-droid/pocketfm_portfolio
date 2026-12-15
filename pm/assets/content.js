@@ -152,6 +152,12 @@
       title: "CBSE Class XII (Commerce) · 94.8%",
       body: "Ranked in the top 5% of the batch. Outclass Team President.",
       changes: []
+    },
+    {
+      v: "0.0", tag: "init", date: "2018", org: "The Gurukul School", logo: "assets/logos/school.svg",
+      title: "CBSE Class X · 93.4%",
+      body: "Initial commit. Senior School Prefect.",
+      changes: []
     }
   ];
 

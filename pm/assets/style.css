@@ -432,7 +432,7 @@ a.tile:hover,.tile.lift:hover{transform:translateY(-3px)}
 .rel-l .d{font-family:var(--mono);font-size:11px;color:var(--tx3);margin-top:6px}
 .rel-l .tg{display:inline-block;margin-top:8px}
 .rel-l .tg.latest{color:var(--live);background:var(--live-soft)}
-.rel-l .tg.beta,.rel-l .tg.alpha{color:var(--tx2);background:var(--card2);border:1px solid var(--line)}
+.rel-l .tg.beta,.rel-l .tg.alpha,.rel-l .tg.init{color:var(--tx2);background:var(--card2);border:1px solid var(--line)}
 .rel-line{position:absolute;left:164px;top:12px;bottom:-12px;width:2px;background:var(--line)}
 .rel-line i{position:absolute;inset:0;background:linear-gradient(var(--acc),var(--acc2));transform-origin:top;transform:scaleY(0);transition:transform 1.2s var(--ease)}
 .rel.in .rel-line i{transform:scaleY(1)}
