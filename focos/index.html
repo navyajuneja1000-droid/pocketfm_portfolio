@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navya Inc. · Annual Report</title>
+<meta name="description" content="Navya Juneja, operator. The annual report: growth drivers, a product portfolio review, an operations report and new ventures, with every figure labelled by where it came from.">
+<meta property="og:title" content="Navya Inc. · Annual Report">
+<meta property="og:description" content="Three years, four organisations. Growth, categories, programmes and ventures, reported like a company.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("inc-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="open" class="open" aria-hidden="true">
+  <div class="open-in">
+    <div class="open-mark">Navya <em>Inc.</em></div>
+    <svg class="open-line" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 62 L30 58 L60 60 L90 49 L120 51 L150 38 L180 40 L210 26 L240 22 L270 12 L300 6"/></svg>
+    <div class="open-sub"><i></i>Market open · <span id="openTime">09:15</span> IST</div>
+  </div>
+</div>
+
+<div class="tick" id="tick" aria-label="Results ticker"><div class="tick-in" id="tickIn"></div></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#/" aria-label="Navya Inc. cover">Navya <em>Inc.</em></a>
+  <nav class="nav" id="nav" aria-label="Report sections"></nav>
+  <div class="top-r">
+    <button class="icon-btn" id="cmdk" type="button" aria-label="Search the report"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch to after-hours theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+    <a class="btn ink mag" id="topCta" href="#/ir"><span>Investor relations</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+  <i class="read" id="read"></i>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-in" id="sheetIn"></div></div>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<div class="pal" id="pal" aria-hidden="true">
+  <div class="pal-box" role="dialog" aria-label="Search the report">
+    <div class="pal-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palQ" placeholder="Search sections, notes, numbers…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+    <div class="pal-list" id="palList"></div>
+  </div>
+</div>
+<div class="lb" id="lb" aria-hidden="true"><button class="lb-x" id="lbX" type="button" aria-label="Close">×</button><div class="lb-in" id="lbIn"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
