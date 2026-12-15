@@ -21,47 +21,47 @@
   const layer = {
     reconos: {
       stage: "live", flags: ["zero", "payments", "discovery", "data"],
-      outcome: "17 leakage checks, live",
+      outcome: "15+ leakage checks, live",
       lens: "Narrowing the buyer is what made it buildable. The first scope had a real problem and the wrong customer. And 'Claim vs Check' is a product decision: finding less and being right about it is the product."
     },
     mid: {
       stage: "live", flags: ["zero", "execution", "payments", "data"],
-      outcome: "99.0% bank replies auto-applied",
+      outcome: "99% automated in synthetic tests",
       lens: "Getting the unit of work right (merchant + MCC + acquirer) made every downstream metric honest. I chose a per-request timeline over a pie chart, because the pie chart would have been arithmetically wrong."
     },
     h2h: {
       stage: "shipped", flags: ["pricing", "experiment", "discovery", "gtm", "execution"],
-      outcome: "~$110K in 2 months · 6x ROAS",
-      lens: "Growth came from fixing the funnel, not from budget. Tiers named for where the buyer is stuck turned the upgrade into a diagnosis instead of an upsell."
+      outcome: "~$95K gross bookings in 2 months",
+      lens: "Growth came from fixing the funnel: drop-off from 72% to 45%, then a free first step and a cleaner checkout. And tiers named for where the buyer is stuck make the recommendation a diagnosis instead of an upsell."
     },
     "pp-routing": {
       stage: "shipped", flags: ["payments", "experiment", "data"],
-      outcome: "₹8 Cr saved a year",
-      lens: "Payment success rate is a growth metric, not ops hygiene. Weekly decisions from SQL dashboards, every route change A/B tested."
+      outcome: "₹8 Cr/yr projected savings",
+      lens: "Payment economics has two levers: what each transaction costs and whether it succeeds. Model the first, trace the second across every failure dimension, and A/B test a route change on split traffic before it scales."
     },
     "pp-recon": {
       stage: "shipped", flags: ["payments", "data", "execution"],
-      outcome: "₹15+ Cr recovered",
-      lens: "The expensive failures are quiet: money that drifts rather than disappears. This is the problem that later became ReconOS."
+      outcome: "₹15 Cr excess charges recovered",
+      lens: "The expensive failures are quiet: a rate that doesn't match the agreement, charged month after month. Two years of MDR data is where it shows up. This is the problem that later became ReconOS."
     },
     "pp-migration": {
       stage: "shipped", flags: ["execution", "payments"],
-      outcome: "95% traffic moved in 3 months",
-      lens: "Big migrations are won by phasing and monitoring, not by a launch date. Shift in tranches, watch the guardrails, never let users feel a dip."
+      outcome: "95%+ card traffic in ~5 months",
+      lens: "Routing can only be as smart as the plumbing underneath it. Moving card traffic onto MCC-based MIDs is what made merchant-level routing possible."
     },
     "pp-golive": {
       stage: "shipped", flags: ["execution", "discovery", "payments"],
-      outcome: "53% faster go-live",
-      lens: "Mapping the workflow before fixing it: 10 stages across teams showed where the days went. Faster go-live is a growth lever, not an ops metric."
+      outcome: "53% faster onboarding",
+      lens: "A 10-stage workflow with SLA tracking showed where the days went. Faster onboarding is a growth lever, not an ops metric."
     },
     "pp-launches": {
-      stage: "shipped", flags: ["execution", "payments", "gtm"],
-      outcome: "4 network launches",
-      lens: "Owning requirements, UAT and go-live with external partners (banks, networks, PSPs) is most of what launching a payment capability takes."
+      stage: "shipped", flags: ["execution", "payments"],
+      outcome: "5 bank & PSP integrations",
+      lens: "Settlement files, refund TATs and response codes are the product, as far as a partner is concerned. Owning requirements, UAT and launch with banks and PSPs is most of what a payment integration takes."
     },
     foundit: {
       stage: "shipped", flags: ["gtm", "execution", "data"],
-      outcome: "₹6.94 L revenue · 10.1% EBT",
+      outcome: "₹6.94 L sales · 10.1% EBT",
       lens: "Real customers, real cash and a weekly P&L. 62% of revenue came from a channel nobody planned for, which is why I always look for the second channel."
     },
     routeiq: {
@@ -76,7 +76,7 @@
     },
     wowworld: {
       stage: "spec", flags: ["pricing", "discovery", "gtm", "data"],
-      outcome: "₹5.2 Cr SOM · placed 3rd",
+      outcome: "₹5.2 Cr SOM · 3rd of 60+",
       lens: "A ₹10 sachet to an ₹89 carton is a ladder from impulse to habit. Market size was built up from the pilot, not taken as a share of India."
     },
     prolectro: {
@@ -95,83 +95,83 @@
   /* Career as release notes, newest first */
   const releases = [
     {
-      v: "3.0", tag: "latest", date: "2026 – present", org: "Masters' Union", logo: "assets/logos/masters-union.svg",
+      v: "3.0", tag: "latest", date: "2026 – 2027", org: "Masters' Union", logo: "assets/logos/masters-union.svg",
       title: "PGP in Technology & Business Management, plus live builds",
-      body: "Moved into building: two products I built end to end and shipped, two revenue-earning ventures, and strategy pitched to CEOs.",
+      body: "Moved into building: two revenue-generating ventures (₹7.3 L combined), two products I built end to end and put live, and strategy pitched to CEOs.",
       changes: [
-        ["new", "ReconOS, a revenue-recovery product for D2C brands, is live with 17 leakage checks and 57 engine tests", "reconos"],
-        ["new", "MID Procurement, an event-sourced ops system with 283 tests, is a live build", "mid"],
-        ["new", "Found It: ₹6.94 L revenue in 3 months at 10.1% EBT, run on a weekly P&L", "foundit"],
-        ["new", "WOW! World category strategy placed 3rd, pitched to WOW! Momo's CEO", "wowworld"],
-        ["improved", "Perfora growth plan, ₹3 Cr → ₹6 Cr a month, pitched to Perfora's CEO", "perfora"],
+        ["new", "ReconOS, a revenue-assurance product for D2C brands, is a live MVP: 15+ leakage checks across 9 couriers and 6 gateways, 57 engine tests", "reconos"],
+        ["new", "MID Procurement Automation, a live prototype for 6 acquirers: 99% automation at 100% precision in synthetic tests (1,250 records, 626 bank emails)", "mid"],
+        ["new", "Found It: ₹6.94 L in sales in 3 months, owning ~₹4 L of B2B revenue across 3 product categories", "foundit"],
+        ["new", "WOW! World category strategy placed 3rd of 60+ teams, pitched to WOW! Momo's CEO", "wowworld"],
+        ["improved", "Perfora: a 2x revenue growth strategy to ₹6 Cr a month through checkout, RTO and retention, pitched to the CEO", "perfora"],
         ["new", "RouteIQ PRD and prototype for dynamic payment routing", "routeiq"]
       ]
     },
     {
       v: "2.5", date: "Aug 2025 – Jun 2026", org: "Cogent Infotech", logo: "assets/logos/cogent.svg",
       title: "Assistant Project Manager, Product Development",
-      body: "Took H2H, an expert-led US career-prep program, from pay-after-placement to upfront pricing, then launched it and ran the growth experiments.",
+      body: "Took H2H, a US career-prep product, through discovery, MVP, pricing, launch and growth, moving it from pay-after-placement to fixed upfront pricing.",
       changes: [
-        ["new", "Launched H2H to 2 personas across 5 US states: ~$110K in 2 months at 6x ROAS", "h2h"],
-        ["improved", "Sign-ups 4.6×: form drop-off cut from 72% to 45%, 18% of drop-offs recovered by email", "h2h"],
-        ["improved", "Pricing pivot from ISA to upfront tiers ($499 to $1,300); 22% of $499 buyers upgraded", "h2h"],
-        ["new", "0–100 LinkedIn scoring model on 5 metrics that anchored all 3 tiers", "h2h"],
-        ["fixed", "On-time delivery held at 90% across 150+ orders with SLAs and SOPs for 3 teams", "h2h"]
+        ["new", "Launched H2H: ~$95K in gross bookings in 2 months, from a launch roadmap, pricing and packages I defined", "h2h"],
+        ["improved", "Monthly sign-ups 4.6× (65 → 300), with funnel drop-off cut from 72% to 45%", "h2h"],
+        ["improved", "~8% paid conversion (120 of 1,580) from a free résumé audit and checkout fixes", "h2h"],
+        ["new", "Pivot from ISA to fixed upfront pricing, validated by 60+ user interviews and 15+ competitor reviews", "h2h"],
+        ["new", "MVP success metrics, 20 US states prioritised, journeys for 2 personas, 4 teams aligned", "h2h"]
       ]
     },
     {
       v: "2.0", date: "Jul 2024 – Jun 2025", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Senior Operations Analyst, Product & Payments",
-      body: "Promoted. Owned integrations, routing and onboarding for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip.",
+      body: "Promoted. Merchant payment platform scalability, transaction reliability and payment economics.",
       changes: [
-        ["improved", "₹8 Cr saved a year by optimising acquiring-bank allocation and routing", "pp-routing"],
-        ["improved", "+4 pp travel payment success from A/B-tested routes", "pp-routing"],
-        ["fixed", "₹15+ Cr recovered by tracing reconciliation mismatches with Finance and Recon", "pp-recon"],
-        ["new", "95% of payment traffic migrated across acquiring banks in 3 months", "pp-migration"],
-        ["new", "4 network launches: CVV-less, PAR API, Visa Direct, MoneySend", "pp-launches"]
+        ["fixed", "₹15 Cr in excess charges recovered by reconciling 2 years of MDR data and resolving rate and MCC gaps", "pp-recon"],
+        ["new", "₹8 Cr in projected annual savings identified by modelling merchant MDR differences and expected volumes", "pp-routing"],
+        ["new", "95%+ of card traffic migrated in ~5 months to dedicated MCC-based MIDs, enabling merchant-level routing", "pp-migration"],
+        ["improved", "Travel payment success 78% → 82%, from offer-mapping gaps found via SQL and validated fixes", "pp-routing"],
+        ["improved", "Acquiring routes A/B tested on split traffic; failures analysed across 5 dimensions", "pp-routing"]
       ]
     },
     {
       v: "1.0", date: "Jun 2023 – Jun 2024", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Operations Analyst, Payments",
-      body: "First production release. Merchant onboarding, bank integrations and the go-live process.",
+      body: "First production release. Merchant onboarding workflows and payment platform integrations.",
       changes: [
-        ["fixed", "Go-live turnaround cut 53% (Cards) and 40% (NetBanking) by mapping a 10-stage workflow", "pp-golive"],
-        ["new", "360 merchant go-lives in one upload, from requirements for a bulk config tool", "pp-golive"],
-        ["new", "5+ bank and PSP integrations: requirements, UAT and go-live", "pp-launches"]
+        ["fixed", "Onboarding TAT cut 53% (Cards) and 40% (NetBanking) via a 10-stage Salesforce workflow with SLA tracking", "pp-golive"],
+        ["new", "360 merchant setups in one run, by defining bulk configuration needs and validating routing", "pp-golive"],
+        ["new", "5 bank and PSP integrations across Cards and NetBanking, from requirements to UAT and launch", "pp-launches"]
       ]
     },
     {
       v: "0.9", tag: "beta", date: "2020 – 2023", org: "Christ University", logo: "assets/logos/christ.svg",
       title: "BBA (Hons), Finance · GPA 9.07/10",
-      body: "Dissertation on UPI adoption in India: 211 users, 7 behavioural constructs, regression in SPSS. Trust, usability and perceived usefulness came out as the drivers. Head of the theatre club.",
+      body: "Dissertation on UPI adoption in India (sole researcher): 211 users across 7 constructs in SPSS. Trust and usability came out as the drivers. Head of Live Illusion Productions, the theatre club.",
       changes: []
     },
     {
-      v: "0.1", tag: "alpha", date: "2018", org: "Saint Kabir Public School", logo: "assets/logos/school.svg",
+      v: "0.1", tag: "alpha", date: "2020", org: "Saint Kabir Public School", logo: "assets/logos/school.svg",
       title: "CBSE Class XII (Commerce) · 94.8%",
-      body: "Outclass Team President.",
+      body: "Ranked in the top 5% of the batch. Outclass Team President.",
       changes: []
     }
   ];
 
   const builds = [
-    { id: "reconos", name: "ReconOS", url: "https://www.reconos.in", host: "reconos.in", status: "Live", note: "17 checks · 6 gateways · 9 couriers" },
-    { id: "mid", name: "MID Procurement", url: "https://workflowmidprocurement.vercel.app/", host: "workflowmidprocurement.vercel.app", status: "Live build", note: "Event-sourced · 283 tests" },
+    { id: "reconos", name: "ReconOS", url: "https://www.reconos.in", host: "reconos.in", status: "Live", note: "15+ checks · 6 gateways · 9 couriers" },
+    { id: "mid", name: "MID Procurement", url: "https://workflowmidprocurement.vercel.app/", host: "workflowmidprocurement.vercel.app", status: "Live prototype", note: "6 acquirers · 99% automated in synthetic tests" },
     { id: "routeiq", name: "RouteIQ", url: "https://route-wise-ai-51.lovable.app", host: "route-wise-ai-51.lovable.app", status: "Prototype", note: "Dynamic routing PRD" },
     { id: "prolectro", name: "Prolectro", url: "https://partner-project-glow.lovable.app", host: "partner-project-glow.lovable.app", status: "Waitlist", note: "GTM waitlist page" }
   ];
 
   const kpis = [
-    { v: 8, pre: "₹", suf: " Cr/yr", label: "saved by payment routing", prov: "result", id: "pp-routing", spark: [4, 6, 5, 9, 11, 10, 15, 18] },
-    { v: 15, pre: "₹", suf: "+ Cr", label: "recovered in reconciliation", prov: "result", id: "pp-recon", spark: [3, 5, 8, 7, 12, 14, 16, 19] },
-    { v: 110, pre: "~$", suf: "K", label: "0→1 launch revenue in 2 months", prov: "result", id: "h2h", spark: [1, 2, 4, 7, 11, 14, 17, 20] },
-    { v: 4.6, pre: "", suf: "×", label: "sign-ups from funnel fixes", prov: "result", id: "h2h", dec: 1, spark: [2, 2, 3, 5, 9, 12, 15, 19] }
+    { v: 15, pre: "₹", suf: " Cr", label: "excess charges recovered (2 yrs of MDR data)", prov: "result", id: "pp-recon", spark: [3, 5, 8, 7, 12, 14, 16, 19] },
+    { v: 8, pre: "₹", suf: " Cr/yr", label: "projected savings identified", prov: "result", id: "pp-routing", spark: [4, 6, 5, 9, 11, 10, 15, 18] },
+    { v: 95, pre: "~$", suf: "K", label: "gross bookings in 2 months, 0→1 launch", prov: "result", id: "h2h", spark: [1, 2, 4, 7, 11, 14, 17, 20] },
+    { v: 4.6, pre: "", suf: "×", label: "monthly sign-ups (65 → 300)", prov: "result", id: "h2h", dec: 1, spark: [2, 2, 3, 5, 9, 12, 15, 19] }
   ];
 
   const roles = ["Product Manager", "0→1 builder", "payments PM", "pricing nerd", "growth PM"];
 
-  const toolkit = ["SQL dashboards", "A/B testing", "PRDs & specs", "Driver trees", "Unit economics", "Financial modelling", "Survey design", "SPSS regression", "Prototyping", "Workflow mapping"];
+  const toolkit = ["SQL dashboards", "A/B testing", "PRDs & specs", "Driver trees", "Unit economics", "Financial modelling", "Survey design", "SPSS", "Prototyping", "Workflow mapping"];
 
   const faq = [
     ["What roles am I looking for?", "Product Manager and APM roles, especially on 0→1 teams, payments and fintech, pricing and monetisation, or growth. I'm comfortable in both the spreadsheet and the spec."],

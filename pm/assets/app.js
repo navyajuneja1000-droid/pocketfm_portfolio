@@ -140,7 +140,7 @@
         ${sparkSVG(k.spark, colors[i], "sg" + i)}
       </a>`).join("");
     const builds = PM.builds.map((b, i) => {
-      const proto = b.status !== "Live" && b.status !== "Live build";
+      const proto = !b.status.startsWith("Live");
       return `<a href="${b.url}" target="_blank" rel="noopener">
         <span class="nm"><i class="dot ${proto ? "warn" : "live"}"></i>${esc(b.name)}</span>
         <span class="st ${proto ? "proto" : ""}">${esc(b.status)}</span>
@@ -151,9 +151,9 @@
     }).join("");
     const rels = PM.releases.slice(0, 4).map((r) => `<a href="#/changelog"><span class="v">v${r.v}${r.tag === "latest" ? " · latest" : ""}</span><b>${esc(r.org)}</b><small>${esc(r.date)}</small></a>`).join("");
     const tick = [
-      ["Shipped", "ReconOS, live at reconos.in"], ["Saved", "₹8 Cr a year in payment routing"], ["Recovered", "₹15+ Cr in reconciliation"],
-      ["Launched", "H2H, ~$110K in 2 months at 6x ROAS"], ["Built", "MID Procurement, 283 tests"], ["Migrated", "95% of bank traffic in 3 months"],
-      ["Pitched", "Perfora ₹3 → ₹6 Cr to the CEO"], ["Placed 3rd", "WOW! World category pitch"], ["Ran", "Found It on a weekly P&L, 10.1% EBT"]
+      ["Shipped", "ReconOS, live at reconos.in"], ["Recovered", "₹15 Cr in excess charges"], ["Identified", "₹8 Cr a year in projected savings"],
+      ["Launched", "H2H, ~$95K gross bookings in 2 months"], ["Automated", "99% of MID records in synthetic tests"], ["Migrated", "95%+ of card traffic in ~5 months"],
+      ["Pitched", "Perfora a 2x plan to ₹6 Cr/month"], ["Placed 3rd", "of 60+ teams, WOW! Momo category"], ["Co-built", "Found It, ₹6.94 L in sales"], ["Won", "MU Startup Weekend, 20+ teams"]
     ].map(([a, b]) => `<span><i class="dot acc2"></i><b>${a}</b>${esc(b)}</span>`).join("");
     return `
     <div class="bento">
@@ -162,7 +162,7 @@
         <div class="hero-top"><span class="pill"><i class="dot live"></i>v3.0 shipped · Dec 2026</span><span class="pill ghost">Product Manager · Payments · 0→1</span></div>
         <h1>${h1}</h1>
         <div class="typed">&gt; navya --role <b id="typed"></b><span class="caret"></span></div>
-        <p class="sub">Two years inside PhonePe's payment rails, a 0→1 launch that made ~$110K in two months, and products I've built and shipped myself. Explore me like you'd explore a product.</p>
+        <p class="sub">Two years inside PhonePe's payment rails, a 0→1 launch that generated ~$95K in gross bookings in two months, and products I've built and put live myself. Explore me like you'd explore a product.</p>
         <div class="hero-cta">
           <a class="btn primary mag" href="#/roadmap"><span>Explore the roadmap</span>${ic("arrow")}</a>
           <a class="btn mag" href="#/changelog"><span>Read the changelog</span></a>
@@ -177,7 +177,7 @@
           <div class="pf-rows">
             <div><small>Local time</small><b id="clock">--:--</b></div>
             <div><small>Based in</small><b>Gurgaon, IN</b></div>
-            <div><small>Experience</small><b>3+ yrs</b></div>
+            <div><small>Experience</small><b>~3 yrs</b></div>
             <div><small>Cases</small><b>${cases.length} · ${PM.builds.filter((b) => b.status.startsWith("Live")).length} live</b></div>
           </div>
           <div class="pf-actions">
@@ -413,7 +413,7 @@
         <article class="tile md rv">
           <div class="file">${ic("doc")}navya / README.md <span style="margin-left:auto">updated Dec 2026</span></div>
           <h1>Hi, I'm Navya. I build products that <span class="serif" style="color:var(--acc2)">move money.</span></h1>
-          <p style="margin-top:16px">I spent two years at <b>PhonePe</b> in payments: routing, reconciliation, bank migrations and merchant go-lives for ₹500+ Cr TPV travel merchants. At <b>Cogent Infotech</b> I took a career-prep product from pay-after-placement to upfront pricing and launched it to ~$110K in two months. Now at <b>Masters' Union</b>, I build and ship my own products (ReconOS and MID Procurement are live) and pitch strategy to CEOs.</p>
+          <p style="margin-top:16px">I spent two years at <b>PhonePe</b> in payments: payment economics, MDR reconciliation, MID migration, merchant onboarding and bank integrations. At <b>Cogent Infotech</b> I took a US career-prep product from pay-after-placement to fixed pricing and launched it to ~$95K in gross bookings in two months. Now at <b>Masters' Union</b>, I build my own products (ReconOS and MID Procurement are live) and pitch strategy to CEOs.</p>
           <p style="margin-top:12px">I gravitate to problems with no error message: money that drifts, funnels that leak, workflows where nobody can say where the week went.</p>
           <h2>How I work</h2>
           <div class="princ">${NJ.habits.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
@@ -423,7 +423,7 @@
           <div class="edu">${edu.map((o) => `<div><img src="${o.logo}" alt=""><span><b>${esc(o.org)}</b><small>${esc(o.title)} · ${esc(o.when)}</small></span></div>`).join("")}</div>
           <h2>Certifications</h2>
           <div class="edu">${NJ.certs.map(([a, b]) => `<div><span class="mk" style="width:34px;height:34px;border-radius:8px">✓</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span></div>`).join("")}</div>
-          <h2>Off the clock</h2>
+          <h2>Leadership & awards</h2>
           <div class="awards">${NJ.offclock.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
           <h2>FAQ</h2>
           <div class="faq">${PM.faq.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
@@ -502,7 +502,7 @@
     if (first || reduce || !document.startViewTransition) { first = false; go(); return; }
     if (morphEl) morphEl.style.viewTransitionName = "prd-title";
     const t = document.startViewTransition(() => { if (morphEl) morphEl.style.viewTransitionName = ""; go(); });
-    t.finished.catch(() => {});
+    t.ready.catch(() => {}); t.finished.catch(() => {});
   }
   let pendingMorph = null;
   window.addEventListener("hashchange", () => {
@@ -693,7 +693,7 @@
       state.view = b.dataset.v; store.set("nv-view", state.view);
       $$("button", seg).forEach((x) => x.classList.toggle("on", x === b)); place();
       const swap = () => { $("#rmBody").outerHTML = `<div id="rmBody">${new DOMParser().parseFromString(pageRoadmap(), "text/html").querySelector("#rmBody").innerHTML}</div>`; hydrateLite(); applyFilter(); };
-      if (document.startViewTransition && !reduce) document.startViewTransition(swap); else swap();
+      if (document.startViewTransition && !reduce) { const vt = document.startViewTransition(swap); vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else swap();
     });
   }
   function hydrateLite() { $$("#rmBody .rv").forEach((el) => io.observe(el)); }

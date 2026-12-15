@@ -1,5 +1,5 @@
 /* =========================================================
-   Navya Juneja · portfolio content, written for Pocket FM growth roles
+   Navya Juneja · portfolio content (figures reconciled to the résumé)
    Every figure carries a provenance label:
    result = achieved · built = shipped/working · modelled = my assumption
    target = success criterion · sourced = external / survey, cited
@@ -51,28 +51,27 @@ window.NJ = {
       id: "reconos", code: "CASE-01", seller: "navya", cats: ["payments",  "build",  "d2c"],
       name: "ReconOS — Revenue recovery for D2C brands",
       short: "ReconOS", kind: "Shipped product", badge: "Live", date: "Oct 2026 – present", sort: 202610,
-      price: { v: "17", u: "leakage checks", strike: "", off: "57 engine tests", prov: "built" },
+      price: { v: "15+", u: "leakage checks", strike: "", off: "57 engine tests", prov: "built" },
       hook: "Traces every order from sale to bank — and writes the claim email.",
-      poster: { bg: "#2A0E2E", fg: "#FFE0F2", accent: "#F43397", big: "17", small: "leakage checks · 6 gateways · 9 couriers" },
+      poster: { bg: "#2A0E2E", fg: "#FFE0F2", accent: "#F43397", big: "15+", small: "leakage checks · 6 gateways · 9 couriers" },
       media: [
         { type: "video", src: "assets/work/reconos-teaser.mp4", poster: "assets/work/reconos-teaser-poster.jpg", alt: "ReconOS, 30-second product teaser" }
       ],
       links: [{ t: "Open reconos.in", u: "https://www.reconos.in" }],
-      pfm: "Every coin top-up is a payment that has to land: store payouts net of commission, web-store gateway settlements, refunds and chargebacks across 20+ countries. ReconOS is that discipline (trace each rupee from purchase to bank), and it's the same instinct that asks whether the revenue a growth dashboard reports is the revenue that actually settled.",
       summary: {
         problem: "D2C brands pay a payment gateway and a courier for every order. Both deduct their own fees, and nobody checks either against the agreed rate card. A ₹14 overcharge on one shipment is invisible; across a month of orders it is a salary.",
         did: "A browser-based audit. Drop in last month's exports and the rate cards, and every order is traced from sale to bank, with a claim email ready to send.",
         landed: "Live at reconos.in and in early access. No customers or recovered amounts yet — and the page says so."
       },
       details: [
-        ["My role", "Problem definition, scope, the checks themselves, pricing, and the build"],
+        ["My role", "Founder & product lead: problem, scope, prioritising COD, RTO, freight billing and weight-dispute checks, pricing, the build"],
         ["Output", "Working product, 57 engine tests, live site, early-access sign-up"],
-        ["Category", "Revenue recovery for Indian Shopify D2C brands · Live MVP"],
+        ["Category", "E-commerce logistics & revenue assurance for Indian Shopify D2C brands · Live MVP"],
         ["When", "October 2026 – present"]
       ],
       metrics: [
         { v: "6 + 9", l: "gateways and couriers supported by name", p: "built" },
-        { v: "17", l: "leakage checks in five families", p: "built" },
+        { v: "15+", l: "leakage and reconciliation checks", p: "built" },
         { v: "57", l: "engine tests — one fails if a planted leak is missed or a clean order is flagged", p: "built" }
       ],
       sections: [
@@ -104,7 +103,6 @@ window.NJ = {
       ],
       links: [],
       deck: { u: "assets/decks/Perfora-Growth-Plan-Navya-Juneja.pdf", t: "Perfora growth plan", pages: 3, size: "0.3 MB" },
-      pfm: "Spend went up, revenue didn't, because customers leaked at checkout, at the doorstep and after the first order. Pocket FM's version of that funnel is install → free episodes → paywall → first coin pack → repeat top-up. The lesson carries over: fix payer conversion and repeat top-ups before buying more installs, and release new UA budget only to channels whose payback clears the bar.",
       summary: {
         problem: "Perfora nearly doubled performance-marketing spend, yet website revenue stayed stuck at ~₹3 Cr a month, conversion sat at 1.9–2.4% and RTO rose from ~10% to 18%. The brief: a single data-backed plan to reach ₹6 Cr in six months while improving profitability.",
         did: "Diagnosed the full funnel from the case workbook, built a driver tree (sessions × CVR × AOV × repeat × delivery) to bridge ₹3 Cr to ₹6 Cr lever by lever, designed two randomised beta tests, and laid out a gated six-month roadmap with a KPI scorecard. Pitched it to Perfora's CEO.",
@@ -143,10 +141,10 @@ window.NJ = {
     {
       id: "mid", code: "CASE-03", seller: "navya", cats: ["build",  "payments"],
       name: "MID Procurement Automation — event-sourced ops system",
-      short: "MID Procurement", kind: "System design & live build", badge: "Live build", date: "Sep 2026 – present", sort: 202609,
-      price: { v: "99.0%", u: "bank replies auto-applied", strike: "", off: "283 tests", prov: "modelled" },
+      short: "MID Procurement", kind: "Workflow automation · live prototype", badge: "Live prototype", date: "Sep 2026 – present", sort: 202609,
+      price: { v: "99%", u: "automation at 100% precision", strike: "", off: "synthetic test", prov: "modelled" },
       hook: "Four teams, six banks, and nobody could say where the weeks went.",
-      poster: { bg: "#F3E8FF", fg: "#3B1361", accent: "#9F2089", big: "99.0%", small: "bank replies applied without a human" },
+      poster: { bg: "#F3E8FF", fg: "#3B1361", accent: "#9F2089", big: "99%", small: "automation at 100% precision · synthetic test" },
       media: [
         { type: "img", src: "assets/work/mid-scorecard.png", alt: "Acquirer scorecard from the MID procurement dashboard" },
         { type: "img", src: "assets/work/mid-timeline.png", alt: "Per-request timeline with overlapping party clocks" }
@@ -156,19 +154,20 @@ window.NJ = {
         { t: "Read the PRD", u: "https://github.com/navyajuneja1000-droid/MID-Procurement-Workflow/blob/HEAD/PRD.md" },
         { t: "The repository", u: "https://github.com/navyajuneja1000-droid/MID-Procurement-Workflow" }
       ],
-      pfm: "Launching a new language, market or payment method is a request many teams touch: content, localisation, payments, store listings, marketing. A tracker that can say a launch is late but not whose time it was is how it slips a quarter. This is the system for exactly that problem.",
       summary: {
         problem: "A merchant cannot go live until an acquiring bank issues a MID. Four teams and six banks touch every request, and the old tracker could show that a request was late but not where the time went.",
-        did: "An event-sourced web app that times each party separately, reads bank replies out of the inbox, and checks intake data before it costs a bank cycle. Written up as a full PRD, with 283 tests.",
-        landed: "99.0% of bank replies applied without a human — measured on a seeded synthetic dataset (360 merchants, 1,376 requests, 626 bank emails), not live traffic."
+        did: "Prototyped the workflow for 6 acquirers: merchant intake, bank file generation, reply parsing and status tracking. Event-based SLA tracking and exception handling, with configurable rules that flag intake gaps before they cost a bank cycle. Written up as a full PRD, with 283 tests.",
+        landed: "99% automation at 100% precision in synthetic testing, on 1,250 records from 626 bank emails. Synthetic data, not live traffic, and labelled as such."
       },
       details: [
         ["My role", "Built end to end — data model, turnaround rules, bank reply parser, intake checks and dashboard"],
-        ["Output", "Working web application, tested against a seeded synthetic dataset"],
+        ["Output", "Live prototype, tested on a synthetic dataset of 1,250 records from 626 bank emails"],
         ["Context", "MID procurement across Indian acquiring, generalised from operator experience · acquirer names invented"],
         ["When", "September 2026 – present"]
       ],
       metrics: [
+        { v: "99%", l: "automation at 100% precision, synthetic test on 1,250 records from 626 bank emails", p: "modelled" },
+        { v: "6", l: "acquirer workflows: intake, bank file generation, reply parsing, status tracking", p: "built" },
         { v: "~1,000", l: "requests a month, run by three people from a hand-updated sheet", p: "modelled" },
         { v: "30–40%", l: "of requests bounced by the bank for missing information", p: "modelled" },
         { v: "283", l: "tests, each one a rule from the PRD written down", p: "built" }
@@ -189,21 +188,20 @@ window.NJ = {
 
     {
       id: "foundit", code: "CASE-04", seller: "mu", cats: ["d2c",  "growth"],
-      name: "Found It — Jaipur-sourced D2C brand, run on a weekly P&L",
-      short: "Found It", kind: "Venture building · team venture", badge: "Real revenue", date: "Jul – Sep 2026", sort: 202607,
+      name: "Found It — D2C e-commerce venture, run on a weekly P&L",
+      short: "Found It", kind: "Co-founder · D2C e-commerce & dropshipping", badge: "Real revenue", date: "Jul – Sep 2026", sort: 202607,
       price: { v: "₹6.94 L", u: "revenue in 3 months", strike: "", off: "10.1% EBT", prov: "result" },
       hook: "Sourcing from Jaipur workshops, selling at Gurugram stalls.",
       poster: { bg: "#FFF1D6", fg: "#5A2A00", accent: "#E8730C", big: "₹6.94 L", small: "revenue · 3 months · real customers" },
       media: [],
       links: [],
-      pfm: "Real customers, real cash and a weekly P&L, restocking by what sells and cutting what doesn't. It's the content-portfolio question in miniature: which shows earn their marketing spend, and which are shelf space. 62% of revenue came from a channel nobody planned for, which is why I always look for the second channel.",
       summary: {
-        problem: "Build an ethnic and lifestyle retail brand from nothing with a Masters' Union team: source from Jaipur workshops, sell at Gurugram stalls, and make it pay inside three months.",
-        did: "Led sourcing, sales and people management, ran the venture on a weekly P&L, and opened a corporate gifting channel through cold emails and catalogues.",
+        problem: "Build a D2C e-commerce brand from nothing with a Masters' Union team, across 3 product categories (copper bottles, apparel and accessories), and make it pay inside three months.",
+        did: "Owned ~₹4 L of B2B sales from outreach to fulfilment, with COD exposure. Managed inventory across the 3 categories, fulfilled through Shiprocket's merchant dashboard, and ran the venture on a weekly P&L.",
         landed: "₹6.94 L revenue in three months at 13.1% gross margin and 10.1% EBT, from real customers. The B2B gifting channel brought in 62% of it."
       },
       details: [
-        ["My role", "Led sourcing, sales and people management"],
+        ["My role", "Co-founder · B2B sales, inventory and fulfilment"],
         ["Team", "Co-launched with a Masters' Union team"],
         ["When & where", "July – September 2026 · Gurugram"],
         ["Source of truth", "The weekly P&L workbook — every number here comes from it"]
@@ -244,16 +242,15 @@ window.NJ = {
       ],
       links: [],
       deck: { u: "assets/decks/WOW-World-Pitch-Deck.pdf", t: "WOW! World pitch deck", pages: 19, size: "2.4 MB" },
-      pfm: "A ₹10 sachet to an ₹89 carton is a ladder from impulse to habit, which is exactly the job of a coin-pack ladder. The first top-up should be cheap enough to buy on impulse after a cliffhanger; the bigger pack should be the obviously better deal once the listener is hooked. Price per meal there, price per episode here.",
       summary: {
         problem: "WOW! Momo's packaged-foods business already sells frozen momos, cup and pouch noodles, ready-to-eat biryani and sauces. The brief: find the next category, and prove market gap, brand fit, size, SKUs, pricing and commercial viability.",
         did: "With a five-person Masters' Union team, we found the gap through customer interviews and a Reddit test: the shelf barely goes past Schezwan. I owned pricing, unit economics and SOM — the price ladder against the shelf, contribution for every SKU, and a pilot-first market size.",
-        landed: "WOW! World: three global-inspired masalas across six SKUs from ₹10 to ₹99, a ₹54 L gated pilot in nine quick-commerce clusters, and money back by 2028. Placed 3rd, pitching to WOW! Momo's CEO."
+        landed: "WOW! World: three global-inspired masalas across six SKUs from ₹10 to ₹99, a ₹54 L gated pilot in nine quick-commerce clusters, and money back by 2028. Placed 3rd of 60+ teams, pitching to WOW! Momo's CEO."
       },
       details: [
         ["My role", "Pricing, unit economics and SOM"],
         ["Team", "Saanvi Jindal, Yash Dhariwal, Tarushi Tyagi, Anjali Lodha & Navya Juneja"],
-        ["Pitched to", "WOW! Momo's CEO · placed 3rd"],
+        ["Pitched to", "WOW! Momo's CEO · placed 3rd of 60+ teams"],
         ["Research", "On-camera customer interviews in Delhi, an r/delhi thread, shelf and competitor pricing"],
         ["Note", "Pack designs are concept mock-ups made by the team"]
       ],
@@ -289,11 +286,10 @@ window.NJ = {
       poster: { bg: "#E6F6F0", fg: "#0B4A35", accent: "#038D63", big: "≥ 2 pp", small: "payment success target · 4 guardrails" },
       media: [],
       links: [{ t: "Open the prototype", u: "https://route-wise-ai-51.lovable.app" }],
-      pfm: "Every failed top-up is a listener who hit the paywall at a cliffhanger, decided to pay, and couldn't. It's the highest-intent moment in the funnel. Payment success rate is a growth metric: +4 pp at PhonePe was revenue, not ops hygiene.",
       summary: {
         problem: "A gateway that was the right choice this morning can be the wrong one this afternoon. Static rules keep sending traffic into a degraded path until a human notices — and by then the transactions are lost.",
         did: "The PRD for an MVP routing engine: success and guardrail metrics, six deliberate non-goals, edge cases, and a working prototype.",
-        landed: "A specification and prototype, not a shipped product. It generalises routing work I did at PhonePe that saved ₹8 Cr a year."
+        landed: "A specification and prototype, not a shipped product. It generalises the routing and payment-economics work I did at PhonePe."
       },
       details: [
         ["My role", "Problem framing, PRD, success and guardrail metrics, scope boundaries"],
@@ -322,45 +318,42 @@ window.NJ = {
       id: "h2h", code: "CASE-07", seller: "cogent", cats: ["growth",  "pricing",  "build"],
       name: "H2H — 0→1 career-prep product: pricing, growth & launch",
       short: "H2H at Cogent", kind: "Professional · 0→1 product", badge: "Launched", date: "Aug 2025 – Jun 2026", sort: 202508,
-      price: { v: "~$110K", u: "revenue in 2 months", strike: "", off: "6x ROAS", prov: "result" },
-      hook: "From pay-after-placement to upfront pricing, then a launch that made ~$110K in two months.",
-      poster: { bg: "#E3EEFF", fg: "#0B3C7D", accent: "#1C6DD0", big: "~$110K", small: "in 2 months at 6x ROAS" },
+      price: { v: "~$95K", u: "gross bookings in 2 months", strike: "", off: "4.6× sign-ups", prov: "result" },
+      hook: "From pay-after-placement to upfront pricing, then a launch that generated ~$95K in gross bookings in two months.",
+      poster: { bg: "#E3EEFF", fg: "#0B3C7D", accent: "#1C6DD0", big: "~$95K", small: "gross bookings in 2 months" },
       media: [],
       links: [],
-      pfm: "Sign-ups grew 4.6× from fixing the funnel, not from budget: form drop-off cut from 72% to 45%, 18% of drop-offs won back by email, and a free résumé audit as the first, no-risk step that converted 8% of 1,500+ sign-ups to paid. Free episodes do the same job at Pocket FM. Tiers named for where the buyer is stuck (22% of $499 buyers upgraded) is how I'd think about coin packs and passes: price on the moment, not the quantity.",
       summary: {
         problem: "US job seekers were buying point solutions (CV writers, LinkedIn optimisers, interview coaching) and still not getting callbacks. H2H's own offer, pay after placement (an ISA), left revenue waiting on each customer's job search.",
-        did: "Pivoted to upfront pricing after 60+ interviews, a payback analysis and 15+ rivals. Built a 5-metric LinkedIn scoring model (0–100), packaged ~30 features into 3 tiers ($499 to $1,300), launched to 2 personas across 5 priority US states, and ran the funnel experiments.",
-        landed: "~$110K in 2 months at 6x ROAS. Sign-ups grew 4.6×, 8% of 1,500+ sign-ups converted to paid, 22% of $499 buyers upgraded, and 90% of 150+ orders were delivered on time."
+        did: "Validated upfront pricing through 60+ user interviews and 15+ competitor reviews, pivoting from an ISA to fixed pricing. Defined MVP success metrics, prioritised 20 US states on persona fit and market opportunity, defined requirements and journeys for 2 personas, aligned 4 teams on the MVP, and defined the launch roadmap, pricing and packages.",
+        landed: "~$95K in gross bookings in 2 months. Monthly sign-ups grew 4.6× (65 → 300) as funnel drop-off fell from 72% to 45%, and ~8% of sign-ups (120 of 1,580) converted to paid."
       },
       details: [
-        ["My role", "Assistant Project Manager — discovery, pricing, packaging, launch, growth experiments and delivery"],
+        ["My role", "Assistant Project Manager — discovery, pricing, MVP definition, launch and growth"],
         ["When", "Aug 2025 – Jun 2026 · Remote"],
-        ["Market", "US job seekers · 2 personas · 5 priority states"],
-        ["Output", "Upfront pricing, 3 tiers, a 0–100 LinkedIn score, the launch, delivery SLAs"]
+        ["Market", "US job seekers · 2 personas · 20 prioritised states"],
+        ["Output", "Fixed upfront pricing, 3 tiers, MVP success metrics, a 0–100 LinkedIn scoring rubric, the launch roadmap"]
       ],
       metrics: [
-        { v: "~$110K", l: "revenue in 2 months at 6x ROAS", p: "result" },
-        { v: "4.6×", l: "sign-ups: form drop-off cut from 72% to 45%, 18% of drop-offs recovered via email", p: "result" },
-        { v: "8%", l: "of 1,500+ sign-ups converted to paid, with a free résumé audit as the lead magnet", p: "result" },
-        { v: "22%", l: "of $499 buyers upgraded across the 3 tiers", p: "result" },
-        { v: "90%", l: "on-time delivery across 150+ orders", p: "result" },
-        { v: "60+", l: "interviews, a payback analysis and 15+ rivals behind the pricing pivot", p: "result" }
+        { v: "~$95K", l: "gross bookings in 2 months, from the launch roadmap, pricing and packages", p: "result" },
+        { v: "4.6×", l: "monthly sign-ups, 65 → 300, through funnel optimisation", p: "result" },
+        { v: "72% → 45%", l: "funnel drop-off", p: "result" },
+        { v: "~8%", l: "paid conversion (120 of 1,580), with a free résumé audit and checkout fixes", p: "result" },
+        { v: "60+", l: "user interviews and 15+ competitor reviews behind the pivot to fixed pricing", p: "result" },
+        { v: "20", l: "US states prioritised on persona fit and market-opportunity scores", p: "result" }
       ],
       sections: [
         { h: "The pivot: pay after placement → pay upfront",
-          p: "H2H began as an ISA: the customer pays once hired, so revenue waits on someone else's hiring cycle. After 60+ interviews, a payback analysis and benchmarking 15+ rivals, it moved to upfront pricing." },
+          p: "H2H began as an ISA: the customer pays once hired, so revenue waits on someone else's hiring cycle. After 60+ user interviews and 15+ competitor reviews, it moved to fixed upfront pricing." },
         { h: "Priced on where the buyer is stuck",
           tiers: [["Interview Accelerator", "$499", "Stuck before the interview"], ["Offer Builder", "$899", "Stuck at conversion"], ["Offer Accelerator", "$1,300", "Stuck at the offer"]],
-          p: "About 30 features packaged into three tiers, each named for where the buyer is failing. A 5-metric LinkedIn scoring model (0–100) made profile gaps measurable and anchored which tier a buyer needed, so the upgrade is a diagnosis rather than an upsell. 22% of $499 buyers upgraded." },
+          p: "Three tiers, each named for where the buyer is failing. A 0–100 LinkedIn scoring rubric standardised audits against search fit and market demand, so the recommended tier is a diagnosis rather than an upsell." },
         { h: "Two personas, failing for opposite reasons",
           compare: [["The Tech Transitioner · 22.6M", "26–40, moving into tech from sales, ops, teaching. Real skills buried in non-tech language; no portfolio."], ["The ATS Victim · 25.6M", "22–35, already qualified, 50–100+ applications a week off one generic résumé, auto-rejected on keywords."]],
-          p: "H2H launched to both. Addressable figures are platform-derived estimates (Modelled)." },
+          p: "Requirements and journeys were defined for both, and 20 US states were prioritised on persona fit and market opportunity. Addressable figures are platform-derived estimates (Modelled)." },
         { h: "Growth: fixing the funnel",
-          steps: [["The form · drop-off 72% → 45%", "Cut the sign-up form's drop-off from 72% to 45%."], ["Email recovery · 18% back", "Followed up the people who left the form; 18% of them came back."], ["Lead magnet · 8% to paid", "A free résumé audit, shipped with Engineering, as the first step. 8% of 1,500+ sign-ups went on to pay."]],
-          p: "Launched to 2 personas across 5 priority US states: ~$110K in 2 months at 6x ROAS, with sign-ups up 4.6×." },
-        { h: "Delivery",
-          p: "SLAs, SOPs and hand-offs set across 3 teams held on-time delivery at 90% across 150+ orders." }
+          steps: [["The funnel · drop-off 72% → 45%", "Funnel optimisation cut drop-off from 72% to 45%, and monthly sign-ups grew 4.6×, from 65 to 300."], ["Lead magnet · a free résumé audit", "A free résumé audit as the first, no-risk step into the product."], ["Checkout · ~8% to paid", "With checkout optimised, 120 of 1,580 sign-ups (~8%) converted to paid."]],
+          p: "~$95K in gross bookings in the first 2 months, from a launch roadmap, pricing and packages I defined." }
       ]
     },
 
@@ -378,7 +371,6 @@ window.NJ = {
         { type: "video", src: "assets/work/prolectro-teaser.mp4", poster: "assets/work/prolectro-teaser-poster.jpg", alt: "Prolectro campaign teaser" }
       ],
       links: [{ t: "Open the waitlist page", u: "https://partner-project-glow.lovable.app" }],
-      pfm: "41 of 74 people who had tried protein powder had quit, so we designed for the people who left, around the exact reason they left. Lapsed payers are Pocket FM's cheapest growth because they already believe in the product. Win them back by removing the reason they stopped (say, the cost of finishing a 500-episode series), not with a bigger discount.",
       summary: {
         problem: "41 of the 74 surveyed people who had tried protein powder had stopped. Could a product win back the people who bought protein once and quit?",
         did: "Created the brand; owned positioning, product definition and pricing; ran the 101-person survey the strategy argues from. Team of five.",
@@ -409,131 +401,105 @@ window.NJ = {
     /* ---------- PhonePe Store — professional wins ---------- */
     {
       id: "pp-routing", code: "PP-01", seller: "phonepe", cats: ["payments",  "phonepe",  "growth"],
-      name: "Merchant payment routing across Cards & NetBanking",
-      short: "Routing logic", kind: "PhonePe · Senior Ops Analyst", badge: "PhonePe", date: "2024 – 2025", sort: 202407,
-      price: { v: "₹8 Cr", u: "saved / year", strike: "", off: "+4 pp success", prov: "result" },
-      hook: "Optimised acquiring-bank allocation and routing for ₹500+ Cr TPV travel merchants.",
-      poster: { bg: "#5F259F", fg: "#FFFFFF", accent: "#C9A8FF", big: "₹8 Cr", small: "annualised savings from routing" },
+      name: "Payment economics: MDR modelling & payment success",
+      short: "Payment economics", kind: "PhonePe · Senior Ops Analyst", badge: "PhonePe", date: "2024 – 2025", sort: 202407,
+      price: { v: "₹8 Cr", u: "projected annual savings", strike: "", off: "78% → 82% success", prov: "result" },
+      hook: "Modelled what merchant pricing really cost, and traced where travel payments were failing.",
+      poster: { bg: "#5F259F", fg: "#FFFFFF", accent: "#C9A8FF", big: "₹8 Cr", small: "projected annual savings identified" },
       media: [], links: [],
-      pfm: "Routing decisions were made weekly from SQL dashboards of success rates, bank traffic and error codes, and A/B tested with Growth. The same loop applies to a top-up flow: which method, which gateway, which country, and what each failed attempt costs.",
       summary: {
-        problem: "Travel merchants like ixigo and MakeMyTrip push ₹500+ Cr of TPV through card and netbanking rails, where the wrong acquirer allocation costs money and conversions every day.",
-        did: "Optimised acquiring-bank allocation and payment routing across Cards and NetBanking; A/B tested routes with Growth, Engineering, Success and Testing.",
-        landed: "₹8 Cr saved annually, and a +4 pp lift in travel payment success."
+        problem: "Payment economics leaks quietly in two places: what each transaction costs (MDR) and whether it succeeds at all.",
+        did: "Modelled merchant MDR differences against expected volumes. Analysed transaction failures across 5 dimensions (issuers, acquirers, networks, card types and decline codes), found offer-mapping gaps via SQL and validated the fixes. A/B tested acquiring routes on split traffic to weigh authorisation success against processing cost.",
+        landed: "₹8 Cr in projected annual savings identified, and travel payment success up from 78% to 82%."
       },
-      details: [["Role", "Senior Operations Analyst – Product & Payments"], ["When", "Jul 2024 – Jun 2025 · Bengaluru"], ["Partners", "Growth, Engineering, Success, Testing"]],
+      details: [["Role", "Senior Operations Analyst – Product & Payments"], ["When", "Jul 2024 – Jun 2025 · Bengaluru"], ["Methods", "MDR modelling, SQL failure analysis, A/B tests on split traffic"]],
       metrics: [
-        { v: "₹8 Cr", l: "saved annually", p: "result" },
-        { v: "+4 pp", l: "travel payment success from A/B tested routes", p: "result" },
-        { v: "Weekly", l: "routing decisions from SQL dashboards", p: "result" }
+        { v: "₹8 Cr", l: "projected annual savings, from modelling merchant MDR differences and expected volumes", p: "result" },
+        { v: "78% → 82%", l: "travel payment success, after fixing offer-mapping gaps found via SQL", p: "result" },
+        { v: "5", l: "failure dimensions analysed: issuers, acquirers, networks, card types, decline codes", p: "result" }
       ],
       sections: []
     },
     {
       id: "pp-recon", code: "PP-02", seller: "phonepe", cats: ["payments",  "phonepe"],
-      name: "Historical payment reconciliation recovery",
-      short: "Recon recovery", kind: "PhonePe · Finance & Recon", badge: "PhonePe", date: "2024 – 2025", sort: 202406,
-      price: { v: "₹15+ Cr", u: "recovered", strike: "", off: "with Finance & Recon", prov: "result" },
-      hook: "Traced reconciliation mismatches and coordinated settlement fixes.",
-      poster: { bg: "#3A0E6B", fg: "#FFFFFF", accent: "#FFD166", big: "₹15+ Cr", small: "recovered from reconciliation" },
+      name: "MDR reconciliation: recovering excess charges",
+      short: "Recon recovery", kind: "PhonePe · Senior Ops Analyst", badge: "PhonePe", date: "2024 – 2025", sort: 202406,
+      price: { v: "₹15 Cr", u: "excess charges recovered", strike: "", off: "2 years of MDR data", prov: "result" },
+      hook: "Reconciled 2 years of MDR data and resolved the rate and MCC gaps behind the excess charges.",
+      poster: { bg: "#3A0E6B", fg: "#FFFFFF", accent: "#FFD166", big: "₹15 Cr", small: "excess charges recovered" },
       media: [], links: [],
-      pfm: "The expensive failures are quiet: money that drifts rather than disappears. At millions of small coin purchases a day across stores, gateways and currencies, a few rupees of drift per purchase adds up to a line item.",
       summary: {
-        problem: "Mismatches between what was transacted and what settled don't throw errors. They drift.",
-        did: "Led historical payment reconciliation with the Finance and Recon teams — tracing mismatches and coordinating settlement fixes.",
-        landed: "₹15+ Cr recovered. It's also why ReconOS exists."
+        problem: "A rate or MCC that doesn't match the agreement doesn't throw an error. The excess charge just repeats, transaction after transaction.",
+        did: "Reconciled 2 years of MDR data and resolved the rate and MCC gaps.",
+        landed: "₹15 Cr in excess charges recovered. It's also why ReconOS exists."
       },
-      details: [["Teams", "Finance, Recon"], ["Where", "PhonePe · Bengaluru"]],
-      metrics: [{ v: "₹15+ Cr", l: "recovered", p: "result" }],
+      details: [["Scope", "2 years of MDR data"], ["When", "Jul 2024 – Jun 2025 · Bengaluru"]],
+      metrics: [{ v: "₹15 Cr", l: "excess charges recovered", p: "result" }, { v: "2 yrs", l: "of MDR data reconciled", p: "result" }],
       sections: []
     },
     {
       id: "pp-migration", code: "PP-03", seller: "phonepe", cats: ["payments",  "phonepe"],
-      name: "Acquiring-bank traffic migration in three months",
-      short: "Bank migration", kind: "PhonePe · Payments", badge: "PhonePe", date: "2024 – 2025", sort: 202405,
-      price: { v: "95%", u: "traffic migrated", strike: "", off: "in 3 months", prov: "result" },
-      hook: "Phased routing shifts with live monitoring — without breaking merchant success rates.",
-      poster: { bg: "#EFE6FB", fg: "#3A0E6B", accent: "#5F259F", big: "95%", small: "of payment traffic migrated in 3 months" },
+      name: "Card traffic migration to dedicated MCC-based MIDs",
+      short: "MID migration", kind: "PhonePe · Senior Ops Analyst", badge: "PhonePe", date: "2024 – 2025", sort: 202405,
+      price: { v: "95%+", u: "card traffic migrated", strike: "", off: "in ~5 months", prov: "result" },
+      hook: "Moved card traffic onto dedicated MCC-based MIDs, so routing could be set merchant by merchant.",
+      poster: { bg: "#EFE6FB", fg: "#3A0E6B", accent: "#5F259F", big: "95%+", small: "of card traffic migrated in ~5 months" },
       media: [], links: [],
-      pfm: "Big migrations are won by phasing and monitoring, not by a launch date. Moving top-ups to a web store, a new gateway or a new paywall is the same job: shift in tranches, watch the guardrails, never let listeners feel a dip.",
       summary: {
-        problem: "Moving payment traffic between acquiring banks risks merchant success rates at every step.",
-        did: "Phased routing shifts with live monitoring.",
-        landed: "95% of payment traffic migrated across acquiring banks in three months."
+        problem: "Routing can only be as fine-grained as the MIDs underneath it. Without dedicated MIDs, it couldn't be set merchant by merchant.",
+        did: "Migrated card traffic to dedicated MCC-based MIDs.",
+        landed: "95%+ of card traffic migrated in ~5 months, enabling merchant-level routing."
       },
-      details: [["Approach", "Phased routing shifts, live monitoring"]],
-      metrics: [{ v: "95%", l: "of payment traffic migrated", p: "result" }],
+      details: [["Scope", "Card traffic → dedicated MCC-based MIDs"], ["When", "Jul 2024 – Jun 2025 · Bengaluru"]],
+      metrics: [{ v: "95%+", l: "of card traffic migrated", p: "result" }, { v: "~5 months", l: "to complete, enabling merchant-level routing", p: "result" }],
       sections: []
     },
     {
       id: "pp-golive", code: "PP-04", seller: "phonepe", cats: ["payments",  "phonepe",  "growth"],
-      name: "Merchant go-live: onboarding workflow & bulk config tool",
-      short: "Go-live workflow", kind: "PhonePe · Onboarding", badge: "PhonePe", date: "2023 – 2025", sort: 202306,
-      price: { v: "53%", u: "cut in Cards go-live time", strike: "", off: "40% NetBanking", prov: "result" },
-      hook: "Mapped MID-to-live onboarding as a 10-stage workflow and removed the friction points.",
-      poster: { bg: "#FFF4E0", fg: "#5A2A00", accent: "#5F259F", big: "360", small: "merchant go-lives in one upload" },
+      name: "Merchant onboarding: Salesforce workflow & bulk setup",
+      short: "Onboarding workflow", kind: "PhonePe · Operations Analyst", badge: "PhonePe", date: "2023 – 2024", sort: 202306,
+      price: { v: "53%", u: "cut in Cards onboarding TAT", strike: "", off: "40% NetBanking", prov: "result" },
+      hook: "A 10-stage Salesforce onboarding workflow with SLA tracking, and bulk setup for hundreds of merchants at once.",
+      poster: { bg: "#FFF4E0", fg: "#5A2A00", accent: "#5F259F", big: "360", small: "merchant setups in one run" },
       media: [], links: [],
-      pfm: "Faster go-live is a growth lever, not an ops metric, whether it's 360 merchants live in one upload or a new market, language or show going live on Pocket FM.",
       summary: {
-        problem: "Merchant go-live involved many stakeholder teams and slow handoffs.",
-        did: "Mapped MID-to-live onboarding as a 10-stage workflow across stakeholder teams, and defined the requirements for a bulk configuration tool.",
-        landed: "53% / 40% cut in go-live turnaround for Cards / NetBanking, and 360 merchant go-lives in one upload."
+        problem: "Merchant onboarding ran through many teams and slow hand-offs, and SLA breaches were hard to see.",
+        did: "Defined merchant onboarding requirements and built them into a 10-stage Salesforce workflow with SLA tracking, validating SLA breach visibility through UAT and feedback. Defined bulk configuration needs and validated routing.",
+        landed: "Onboarding TAT cut by 53% (Cards) and 40% (NetBanking), and 360 merchant setups in one run."
       },
-      details: [["Workflow", "10 stages across stakeholder teams"]],
+      details: [["Workflow", "10-stage Salesforce workflow with SLA tracking"], ["When", "Jun 2023 – Jun 2024 · Bengaluru"]],
       metrics: [
-        { v: "53% / 40%", l: "cut in go-live turnaround, Cards / NetBanking", p: "result" },
-        { v: "360", l: "merchant go-lives in one upload", p: "result" }
+        { v: "53% / 40%", l: "cut in onboarding TAT, Cards / NetBanking", p: "result" },
+        { v: "360", l: "merchant setups in one run", p: "result" }
       ],
       sections: []
     },
     {
       id: "pp-launches", code: "PP-05", seller: "phonepe", cats: ["payments",  "phonepe",  "build"],
-      name: "Card network launches & bank integrations",
-      short: "Network launches", kind: "PhonePe · Integrations", badge: "PhonePe", date: "2023 – 2025", sort: 202305,
-      price: { v: "4", u: "launches", strike: "", off: "5+ integrations", prov: "result" },
-      hook: "CVV-less payments, PAR API, Visa Direct and MoneySend — go-live coordinated with the card networks.",
-      poster: { bg: "#E8E0F5", fg: "#3A0E6B", accent: "#5F259F", big: "4 + 5", small: "network launches · bank & PSP integrations" },
+      name: "Bank & PSP integrations across Cards and NetBanking",
+      short: "Integrations", kind: "PhonePe · Operations Analyst", badge: "PhonePe", date: "2023 – 2024", sort: 202305,
+      price: { v: "5", u: "bank & PSP integrations", strike: "", off: "requirements → UAT → launch", prov: "result" },
+      hook: "Settlement files, refund TATs, response codes and configurations, agreed before a single transaction runs.",
+      poster: { bg: "#E8E0F5", fg: "#3A0E6B", accent: "#5F259F", big: "5", small: "bank & PSP integrations · Cards & NetBanking" },
       media: [], links: [],
-      pfm: "Owning requirements, UAT and go-live with an external partner (banks, networks, PSPs) is most of what launching a new payment method in a new country takes: UPI in India, cards and wallets abroad.",
       summary: {
-        problem: "New card capabilities need coordinated go-live with networks, banks and PSPs.",
-        did: "Owned requirements, UAT and go-live with partners.",
-        landed: "4 launches (CVV-less, PAR API, Visa Direct, MoneySend) and 5+ bank and PSP integrations."
+        problem: "Every new bank or PSP integration has to agree on settlement files, refund timelines, response codes and configuration before it can go live.",
+        did: "Defined the integration requirements and drove each integration from requirements through UAT to launch.",
+        landed: "5 bank and PSP integrations launched across Cards and NetBanking."
       },
-      details: [["Launches", "CVV-less payments, PAR API, Visa Direct, MoneySend"]],
+      details: [["Scope", "Settlement files, refund TATs, response codes, configurations"], ["When", "Jun 2023 – Jun 2024 · Bengaluru"]],
       metrics: [
-        { v: "4", l: "network launches", p: "result" },
-        { v: "5+", l: "bank and PSP integrations", p: "result" }
+        { v: "5", l: "bank and PSP integrations, Cards and NetBanking", p: "result" }
       ],
       sections: []
     }
-  ],
-
-  /* ---------------- PILOT: hypotheses for the first 90 days (public info only) ---------------- */
-  pilot: [
-    { t: "Route more top-ups through the web store",
-      w: "Pocket FM's own site offers 25% extra coins on the web store (Sourced). Whether that bonus pays for itself depends on the store fee it avoids: at a 30% commission the web pack earns more per coin even after the bonus; at 15% it earns less (Modelled, try it in the calculator). So the question is which listeners, in which markets, to steer to the web.",
-      m: "Share of top-ups on web · net revenue per coin by market · payment success on web vs in-app",
-      p: "modelled" },
-    { t: "Make the first coin pack an impulse buy",
-      w: "The WOW! World logic: a ₹10 sachet to try, a carton to keep. The first purchase after a cliffhanger should be small and instant; the bigger pack should be the obvious upgrade.",
-      m: "Paywall-to-first-purchase conversion · time to second top-up · pack mix",
-      p: "modelled" },
-    { t: "Win back lapsed payers by removing the reason they left",
-      w: "The Prolectro logic: people who quit already believe in the product. If the reason is the cost of finishing a long series, test a finish-the-season bundle against a discount.",
-      m: "Reactivation rate · 30-day repeat top-up · revenue per reactivated payer",
-      p: "modelled" },
-    { t: "Treat payment success as a growth metric",
-      w: "A failed top-up at a cliffhanger is the most expensive drop-off in the funnel. At PhonePe, A/B testing routes moved travel payment success by 4 pp.",
-      m: "Top-up success rate by method, gateway and country · retry recovery",
-      p: "result" }
   ],
 
   /* ---------------- ORDERS = experience, recent → old ---------------- */
   orders: [
     {
       id: "mu", type: "edu", org: "Masters' Union", logo: "assets/logos/masters-union.svg",
-      title: "PGP in Technology & Business Management (PGP-TBM)", when: "2026 – Present", where: "Gurgaon",
+      title: "PGP in Technology & Business Management (PGP-TBM)", when: "2026 – 2027", where: "Gurgaon",
       status: "ongoing", statusText: "In progress",
       body: "Technology, strategy and business transformation. Co-launched 2 revenue-generating ventures (₹7.3 L combined) and a live AI product.",
       related: ["perfora", "wowworld", "foundit", "prolectro"]
@@ -542,59 +508,65 @@ window.NJ = {
       id: "cogent", type: "work", org: "Cogent Infotech", logo: "assets/logos/cogent.svg",
       title: "Assistant Project Manager – Product Development", when: "Aug 2025 – Jun 2026", where: "Remote",
       status: "delivered", statusText: "Delivered · Jun 2026",
-      body: "Took H2H (Human to Human), an expert-led US career-prep program, from pay-after-placement (ISA) to upfront pricing, then launched it and ran the growth experiments. Owned discovery, pricing, packaging, launch and delivery.",
+      body: "US career-prep product (H2H): discovery, MVP, pricing, launch and growth.",
       bullets: [
-        ["~$110K", "in 2 months at 6x ROAS, launching H2H to 2 personas across 5 priority US states"],
-        ["4.6×", "sign-ups, by cutting form drop-off from 72% to 45% and recovering 18% of drop-offs via email"],
-        ["8%", "of 1,500+ sign-ups converted to paid, with a free résumé audit shipped with Engineering as the lead magnet"],
-        ["60+", "interviews, a payback analysis and 15+ rivals behind the pivot from pay-after-placement (ISA) to upfront pricing"],
-        ["0–100", "LinkedIn scoring model on 5 metrics that made profile gaps measurable and anchored all 3 tiers"],
-        ["22%", "of $499 buyers upgraded, after packaging ~30 features into 3 tiers ($499 to $1,300)"],
-        ["90%", "on-time delivery across 150+ orders, by setting SLAs, SOPs and hand-offs for 3 teams"]
+        ["60+", "user interviews and 15+ competitor reviews validated upfront pricing, pivoting from ISA to fixed pricing"],
+        ["20", "US states prioritised on persona fit and market-opportunity scores, with MVP success metrics defined"],
+        ["2", "personas with requirements and journeys defined, aligning 4 teams on MVP development"],
+        ["~$95K", "gross bookings in 2 months, from H2H's launch roadmap, pricing and packages"],
+        ["4.6×", "monthly sign-ups (65 → 300) through funnel optimisation, cutting drop-off from 72% to 45%"],
+        ["~8%", "paid conversion (120 of 1,580), launching a free résumé audit and optimising checkout"]
       ],
-      track: [["Joined", "Aug 2025"], ["Pivot", "ISA → upfront pricing"], ["Launch", "~$110K in 2 months"], ["Delivered", "Jun 2026"]],
+      track: [["Joined", "Aug 2025"], ["Pivot", "ISA → fixed pricing"], ["Launch", "~$95K in 2 months"], ["Delivered", "Jun 2026"]],
       related: ["h2h"]
     },
     {
       id: "phonepe-sr", type: "work", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Senior Operations Analyst – Product & Payments", when: "Jul 2024 – Jun 2025", where: "Bengaluru",
       status: "delivered", statusText: "Delivered · Jun 2025",
-      body: "Owned integrations, routing and onboarding for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip — the plumbing beneath the transactions.",
+      body: "Merchant payment platform scalability, transaction reliability and payment economics.",
       bullets: [
-        ["₹8 Cr", "saved annually by optimising acquiring-bank allocation and routing across Cards and NetBanking"],
-        ["+4 pp", "travel payment success from A/B testing routes with Growth, Engineering, Success and Testing"],
-        ["₹15+ Cr", "recovered by tracing reconciliation mismatches with Finance and Recon"],
-        ["95%", "of payment traffic migrated across acquiring banks in three months"],
-        ["4 launches", "CVV-less payments, PAR API, Visa Direct and MoneySend"]
+        ["₹15 Cr", "in excess charges recovered by reconciling 2 years of MDR data and resolving rate and MCC gaps"],
+        ["₹8 Cr", "in projected annual savings identified by modelling merchant MDR differences and expected volumes"],
+        ["95%+", "of card traffic migrated in ~5 months to dedicated MCC-based MIDs, enabling merchant-level routing"],
+        ["78% → 82%", "travel payment success, by identifying offer-mapping gaps via SQL and validating fixes"],
+        ["A/B", "tested acquiring routes on split traffic for authorisation success vs processing cost"],
+        ["5", "dimensions of transaction-failure analysis: issuers, acquirers, networks, card types, decline codes"]
       ],
-      track: [["Promoted", "Jul 2024"], ["Routing & recon", "₹8 Cr + ₹15 Cr"], ["Migration", "95% in 3 months"], ["Delivered", "Jun 2025"]],
+      track: [["Promoted", "Jul 2024"], ["Recon & MDR", "₹15 Cr + ₹8 Cr"], ["Migration", "95%+ in ~5 months"], ["Delivered", "Jun 2025"]],
       related: ["pp-routing", "pp-recon", "pp-migration", "pp-launches"]
     },
     {
       id: "phonepe", type: "work", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Operations Analyst – Payments", when: "Jun 2023 – Jun 2024", where: "Bengaluru",
       status: "delivered", statusText: "Delivered · Jun 2024",
-      body: "Merchant onboarding, bank integrations and the go-live process.",
+      body: "Merchant experience, onboarding workflows and payment platform integrations.",
       bullets: [
-        ["53% / 40%", "cut in go-live turnaround for Cards and NetBanking, by mapping MID-to-live as a 10-stage workflow"],
-        ["360", "merchant go-lives in one upload, from defining requirements for a bulk configuration tool"],
-        ["5+", "bank and PSP integrations — requirements, UAT and go-live with partners"],
-        ["Weekly", "routing decisions informed by SQL dashboards of success rates, bank traffic and error codes"]
+        ["360", "merchant setups in one run, by defining bulk configuration needs and validating routing"],
+        ["53% / 40%", "cut in onboarding TAT (Cards / NetBanking) via a 10-stage Salesforce workflow with SLA tracking"],
+        ["UAT", "merchant onboarding requirements defined and SLA breach visibility validated through UAT and feedback"],
+        ["5", "bank and PSP integrations across Cards and NetBanking, from requirements to UAT and launch"]
       ],
-      track: [["Joined", "Jun 2023"], ["Onboarding", "10-stage workflow"], ["Bulk tool", "360 in one upload"], ["Promoted", "Jul 2024"]],
+      track: [["Joined", "Jun 2023"], ["Onboarding", "10-stage workflow"], ["Bulk setup", "360 in one run"], ["Promoted", "Jul 2024"]],
       related: ["pp-golive", "pp-launches"]
     },
     {
       id: "christ", type: "edu", org: "Christ University", logo: "assets/logos/christ.svg",
       title: "BBA (Hons), Finance · GPA 9.07/10", when: "2020 – 2023", where: "Bengaluru",
       status: "delivered", statusText: "Delivered · 2023",
-      body: "Head of the theatre club; Student Council, Cultural Society and HR Club. Dissertation: UPI adoption in India — 211 users, 7 behavioural constructs, regression in SPSS. Trust, usability and perceived usefulness came out as the adoption drivers."
+      body: "Head of the theatre club; Student Council, Cultural Society and HR Club. Dissertation (sole researcher, Mar 2023): UPI adoption in India — 211 users across 7 constructs in SPSS. Trust and usability came out as the adoption drivers."
     },
     {
       id: "school", type: "edu", org: "Saint Kabir Public School", logo: "assets/logos/school.svg",
-      title: "CBSE Class XII (Commerce) · 94.8%", when: "2018", where: "Chandigarh",
+      title: "CBSE Class XII (Commerce) · 94.8%", when: "2020", where: "Chandigarh",
+      status: "delivered", statusText: "Delivered · 2020",
+      body: "Ranked in the top 5% of the batch. Outclass Team President."
+    },
+    {
+      id: "gurukul", type: "edu", org: "The Gurukul School", logo: "assets/logos/school.svg",
+      title: "CBSE Class X · 93.4%", when: "2018", where: "Panchkula",
       status: "delivered", statusText: "Delivered · 2018",
-      body: "Outclass Team President."
+      body: "Senior School Prefect."
     }
   ],
 
@@ -606,29 +578,14 @@ window.NJ = {
   ],
 
   offclock: [
-    ["6", "first and second-place awards across national theatre competitions spanning 10+ colleges"],
-    ["Top 15", "nationally at Mood Indigo, IIT Bombay, across 2,000+ entrants"],
-    ["1st", "at the Masters' Union Startup Weekend, pitching a D2C pet-care venture against 20+ teams"],
-    ["3", "inter-school Parliamentary Debate finals reached as semi-finalist or first runner-up"]
+    ["1st", "Masters' Union Startup Weekend, pitching a D2C pet-care venture against 20+ teams"],
+    ["3rd", "of 60+ teams pitching WOW! Momo's FMCG category, owning pricing, unit economics and SOM"],
+    ["30+", "members led as Operations Head, Pravah (HR Club) and Mime Head, Live Illusion Productions"],
+    ["Top 5%", "of the Class XII batch · Outclass Team President"]
   ],
 
   certs: [
-    ["Project Management", "Google · scoping, stakeholder alignment, risk planning, Agile delivery"],
-    ["Financial Modelling & Valuation", "Udemy · three-statement modelling, DCF, unit economics"]
-  ],
-
-  faq: [
-    ["Why Pocket FM?",
-     "Because growth at Pocket FM is a money problem as much as a marketing one. The micropayment model means every listener's journey ends at a payment: a cliffhanger, a paywall, a coin pack, a top-up that has to go through. I spent two years inside PhonePe's payment rails (success rates, routing, reconciliation), then built a growth plan around conversion and repeat instead of spend, priced a sachet-to-carton ladder, and launched a product that made ~$110K in two months at 6x ROAS, growing sign-ups 4.6× by fixing the funnel. Pocket FM sits where those meet: funnels, pricing, payments and retention, at a scale where one point of conversion is real money."],
-    ["What roles are you looking for?",
-     "Growth Manager roles: user acquisition and payback, monetisation and pricing, retention and win-back, or payments and checkout conversion. Also product roles on 0→1 teams that need someone comfortable in both the spreadsheet and the spec."],
-    ["What do the Result / Built / Modelled labels mean?",
-     "Every number on this page says where it came from. Result: achieved. Built: a working product you can open. Modelled: my own assumption, stated. Target: a success criterion. Sourced: external or survey data. If a project didn't launch, it says so."],
-    ["Is any Pocket FM data used here?",
-     "No internal data. The Pocket FM facts on this page (minutes per user, markets, languages, the web-store coin bonus) come from Pocket FM's public website and press, and are labelled Sourced. Everything about what I'd do there is a hypothesis to test, not a finding."],
-    ["Where are you based?",
-     "Gurgaon, India. Open to relocating to Bengaluru."],
-    ["Is any PhonePe data reproduced here?",
-     "No. Figures are as stated on my CV. Underlying transaction data and internal documents are PhonePe's and are not reproduced."]
+    ["Google Analytics Certification", "Google · digital analytics and measurement · 2026"],
+    ["Project Management", "Google · scoping, stakeholder alignment, risk planning, Agile delivery · 2023"]
   ]
 };
