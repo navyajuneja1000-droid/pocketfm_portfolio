@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;font-family:'Inter Tight';background:#2f4a3e}
+.mat{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,#3d5f50,#22372e 80%);transition:transform 1.6s cubic-bezier(.7,0,.2,1),filter 1.6s;transform-origin:0 0}
+.mat:after{content:'';position:absolute;inset:0;background-image:radial-gradient(#ffffff08 1px,transparent 1px);background-size:6px 6px}
+.zoom .mat{transform:translate(-1407px,-37px) scale(2.3);filter:blur(2px) brightness(.75)}
+.o{position:absolute;transform:translateY(-140px) rotate(var(--r)) scale(1.15);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .4s,box-shadow .4s,filter .4s;box-shadow:0 14px 24px -8px #0008}
+.o.in{transform:rotate(var(--r));opacity:1}
+.o.lift{transform:rotate(var(--r)) scale(1.07) translateY(-8px);box-shadow:0 40px 50px -12px #000a}
+.lbl{position:absolute;font-family:Caveat;font-size:22px;color:#f5f0e1;opacity:0;transition:opacity .6s}
+.in~.lbl,.show .lbl{opacity:.9}
+.note{left:90px;top:120px;width:300px;height:380px;background:linear-gradient(90deg,#5a2a1e 0 14px,#7a3a28 14px);border-radius:6px 14px 14px 6px;--r:-6deg;padding:40px 30px;color:#f3dcc4}
+.note h3{font-family:'Instrument Serif';font-weight:400;font-size:34px;line-height:1}.note p{font-size:12px;margin-top:10px;opacity:.85}
+.note:after{content:'';position:absolute;right:30px;top:0;width:18px;height:120px;background:#c9a24c}
+.calc{left:470px;top:90px;width:190px;height:270px;background:#1d1f24;border-radius:18px;--r:8deg;padding:16px}
+.calc .sc{background:#a9c6a0;border-radius:6px;height:56px;font-family:'JetBrains Mono';font-size:22px;color:#16261a;text-align:right;padding:16px 10px}
+.calc .ks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.calc .ks i{height:30px;border-radius:7px;background:#3a3d45}.calc .ks i:nth-child(4n){background:#e0873a}
+.chart{left:720px;top:70px;width:340px;height:240px;background:#fbf9f3;--r:-3deg;padding:18px}
+.chart .k{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.14em;color:#777}.chart b{font-family:'Instrument Serif';font-weight:400;font-size:38px;display:block;margin-top:2px}
+.chart .bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}.chart .bars i{flex:1;background:#3b5bdb}
+.box{left:520px;top:420px;width:170px;height:220px;background:linear-gradient(160deg,#ff5a4e,#c42d24);--r:-10deg;padding:16px;color:#fff;border-radius:6px}
+.box b{font-family:'Instrument Serif';font-weight:400;font-size:30px;line-height:1;display:block}.box small{font-size:11px;opacity:.85}.box .p{position:absolute;bottom:14px;right:14px;background:#fff;color:#c42d24;border-radius:99px;padding:4px 10px;font-weight:600;font-size:13px}
+.sticky{left:760px;top:390px;width:180px;height:180px;background:#ffe066;--r:5deg;padding:16px;font-family:Caveat;font-size:22px;color:#3a2f00;line-height:1.15}
+.sticky.s2{left:790px;top:410px;--r:-4deg;background:#ffd23d}
+.phone{left:1040px;top:380px;width:140px;height:270px;border-radius:26px;background:#111;--r:12deg;border:4px solid #2a2a2a;display:grid;place-items:center;color:#fff;font-family:'Instrument Serif';font-size:22px;text-align:center}
+.cup{left:1090px;top:110px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#3b2416 52%,#e9e2d6 54% 70%,#cfc6b8 72%);--r:0deg}
+.pen{left:420px;top:560px;width:220px;height:14px;border-radius:7px;background:linear-gradient(90deg,#111 0 80%,#c9a24c 80%);--r:-28deg}
+.cursor{position:absolute;left:640px;top:760px;width:26px;height:26px;z-index:20;transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1),transform .15s}
+.cursor svg{width:100%;height:100%}
+.cursor.click{transform:scale(.8)}
+.hd{position:absolute;left:40px;bottom:36px;color:#f5f0e1;z-index:10;transition:opacity .6s}.hd h1{font-family:'Instrument Serif';font-weight:400;font-size:44px;line-height:1}.hd p{font-size:14px;opacity:.75;margin-top:6px}
+.zoom .hd{opacity:0}
+.card{position:absolute;left:50%;top:50%;width:620px;transform:translate(-50%,-46%) rotateX(80deg);opacity:0;background:#fbf9f3;border-radius:8px;padding:34px;z-index:30;box-shadow:0 50px 100px -30px #000;transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.zoom .card{transform:translate(-50%,-50%);opacity:1;transition-delay:.9s}
+.card .k{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;color:#3b5bdb}.card h2{font-family:'Instrument Serif';font-weight:400;font-size:40px;line-height:1.05;margin:10px 0}
+.card .row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.card .row b{font-family:'Instrument Serif';font-weight:400;font-size:40px;display:block}.card .row span{font-size:12.5px;color:#666}
+.top{position:absolute;top:22px;left:40px;right:40px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.16em;color:#cfe3d6;z-index:10}
+</style></head><body><div class="top"><span>NAVYA JUNEJA · THE DESK</span><span>PICK SOMETHING UP</span></div>
+<div class="mat" id="mat">
+<div class="o note"><h3>Letter to whoever's hiring</h3><p>Three years, four teams, one habit: find the number that matters.</p></div>
+<div class="o calc"><div class="sc">₹15.3</div><div class="ks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="o chart" id="chart"><div class="k">H2H · MONTHLY SIGN-UPS</div><b>65 → 300</b><div class="bars"><i style="height:20%"></i><i style="height:28%"></i><i style="height:36%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:100%"></i></div></div>
+<div class="o box"><small>WOW! WORLD</small><b>Korean street masala</b><span class="p">₹89</span></div>
+<div class="o sticky">PhonePe go-live<br>✓ 10 stages<br>✓ SLAs<br>TAT −53%</div><div class="o sticky s2">MID migration<br>95%+ in ~5 mo<br>→ routing ✓</div>
+<div class="o phone">Call<br>Navya</div><div class="o cup"></div><div class="o pen"></div>
+<div class="lbl" style="left:120px;top:510px">the letter</div><div class="lbl" style="left:490px;top:370px">unit economics</div><div class="lbl" style="left:900px;top:320px">growth</div><div class="lbl" style="left:540px;top:650px">category</div><div class="lbl" style="left:780px;top:590px">programmes</div><div class="lbl" style="left:1060px;top:660px">contact</div>
+</div>
+<div class="hd"><h1>Everything's on the desk.</h1><p>Pick up an object to open that part of the work.</p></div>
+<div class="card"><div class="k">GROWTH · H2H AT COGENT INFOTECH · RESULT</div><h2>Fixed the funnel before buying traffic.</h2><p style="color:#555;font-size:14.5px;line-height:1.55">A free résumé audit as the first step and a cleaner checkout cut drop-off from 72% to 45%.</p><div class="row"><div><b>4.6×</b><span>monthly sign-ups</span></div><div><b>~$95K</b><span>gross bookings, 2 months</span></div><div><b>~8%</b><span>paid conversion</span></div></div></div>
+<div class="cursor" id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg></div>
+<script>
+document.fonts.ready.then(()=>{const os=[...document.querySelectorAll('.o')];os.forEach((o,i)=>setTimeout(()=>o.classList.add('in'),300+i*150));
+const cur=document.getElementById('cur'),ch=document.getElementById('chart');
+setTimeout(()=>{cur.style.left='880px';cur.style.top='200px'},2000);
+setTimeout(()=>ch.classList.add('lift'),3000);
+setTimeout(()=>{cur.classList.add('click');document.body.style.setProperty('--ox','890px');document.body.style.setProperty('--oy','190px');document.getElementById('mat').style.setProperty('--ox','890px');document.getElementById('mat').style.setProperty('--oy','190px')},3600);
+setTimeout(()=>{cur.classList.remove('click');cur.style.opacity=0;document.body.classList.add('zoom')},3800);});
+</script></body></html>

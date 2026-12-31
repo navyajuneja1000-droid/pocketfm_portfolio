@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;font-family:'Inter Tight';background:#0c0d10;color:#f2f2f2}
+.top{position:absolute;top:22px;left:40px;right:40px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.16em;color:#8a8f99}
+.hd{position:absolute;left:60px;top:80px}.hd h1{font-family:'Instrument Serif';font-weight:400;font-size:54px;line-height:1}.hd h1 em{color:#ffc93c}.hd p{color:#8a8f99;font-size:14px;margin-top:8px}
+.clock{position:absolute;right:60px;top:92px;font-family:'JetBrains Mono';font-size:40px;color:#ffc93c}
+.board{position:absolute;left:60px;right:60px;top:220px;background:#16181d;border-radius:14px;padding:18px 22px;box-shadow:inset 0 0 0 1px #262a33}
+.hrow,.row{display:grid;grid-template-columns:110px 1fr 230px 170px 190px;gap:16px;align-items:center}
+.hrow{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.18em;color:#8a8f99;padding:0 4px 12px;border-bottom:1px solid #262a33}
+.row{padding:9px 4px;border-bottom:1px solid #1f222a;transition:background .3s}
+.row.sel{background:#ffc93c14;box-shadow:inset 3px 0 0 #ffc93c}
+.fl{display:flex;gap:3px}
+.c{width:22px;height:34px;background:#08090b;border-radius:3px;position:relative;font-family:'JetBrains Mono';font-weight:700;font-size:20px;line-height:34px;text-align:center;color:#f2f2f2;overflow:hidden}
+.c:after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.c.y{color:#ffc93c}.c.g{color:#47e08a}
+.st{display:flex;align-items:center}
+.st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#47e08a;box-shadow:0 0 10px #47e08a;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.3}}
+.tk{position:absolute;right:60px;bottom:46px;width:520px;height:250px;background:#f6f1e4;color:#1a1a1a;border-radius:14px;display:grid;grid-template-columns:1fr 130px;overflow:hidden;transform:translateY(120%) rotate(-4deg);transition:transform 1s cubic-bezier(.2,.9,.25,1.1);box-shadow:0 40px 80px -20px #000}
+.tk.on{transform:translateY(0) rotate(-2deg)}
+.tk .m{padding:22px 24px}.tk .k{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.16em;color:#9a7b1c}.tk h2{font-family:'Instrument Serif';font-weight:400;font-size:32px;line-height:1.05;margin:6px 0 14px}
+.tk .r{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tk .r b{font-family:'Instrument Serif';font-weight:400;font-size:30px;display:block}.tk .r span{font-size:11px;color:#666}
+.tk .stub{border-left:2px dashed #cfc6ae;padding:22px 16px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:#666;display:flex;flex-direction:column;justify-content:space-between}
+.tk .stub b{font-size:34px;color:#1a1a1a;letter-spacing:0}
+.bc{height:40px;background:repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 4px,#1a1a1a 4px 5px,transparent 5px 8px)}
+</style></head><body><div class="top"><span>NAVYA JUNEJA · DEPARTURES</span><span>GATE OPEN · IMMEDIATE JOINER</span></div>
+<div class="hd"><h1>Where the work <em>went.</em></h1><p>Every row is a case. Board one to see what it moved.</p></div><div class="clock">09:41</div>
+<div class="board"><div class="hrow"><span>CASE</span><span>DESTINATION</span><span>MOVED</span><span>TYPE</span><span>STATUS</span></div><div id="rows"></div></div>
+<div class="tk" id="tk"><div class="m"><div class="k">BOARDING PASS · GROWTH · COGENT INFOTECH</div><h2>Fixed the funnel before buying traffic.</h2><div class="r"><div><b>4.6×</b><span>monthly sign-ups</span></div><div><b>72→45%</b><span>drop-off</span></div><div><b>~$95K</b><span>bookings, 2 mo</span></div></div></div><div class="stub"><span>CASE</span><b>H2H</b><span>GATE 03<br>RESULT</span><div class="bc"></div></div></div>
+<script>
+const R=[['PP01','PAYMENTS RECON','₹15 CR','RESULT','LANDED'],['PP02','MID MIGRATION','95%+','RESULT','LANDED'],['H2H3','US LAUNCH','4.6X','RESULT','BOARDING'],['WOW4','FMCG CATEGORY','3RD/60+','RESULT','LANDED'],['FND5','CAMPUS VENTURE','₹6.94 L','RESULT','LANDED'],['PRF6','D2C GROWTH','₹3-6 CR','TARGET','SCHEDULED'],['RCN7','RECONOS','15+','BUILT','LIVE']];
+const W=[4,15,8,7,9],CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789₹.+-/ ';
+const rows=document.getElementById('rows');
+rows.innerHTML=R.map((r,i)=>`<div class="row" id="r${i}">`+r.map((v,j)=>j==4?`<span class="st"><i style="${v=='BOARDING'?'background:#ffc93c;box-shadow:0 0 10px #ffc93c':''}"></i><span class="fl" data-t="${v}" data-w="${W[j]}" style="display:inline-flex"></span></span>`:`<span class="fl" data-t="${v}" data-w="${W[j]}"></span>`).join('')+`</div>`).join('');
+document.querySelectorAll('.fl').forEach(f=>{const w=+f.dataset.w;const col=f.closest('.row').children;f.innerHTML=Array.from({length:w},()=>'<span class="c"> </span>').join('')});
+document.querySelectorAll('.row').forEach(r=>{const fs=r.querySelectorAll('.fl');fs[2].querySelectorAll('.c').forEach(c=>c.classList.add('y'))});
+document.querySelectorAll('.st .fl .c').forEach(c=>{c.style.width='15px';c.style.fontSize='13px'});
+document.fonts.ready.then(()=>{document.querySelectorAll('.fl').forEach((f,fi)=>{const t=f.dataset.t.padEnd(+f.dataset.w,' ');f.querySelectorAll('.c').forEach((c,i)=>{const target=t[i];let n=0;const stop=8+i*2+Math.floor(fi/5)*3;
+const iv=setInterval(()=>{if(n>=stop){c.textContent=target;clearInterval(iv);return}c.textContent=CH[Math.floor(Math.random()*CH.length)];n++},55)})});
+setTimeout(()=>document.getElementById('r2').classList.add('sel'),3000);
+setTimeout(()=>document.getElementById('tk').classList.add('on'),3700);});
+</script></body></html>

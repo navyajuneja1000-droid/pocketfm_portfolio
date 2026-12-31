@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;font-family:'Inter Tight';background:radial-gradient(ellipse at 50% 30%,#3a2a20,#120c09 75%);color:#f3e9dc}
+.wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 120px)}
+.top{position:absolute;top:22px;left:36px;right:36px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.16em;color:#c9a77a;z-index:5}
+.cam{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(1);transition:transform 2.4s cubic-bezier(.7,0,.2,1);transform-origin:50% 55%}
+.cam.in{transform:translate(-50%,-50%) scale(1.42)}
+.ind{width:220px;margin:0 auto 18px;background:#0b0705;border:2px solid #b08a57;border-radius:10px;padding:10px 0;text-align:center;font-family:'JetBrains Mono';color:#ffb35c;font-size:30px;letter-spacing:.1em;text-shadow:0 0 12px #ff9a3c}
+.ind small{display:block;font-size:10px;letter-spacing:.2em;color:#b08a57;text-shadow:none;margin-top:2px}
+.frame{position:relative;width:500px;height:560px;border:14px solid #b08a57;border-bottom:0;border-radius:6px 6px 0 0;background:#000;overflow:hidden;box-shadow:0 0 0 2px #6e5232,0 40px 80px -20px #000}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#8d8f94,#d9dbe0 30%,#9a9ca2 55%,#c7c9ce 80%,#85878c);transition:transform 1.4s cubic-bezier(.7,0,.25,1);z-index:3}
+.door.l{left:0;border-right:1px solid #555}.door.r{right:0;border-left:1px solid #555}
+.door:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff10 0 1px,transparent 1px 3px)}
+.open .door.l{transform:translateX(-100%)}.open .door.r{transform:translateX(100%)}
+.room{position:absolute;inset:0;background:linear-gradient(160deg,#2a1f63,#5b3cff 60%,#ff8a5c);padding:30px;color:#fff}
+.room .k{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.18em;opacity:.85}
+.room h2{font-family:'Instrument Serif';font-weight:400;font-size:44px;line-height:1;margin:8px 0 18px}
+.room .big{font-family:'Instrument Serif';font-size:110px;line-height:.9;letter-spacing:-.03em}
+.room .s{font-size:14px;opacity:.9;margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:22px}.bars i{flex:1;background:#ffffffd9;border-radius:6px 6px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.room>*{opacity:0;transform:translateY(16px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.room.show>*{opacity:1;transform:none}
+.room.show>*:nth-child(2){transition-delay:.1s}.room.show>*:nth-child(3){transition-delay:.2s}.room.show>*:nth-child(4){transition-delay:.3s}.room.show>*:nth-child(5){transition-delay:.4s}
+.panel{position:absolute;right:70px;top:50%;transform:translateY(-50%);background:linear-gradient(#2a1d14,#1a120c);border:2px solid #6e5232;border-radius:14px;padding:18px 16px;display:grid;gap:10px;z-index:4;transition:opacity .8s}
+.cam.in~.panel{opacity:0}
+.btn{display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d8c3a3}
+.btn i{width:34px;height:34px;border-radius:50%;border:2px solid #b08a57;display:grid;place-items:center;font-style:normal;font-family:'JetBrains Mono';font-size:12px;color:#f3e9dc;background:#140d08;transition:all .3s}
+.btn.on i{background:#ffb35c;color:#1a120c;box-shadow:0 0 18px #ff9a3c;border-color:#ffb35c}
+.lobby{position:absolute;left:60px;top:50%;transform:translateY(-50%);width:300px;z-index:4;transition:opacity .8s}
+.cam.in~.lobby{opacity:0}
+.lobby h1{font-family:'Instrument Serif';font-weight:400;font-size:52px;line-height:1}.lobby h1 em{color:#ffb35c}
+.lobby p{color:#c9b394;font-size:14.5px;margin-top:12px;line-height:1.55}
+.floor{position:absolute;left:50%;bottom:0;width:900px;height:60px;transform:translateX(-50%);background:linear-gradient(#2a1d14,#0c0806)}
+</style></head><body><div class="wall"></div>
+<div class="top"><span>NAVYA JUNEJA · THE BUILDING</span><span>6 FLOORS · PICK ONE</span></div>
+<div class="cam" id="cam"><div class="ind" id="ind">G ▲<small>LOBBY</small></div>
+<div class="frame" id="fr"><div class="room" id="room"><div class="k">FLOOR 3 · GROWTH LAB</div><h2>Fix the funnel before buying traffic.</h2><div class="big" id="num">1.0×</div><div class="s">monthly sign-ups, 65 → 300 · H2H at Cogent · Result</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="door l"></div><div class="door r"></div></div></div>
+<div class="lobby"><h1>Take the lift to<br>the <em>work.</em></h1><p>Every floor is a different job I've done: payments, growth, categories, programmes, and the ventures on the roof.</p></div>
+<div class="panel"><div class="btn"><i>R</i>Ventures lab</div><div class="btn"><i>5</i>Programme control</div><div class="btn"><i>4</i>Category store</div><div class="btn" id="b3"><i>3</i>Growth lab</div><div class="btn"><i>2</i>Payments vault</div><div class="btn"><i>1</i>About · contact</div></div>
+<script>
+const ind=document.getElementById('ind'),fr=document.getElementById('fr'),room=document.getElementById('room'),cam=document.getElementById('cam'),num=document.getElementById('num');
+const names=['LOBBY','ABOUT','PAYMENTS','GROWTH'];
+document.fonts.ready.then(()=>{
+setTimeout(()=>document.getElementById('b3').classList.add('on'),600);
+[1,2,3].forEach((f,i)=>setTimeout(()=>{ind.innerHTML=f+' ▲<small>'+names[f]+'</small>'},1100+i*550));
+setTimeout(()=>{ind.innerHTML='3 ●<small>GROWTH</small>';fr.classList.add('open');cam.classList.add('in')},2900);
+setTimeout(()=>{room.classList.add('show');const h=[22,28,35,48,66,84,100];document.querySelectorAll('.bars i').forEach((b,i)=>setTimeout(()=>b.style.height=h[i]+'%',i*90));
+ const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);num.textContent=(1+3.6*e).toFixed(1)+'×';if(k<1)requestAnimationFrame(st)})(t0)},3700);
+});
+</script></body></html>
