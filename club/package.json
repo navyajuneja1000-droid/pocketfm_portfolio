@@ -1,0 +1,19 @@
+{
+  "name": "navya-operators-club",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "devDependencies": {
+    "@fontsource-variable/playfair-display": "^6.0.2",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.0.0",
+    "@fontsource-variable/manrope": "^5.0.0"
+  }
+}
