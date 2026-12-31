@@ -58,7 +58,7 @@ Images go in `public/` (`portrait.jpg`, `og.jpg`, `favicon.svg`). To add the CV,
 
 ## QA
 
-Tested with Playwright (Chromium) against the dev server and the production preview. Screenshots are in `docs/qa/`.
+Tested with Playwright (Chromium) against the dev server and the production preview. Screenshots are in `docs/qa/`; a ~35 s screen recording is `docs/walkthrough.mp4`.
 
 Passed:
 - Views at 1440×900, 1280×720 and 390×844: entrance, lobby, all five rooms, a dossier and the quick view.
@@ -78,7 +78,13 @@ Passed:
   - direct deep links, including after a refresh
 - Focus moves to each room's heading. The dossier traps focus and returns it to its folder.
 
-Fixed during QA: keyboard-focused doors stalled Chrome's compositor during the dolly. Focus is now released before the camera moves, and CSS filters on 3D doors were replaced with overlay dims.
+Fixed during QA:
+- A focused door is released before the camera flies through it.
+- A dimming overlay z-fought with the door plaques mid-turn and split them. Dimming now applies per layer.
+- Every scene move has a watchdog. If the browser stops producing frames, the move is completed after ~1.9 s, so navigation can never hang.
+- Adaptive quality: if the lobby measures slow (more than 60% of frames over 42 ms), it drops the dust and the pointer parallax.
+
+Performance caveat: this container has no GPU. Headless Chrome renders the 3D lobby at a few fps while the camera moves, against 60 fps in rooms. Real devices with GPU compositing should be far smoother, but this was **not** measured on real hardware.
 
 Not tested:
 - Lighthouse and Core Web Vitals scores.

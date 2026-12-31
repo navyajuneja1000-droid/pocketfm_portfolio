@@ -63,6 +63,13 @@ function finishAll() {
   tweens.forEach((t) => t.finish());
   running.forEach((a) => { try { a.finish(); } catch { a.cancel(); } });
 }
+// Watchdog: if the browser stops producing frames mid-move (seen in headless Chrome when a 3D
+// layer crosses the camera plane), finish everything after a ceiling so navigation never hangs.
+function all(ps, cap = 1900) {
+  let t;
+  const guard = new Promise((r) => { t = setTimeout(() => { finishAll(); r(); }, cap); });
+  return Promise.race([Promise.all(ps), guard]).then(() => clearTimeout(t));
+}
 function clearAnims(el) { el.getAnimations({ subtree: true }).forEach((a) => a.cancel()); }
 
 /* ───────────────────────── markup ───────────────────────── */
@@ -621,15 +628,29 @@ function applyCam() {
   pl.forEach((p, i) => { p.style.transform = `translateX(${(i ? 1 : -1) * cam.d * 0.25 + ptr.sx * -26}px) scale(${1 + cam.d / 2400})`; });
   const ch = $('.chand'); if (ch) ch.style.transform = `translate(calc(-50% + ${ptr.sx * -10}px), ${-cam.d * 0.12}px)`;
 }
-function loop() {
+// Adaptive quality: if the lobby is rendering slowly (old laptop, no GPU), drop the dust and the
+// pointer parallax and let the camera settle in fewer frames. Door moves still play.
+let lite = false, lastT = 0, slow = 0, seen = 0;
+function sampleFrame(now) {
+  if (lite || !lastT) { lastT = now; return; }
+  const dt = now - lastT; lastT = now;
+  if (dt > 250) return; // tab switch or first frame after idle
+  seen++; if (dt > 42) slow++;
+  if (seen >= 24) {
+    if (slow / seen > 0.6) { lite = true; document.body.classList.add('lite'); stopDust(); ptr.x = ptr.y = 0; }
+    seen = slow = 0;
+  }
+}
+function loop(now) {
   lobbyLoop = 0;
-  if ($('#lobby').hidden || isMobile()) return;
-  const k = motion ? 0.07 : 1;
+  if ($('#lobby').hidden || isMobile()) { lastT = 0; return; }
+  sampleFrame(now);
+  const k = !motion ? 1 : lite ? 0.25 : 0.07;
   ptr.sx += (ptr.x - ptr.sx) * k; ptr.sy += (ptr.y - ptr.sy) * k;
   if (!camLocked) { cam.ry += (soft.ry - cam.ry) * k; cam.d += (soft.d - cam.d) * k; }
   const settled = !camLocked && Math.abs(ptr.x - ptr.sx) + Math.abs(ptr.y - ptr.sy) < 0.002 &&
     Math.abs(soft.ry - cam.ry) < 0.01 && Math.abs(soft.d - cam.d) < 0.3;
-  if (settled) { ptr.sx = ptr.x; ptr.sy = ptr.y; cam.ry = soft.ry; cam.d = soft.d; applyCam(); return; }
+  if (settled) { ptr.sx = ptr.x; ptr.sy = ptr.y; cam.ry = soft.ry; cam.d = soft.d; applyCam(); lastT = 0; return; }
   applyCam();
   lobbyLoop = requestAnimationFrame(loop);
 }
@@ -669,7 +690,7 @@ function setLeaf(id, v) {
 /* ───────────────────────── dust ───────────────────────── */
 let dustRAF = 0;
 function startDust() {
-  const cv = $('#dust'); if (!cv || !motion || isMobile()) return;
+  const cv = $('#dust'); if (!cv || !motion || lite || isMobile()) return;
   const ctx = cv.getContext('2d');
   const dpr = Math.min(devicePixelRatio || 1, 1.5);
   const fit = () => { cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; };
@@ -808,7 +829,7 @@ async function transition(fromKey, toKey, target, tok) {
   toEl.hidden = false; toEl.style.opacity = '0';
   if (isRoom(toKey)) enterRoom(toKey);
   if (toKey === 'lobby') { applyStatic({ view: 'lobby' }); return; }
-  await Promise.all([
+  await all([
     anim(fromEl, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out' }),
     anim(toEl, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 80, easing: 'cubic-bezier(.2,.8,.2,1)' }),
   ]);
@@ -823,7 +844,7 @@ async function entranceToLobby(tok) {
   lob.style.opacity = '0';
   cam.d = 380; cam.ry = 0; soft.d = 0; soft.ry = 0; camLocked = true; applyCam(); startLoop();
   ent.classList.add('opening');
-  await Promise.all([
+  await all([
     anim(door, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-104deg)' }], { duration: 1050, easing: 'cubic-bezier(.62,0,.18,1)' }),
     anim($('.ent-leak'), [{ opacity: 0, transform: 'scaleX(.05)' }, { opacity: 1, transform: 'scaleX(1)' }], { duration: 900, easing: 'cubic-bezier(.5,0,.2,1)' }),
     anim($('.ent-actions'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }),
@@ -877,7 +898,7 @@ async function lobbyToRoom(id, target, tok) {
   const head = $('.room-plaque', roomEl);
   const flyP = flyPlaque(plRect, head, head.innerHTML, 900, 60);
   const bl = bloom(roomLight[id], dr.left + dr.width / 2, dr.top + dr.height * 0.45, 900, 120);
-  await Promise.all([
+  await all([
     tween(620, (k) => { cam.d = 200 + (R - 420 - 200) * k; setLeaf(id, 0.9 + 0.1 * k); applyCam(); }, ease.in),
     anim(roomEl, [{ opacity: 0, transform: 'scale(1.07)', filter: 'blur(8px) brightness(1.6)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 560, delay: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }),
     anim($('#lobby'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 520 }),
@@ -893,7 +914,7 @@ async function roomToLobby(id, tok) {
   camLocked = true; cam.ry = r.angle; cam.d = R - 420; setLeaf(id, 1); applyCam(); startLoop(); startDust();
   focusDoor(id); $('#doorTip').classList.remove('on');
   roomEl.style.zIndex = '3';
-  await Promise.all([
+  await all([
     anim(roomEl, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)', filter: 'blur(4px)' }], { duration: 380, easing: 'cubic-bezier(.4,0,.6,1)' }),
     tween(900, (k) => { cam.d = (R - 420) * (1 - k); cam.ry = r.angle * (1 - k); applyCam(); }, ease.out, 120),
     tween(520, (k) => setLeaf(id, 1 - k), ease.inOut, 520),
@@ -908,7 +929,7 @@ async function mobileIn(id, tok) {
   roomEl.hidden = false; enterRoom(id);
   const rr = row?.getBoundingClientRect();
   const y = rr ? rr.top - navH() : 200;
-  await Promise.all([
+  await all([
     anim(roomEl, [{ clipPath: `inset(${y}px 0 calc(100% - ${y + (rr?.height || 60)}px) 0)`, opacity: 0.6 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.65,0,.2,1)' }),
   ]);
   if (tok !== navTok) return;
@@ -921,7 +942,7 @@ async function roomToRoom(a, b, target, tok) {
   B.hidden = false; B.scrollTop = 0; enterRoom(b);
   const pl = $('.room-plaque', A).getBoundingClientRect();
   const flyP = isMobile() ? Promise.resolve() : flyPlaque(pl, $('.room-plaque', B), $('.room-plaque', B).innerHTML, 640);
-  await Promise.all([
+  await all([
     anim(A, [{ transform: 'perspective(1400px)', opacity: 1 }, { transform: `perspective(1400px) translateX(${-dir * 16}%) rotateY(${dir * 14}deg) scale(.96)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.55,0,.4,1)' }),
     anim(B, [{ transform: `perspective(1400px) translateX(${dir * 18}%) rotateY(${-dir * 14}deg) scale(.96)`, opacity: 0 }, { transform: 'perspective(1400px)', opacity: 1 }], { duration: 640, delay: 110, easing: 'cubic-bezier(.2,.75,.2,1)' }),
     flyP,
@@ -951,7 +972,7 @@ async function openDossier(id) {
     Object.assign(fly.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
     panel.style.opacity = '0';
     src.style.visibility = 'hidden';
-    await Promise.all([
+    await all([
       anim(fly, [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.65,0,.15,1)' }),
       anim($('.dz-scrim'), [{ opacity: 0 }, { opacity: 1 }], { duration: 420 }),
     ]);
@@ -981,14 +1002,14 @@ async function closeDossier(animate = true) {
       Object.assign(fly.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
       panel.style.opacity = '0';
       folder.style.visibility = 'hidden';
-      await Promise.all([
+      await all([
         anim(fly, [{ transform: 'none' }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)' }),
         anim($('.dz-scrim'), [{ opacity: 1 }, { opacity: 0 }], { duration: 360 }),
       ]);
       folder.style.visibility = '';
       $('#fly').className = 'fly'; clearAnims($('#fly'));
     } else {
-      await Promise.all([
+      await all([
         anim(panel, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(16px)' }], { duration: 220 }),
         anim($('.dz-scrim'), [{ opacity: 1 }, { opacity: 0 }], { duration: 220 }),
       ]);
@@ -1014,7 +1035,7 @@ async function setFilter(f) {
   const first = new Map(lis.filter((l) => !l.hidden).map((l) => [l, l.getBoundingClientRect()]));
   const keep = (l) => f === 'all' || caseById[l.dataset.id].roles.includes(f);
   const leaving = lis.filter((l) => !l.hidden && !keep(l));
-  await Promise.all(leaving.map((l) => anim(l, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(26px) scale(.96)' }], { duration: 180, easing: 'ease-in' })));
+  await all(leaving.map((l) => anim(l, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(26px) scale(.96)' }], { duration: 180, easing: 'ease-in' })));
   if (state.filter !== f) return;
   lis.forEach((l) => { clearAnims(l); l.hidden = !keep(l); });
   const n = lis.filter((l) => !l.hidden).length;
@@ -1077,8 +1098,7 @@ function bind() {
   // Lobby hover/focus: the camera turns toward the door you consider.
   const lob = $('#lobby');
   lob.addEventListener('pointermove', (e) => {
-    ptr.x = (e.clientX / innerWidth - 0.5) * 2; ptr.y = (e.clientY / innerHeight - 0.5) * 2;
-    startLoop();
+    if (!lite) { ptr.x = (e.clientX / innerWidth - 0.5) * 2; ptr.y = (e.clientY / innerHeight - 0.5) * 2; startLoop(); }
     const d = e.target.closest('.door');
     if ((d?.dataset.room || null) !== hoverRoom && !camLocked) focusDoor(d?.dataset.room || null);
   });
