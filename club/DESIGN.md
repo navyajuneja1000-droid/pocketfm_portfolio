@@ -23,7 +23,7 @@ The CSS-3D rotunda gives real depth, loads instantly, and keeps every word in ac
 | IV | The Workshop | Products | Two benches. ReconOS and MID automation, each with a labelled synthetic demo and a live link |
 | V | The Study | About & contact | A letter, a calling card with contact details, a timeline and skills |
 
-The Archive sits at the centre door, because it is the most important room for a recruiter. "View case studies" is on the entrance and in the lobby. A plain **Quick view** (`#/quick`) lists everything with no motion.
+The Archive sits at the centre door, because it is the most important room for a recruiter. "View case studies" is on the entrance and in the lobby. A **Quick view** (`#/quick`) puts everything on one page as charts and cards.
 
 ## Storyboard
 
@@ -47,7 +47,21 @@ The Archive sits at the centre door, because it is the most important room for a
 Timing rules:
 - Toggles and filters run in 120–420 ms. Scene moves run in 0.5–1.1 s. Nothing blocks content.
 - A newer click always wins: running animations are finished instantly and the new move starts from there.
-- With **Motion off** (or prefers-reduced-motion), every move is an instant cut, and charts render at their final values.
+- Motion is always on (owner's decision): there is no toggle and the OS reduced-motion setting is not applied. The Quick view is the calm path.
+
+## Quick view: the one-page brief
+
+For a 30-second scan. Six stat tiles, then eight small charts on parchment cards, each with a status label and a caveat line:
+- money (realised one-off vs projected annual, hatched)
+- a 95%+ migration ring
+- success rate on a zero-based axis
+- onboarding dumbbells that keep ranges as ranges
+- Found It's revenue split with the 0.1% margin as 1 coin in 1,000
+- Chokho Jaipur's −₹70 → +₹170 target gap
+- a 100-square waffle for MID's synthetic ~99/~1
+- ReconOS's checks
+
+After the charts come nine file cards that open the full dossiers, a path strip and the toolkit. Palette: brass `#a87a26` and teal `#00819e`, checked with a colour-vision validator. Projected, target and synthetic figures use hatching, so status never relies on colour alone. Charts reveal as they scroll into view.
 
 ## Trade-offs
 

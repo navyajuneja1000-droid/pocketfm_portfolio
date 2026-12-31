@@ -23,9 +23,8 @@ const raf2 = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
 const C = profile.contact;
 
 /* ───────────────────────── motion preference ───────────────────────── */
-const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
-const saved = localStorage.getItem('nj-motion');
-let motion = saved ? saved === 'on' : !reduceMQ.matches;
+// Motion is always on (owner's decision); the plain Quick view is the low-motion path.
+const motion = true;
 
 /* ───────────────────────── animation bookkeeping ─────────────────────────
    Every running animation is registered so a newer navigation can finish it
@@ -391,31 +390,161 @@ function nsTable() {
 }
 
 function renderQuick() {
-  const metricRows = ledger.map((l) => `<tr><td>${esc(l.label)}</td><td class="num">${esc(l.value)}</td><td>${stamp(l.status)}</td><td>${esc(l.org)}</td></tr>`).join('');
+  const L = Object.fromEntries(ledger.map((l) => [l.id, l]));
+  const fi = venture.foundit, ch = venture.chokho;
+  const hatch = (id, c) => `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${c}" opacity=".18"/><line x1="0" y1="0" x2="0" y2="7" stroke="${c}" stroke-width="3"/></pattern>`;
+  const card = (cls, eyebrow, title, body, foot, caseId) => `
+    <figure class="qc ${cls}">
+      <p class="qc-k">${eyebrow}</p>
+      <h3 class="qc-t">${title}</h3>
+      <div class="qc-viz">${body}</div>
+      <figcaption>${foot}${caseId ? ` <a class="txt" href="#/cases/${caseId}">Read the case →</a>` : ''}</figcaption>
+    </figure>`;
+
+  // 1 · Money: realised one-off vs projected annual, one axis (size only)
+  const money = `<svg viewBox="0 0 420 150" role="img" aria-label="₹15 crore recovered, realised; ₹8 crore a year in savings, projected">
+    <defs>${hatch('qh1', '#a87a26')}</defs>
+    ${[0, 5, 10, 15].map((v) => `<line class="g" x1="${20 + v * 24}" x2="${20 + v * 24}" y1="18" y2="128"/><text class="ax" x="${20 + v * 24}" y="146">₹${v} Cr</text>`).join('')}
+    <g class="qgrow"><rect x="20" y="26" width="${15 * 24}" height="34" rx="4" fill="#a87a26"><title>₹15 Cr recovered · realised</title></rect>
+    <rect x="20" y="82" width="${8 * 24}" height="34" rx="4" fill="url(#qh1)" stroke="#a87a26" stroke-width="1.5"><title>₹8 Cr a year · projected</title></rect></g>
+    <text class="lab in" x="30" y="48">₹15 Cr recovered</text>
+    <text class="lab" x="${20 + 8 * 24 + 10}" y="104">₹8 Cr / year</text>
+  </svg>
+  <p class="qc-legend"><span class="sw solid"></span>Realised, one-off <span class="sw hat"></span>Projected, annual</p>`;
+
+  // 2 · Migration ring
+  const C2 = 2 * Math.PI * 52;
+  const ring = `<div class="ring-wrap"><svg viewBox="0 0 140 140" class="ring" role="img" aria-label="More than 95% of traffic migrated in about five months">
+    <circle cx="70" cy="70" r="52" class="trk"/>
+    <circle cx="70" cy="70" r="52" class="arc" stroke-dasharray="${C2}" style="--off:${C2 * 0.05}" stroke-dashoffset="${C2}" transform="rotate(-90 70 70)"><title>95%+ migrated</title></circle>
+    <text x="70" y="74" class="ring-n">95%+</text><text x="70" y="94" class="ring-s">migrated</text></svg>
+    <dl class="facts"><div><dt>~5</dt><dd>months, start to 95%+</dd></div><div><dt>~360</dt><dd>merchants per checked batch</dd></div></dl></div>`;
+
+  // 3 · Success rate, axis from zero
+  const sr = `<svg viewBox="0 0 420 150" role="img" aria-label="Payment success rate rose from 78% to 82%">
+    ${[0, 25, 50, 75, 100].map((v) => `<line class="g" x1="${20 + v * 3.6}" x2="${20 + v * 3.6}" y1="14" y2="118"/><text class="ax" x="${20 + v * 3.6}" y="138">${v}%</text>`).join('')}
+    <g class="qgrow"><rect x="20" y="22" width="${78 * 3.6}" height="30" rx="4" fill="#d8c79f"><title>Before: 78%</title></rect>
+    <rect x="20" y="70" width="${78 * 3.6}" height="30" rx="4" fill="#a87a26"/><rect x="${20 + 78 * 3.6 + 2}" y="70" width="${4 * 3.6 - 2}" height="30" rx="2" fill="#00819e"><title>Gain: +4 percentage points</title></rect></g>
+    <text class="lab in dk" x="30" y="42">Before · 78%</text><text class="lab in" x="30" y="90">After · 82%</text>
+    <text class="lab tl" x="${20 + 82 * 3.6 + 8}" y="90">+4 pp</text>
+  </svg>`;
+
+  // 4 · Turnaround dumbbells (ranges stay ranges)
+  const x = (d) => 104 + d * 15.5;
+  const tatRow = (y, name, a0, a1, b0, b1) => `
+    <text class="ax l" x="102" y="${y + 4}">${name}</text>
+    <line class="db" x1="${x(b1)}" x2="${x(a0)}" y1="${y}" y2="${y}"/>
+    <rect class="rng old" x="${x(a0) - 6}" y="${y - 7}" width="${x(a1) - x(a0) + 12}" height="14" rx="7"><title>${name} before: ${a0 === a1 ? a0 : `${a0}–${a1}`} days</title></rect>
+    <rect class="rng new" x="${x(b0) - 7}" y="${y - 7}" width="${x(b1) - x(b0) + 14}" height="14" rx="7"><title>${name} after: ${b0 === b1 ? b0 : `${b0}–${b1}`} days</title></rect>
+    <text class="lab sm" x="${x(a1) + 12}" y="${y + 4}">${a0 === a1 ? a0 : `${a0}–${a1}`} d</text>
+    <text class="lab sm e" x="${x(b0) - 12}" y="${y + 4}">${b0 === b1 ? b0 : `${b0}–${b1}`} d</text>`;
+  const tat = `<svg viewBox="0 0 440 150" role="img" aria-label="Cards onboarding fell from 12 days to 5 to 6 days; netbanking from 15 to 16 days to 8 days">
+    ${[0, 4, 8, 12, 16].map((v) => `<line class="g" x1="${x(v)}" x2="${x(v)}" y1="18" y2="118"/><text class="ax" x="${x(v)}" y="138">${v} d</text>`).join('')}
+    <g class="slide">${tatRow(46, 'Cards', 12, 12, 5, 6)}${tatRow(92, 'Netbanking', 15, 16, 8, 8)}</g>
+  </svg>
+  <p class="qc-legend"><span class="sw dot old"></span>Before <span class="sw dot new"></span>After</p>`;
+
+  // 5 · Found It revenue split + margin
+  const fw = 380, b2bW = (fi.b2b / fi.revenue) * fw;
+  const found = `<svg viewBox="0 0 420 96" role="img" aria-label="Found It revenue ₹6.94 lakh: about ₹4 lakh B2B, about ₹2.94 lakh other channels">
+    <g class="qgrow"><rect x="20" y="16" width="${b2bW - 1}" height="40" rx="4" fill="#a87a26"><title>~₹4 L B2B corporate gifting</title></rect>
+    <rect x="${20 + b2bW + 1}" y="16" width="${fw - b2bW - 1}" height="40" rx="4" fill="#00819e"><title>~₹2.94 L WhatsApp and stalls</title></rect></g>
+    <text class="lab in" x="30" y="41">~₹4 L B2B (led by me)</text>
+    <text class="lab in" x="${30 + b2bW}" y="41">~₹2.94 L other</text>
+    <text class="ax s" x="20" y="80">₹0</text><text class="ax e" x="400" y="80">₹6.94 L actual revenue</text>
+  </svg>
+  <div class="coin"><div class="coins">${Array.from({ length: 10 }, (_, i) => `<i class="${i === 0 ? 'kept' : ''}"></i>`).join('')}</div>
+  <p><b>0.1%</b> final EBT margin: of every ₹1,000 sold, about ₹1 was left. Demand was proven; profitable scale was not.</p></div>`;
+
+  // 6 · Chokho unit economics (targets)
+  const cx = (v) => 30 + (v + 100) * 1.3;
+  const chokho = `<div class="chk-tiles"><div><b>₹${ch.basket.toLocaleString('en-IN')}</b><span>target basket</span></div><div><b>₹${ch.cac}</b><span>target CAC</span></div><div><b>₹${ch.target}</b><span>target contribution / order</span></div></div>
+  <svg viewBox="0 0 420 110" role="img" aria-label="Contribution per order: the initial scenario is minus ₹70, the target is plus ₹170, a gap of ₹240">
+    <defs>${hatch('qh2', '#a87a26')}</defs>
+    <line class="g z" x1="${cx(0)}" x2="${cx(0)}" y1="14" y2="74"/><text class="ax" x="${cx(0)}" y="94">₹0</text>
+    <g class="qgrow"><rect x="${cx(-70)}" y="30" width="${cx(0) - cx(-70) - 1}" height="28" rx="4" fill="#d8c79f"><title>Initial scenario: −₹70 per order</title></rect>
+    <rect x="${cx(0) + 1}" y="30" width="${cx(170) - cx(0)}" height="28" rx="4" fill="url(#qh2)" stroke="#a87a26" stroke-width="1.5"><title>Target: +₹170 per order</title></rect></g>
+    <text class="lab sm e" x="${cx(-70) - 6}" y="49">−₹70 now</text><text class="lab sm" x="${cx(170) + 6}" y="49">+₹170</text>
+    <text class="ax" x="${(cx(-70) + cx(170)) / 2}" y="20">₹240 to close per order</text>
+  </svg>`;
+
+  // 7 · MID waffle (synthetic)
+  const waffle = `<div class="waffle" role="img" aria-label="In synthetic tests about 99 of 100 requests were processed automatically and about 1 went to review">${Array.from({ length: 100 }, (_, i) => `<i class="${i === 99 ? 'rv' : ''}" style="--i:${i}"></i>`).join('')}</div>
+  <p class="qc-legend"><span class="sw solid"></span>~99 auto-processed <span class="sw teal"></span>~1 to human review</p>`;
+
+  // 8 · ReconOS checks
+  const checks = `<ul class="chk-grid">${recon.checks.map((c, i) => `<li style="--i:${i}"><span aria-hidden="true">✓</span>${esc(c)}</li>`).join('')}<li class="more" style="--i:${recon.checks.length}">+ more · 15+ in all</li></ul>`;
+
+  // timeline as a strip
+  const yrs = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
+  const spans = [
+    { a: 2020, b: 2023, t: timeline[3] }, { a: 2023, b: 2025, t: timeline[2] }, { a: 2025, b: 2026, t: timeline[1] }, { a: 2026, b: 2027, t: timeline[0], open: true },
+  ];
+  const tl = `<div class="strip">
+    <div class="strip-yrs">${yrs.map((y) => `<span>${y}</span>`).join('')}</div>
+    ${spans.map((s, i) => `<div class="strip-bar ${s.open ? 'open' : ''}" style="--a:${s.a - 2020};--b:${s.b - 2020};--i:${i}"><b>${esc(s.t.org)} <i>${esc(s.t.when)}</i></b><span>${esc(s.t.what)}</span></div>`).join('')}
+  </div><p class="qc-note">Years only; month-level dates are on the CV.</p>`;
+
+  const tiles = [
+    { v: '₹15 Cr', k: 'recovered from charge discrepancies', st: 'realised' },
+    { v: '95%+', k: 'traffic migrated in ~5 months', st: 'realised' },
+    { v: '+4 pp', k: 'payment success, 78% → 82%', st: 'realised' },
+    { v: '½', k: 'cards onboarding time, 12 → 5–6 days', st: 'realised' },
+    { v: '₹6.94 L', k: 'revenue in a 3-month retail pilot', st: 'actual' },
+    { v: '2', k: 'live products built independently', st: 'built' },
+  ];
+
   $('#quick').innerHTML = `
     <div class="q-in">
       <header class="q-head">
-        <p class="eyebrow">Quick view · no animation</p>
-        <h1 tabindex="-1" id="quickTitle">${esc(profile.name)}</h1>
-        <p class="q-pos">${esc(profile.positioning)} ${esc(profile.intro)}</p>
-        <p class="q-roles">Looking for: ${profile.roles.map(esc).join(' · ')}</p>
-        <ul class="c-list inline">${contactHTML()}</ul>
-        <p><a class="txt" href="#/lobby">← Back to the club</a></p>
+        <div>
+          <p class="eyebrow">Quick view · the one-page brief</p>
+          <h1 tabindex="-1" id="quickTitle">${esc(profile.name)}</h1>
+          <p class="q-pos"><em>${esc(profile.headline)}</em> ${esc(profile.intro)}</p>
+          <ul class="q-roles">${profile.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+        </div>
+        <div class="q-contact"><ul class="c-list">${contactHTML()}</ul><a class="txt" href="#/lobby">← Back to the club</a></div>
       </header>
-      <section><h2>Outcomes</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>What</th><th>Figure</th><th>Status</th><th>Where</th></tr></thead><tbody>${metricRows}</tbody></table></div></section>
-      <section><h2>Cases, ventures and products</h2>
-        ${cases.map((c) => `<article class="q-case" id="q-${c.id}">
-          <p class="eyebrow">No. ${c.no} · ${esc(c.kind)} · ${esc(c.org)}</p>
-          <h3>${esc(c.title)}</h3>
-          <p class="q-metric"><b>${esc(c.metric.value)}</b> ${esc(c.metric.label)} ${stamp(c.metric.status)}${c.metric2 ? ` · <b>${esc(c.metric2.value)}</b> ${esc(c.metric2.label)} ${stamp(c.metric2.status)}` : ''}</p>
-          <p class="q-role"><b>My role:</b> ${esc(c.myRole)} · <b>Relevant to:</b> ${c.roles.map((r) => roleName[r]).join(', ')}</p>
-          ${caseBody(c, true)}
-        </article>`).join('')}
+
+      <section class="q-tiles" aria-label="At a glance">${tiles.map((t, i) => `<div class="qt" style="--i:${i}"><b>${t.v}</b><span>${esc(t.k)}</span>${stamp(t.st)}</div>`).join('')}</section>
+
+      <section><h2><span>01</span> PhonePe, drawn to scale</h2>
+        <div class="qc-grid">
+          ${card('', 'Money · realised vs projected', 'Recovered once, saving every year', money, 'These are different kinds of money (a one-off recovery and a projected yearly saving); they share an axis only to compare size.', 'leakage')}
+          ${card('', 'Migration · realised', '95%+ of traffic moved to dedicated MIDs', ring, 'Maker-checker safeguards on every configuration change. Savings of ~₹8 Cr a year are projected, not realised.', 'migration')}
+          ${card('', 'Success rate · realised', 'Four points recovered on a travel use case', sr, 'The axis starts at zero so the gain is drawn at true size.', 'travel')}
+          ${card('', 'Onboarding · realised', 'Turnaround roughly halved', tat, 'Ranges are drawn as ranges, not midpoints.', 'onboarding')}
+        </div>
       </section>
-      <section><h2>Chokho Jaipur (proposed, not launched)</h2><p>${esc(venture.chokho.what)} Target basket ₹1,300, target CAC ₹300, target contribution ₹170 per order; the initial scenario could lose about ₹70 per order on delivery, return and acquisition costs.</p></section>
-      <section><h2>Timeline</h2><ul class="q-tl">${timeline.map((t) => `<li><b>${esc(t.when)}</b> ${esc(t.org)}: ${esc(t.what)}</li>`).join('')}</ul></section>
-      <section><h2>Skills</h2><p>${skills.map(esc).join(' · ')}</p></section>
+
+      <section><h2><span>02</span> Ventures: what happened, and what is planned</h2>
+        <div class="qc-grid">
+          ${card('', `Found It · ${statusLabel.actual}`, 'Sold ₹6.94 lakh in three months', found, 'Three people, three months: WhatsApp, pop-up stalls in Gurugram and corporate gifting.', 'foundit')}
+          ${card('', `Chokho Jaipur · ${statusLabel.target}`, 'A plan with a gap to close', chokho, 'Proposed, not launched. Every figure is a planning target, not a result.')}
+        </div>
+      </section>
+
+      <section><h2><span>03</span> Products I built</h2>
+        <div class="qc-grid">
+          ${card('', `MID automation · ${statusLabel.synthetic}`, '~99 in 100 requests need no human', waffle, 'From synthetic tests of the prototype only. <a class="txt" href="https://workflowmidprocurement.vercel.app" target="_blank" rel="noopener">Open the prototype ↗</a>', 'mid')}
+          ${card('', `ReconOS · ${statusLabel.built}`, '15+ leakage checks for D2C operators', checks, 'Live at reconos.in with early informal founder feedback. No customer or revenue claims. <a class="txt" href="https://reconos.in" target="_blank" rel="noopener">Open ReconOS ↗</a>', 'reconos')}
+        </div>
+      </section>
+
+      <section><h2><span>04</span> All nine files</h2>
+        <div class="q-files">${cases.map((c, i) => `<a class="qf" href="#/cases/${c.id}" style="--i:${i}">
+          <span class="qf-k">No. ${c.no} · ${esc(c.org)}</span>
+          <b class="qf-v">${esc(c.metric.value)}</b>
+          <span class="qf-t">${esc(c.title)}</span>
+          <span class="qf-f">${stamp(c.metric.status)}<em>${c.roles.map((r) => roleName[r]).join(' · ')}</em></span>
+        </a>`).join('')}</div>
+      </section>
+
+      <section><h2><span>05</span> Path</h2>${tl}</section>
+      <section><h2><span>06</span> Toolkit</h2><ul class="q-chips">${skills.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
     </div>`;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+  $$('#quick .qt, #quick .qc, #quick .qf, #quick .strip').forEach((el) => io.observe(el));
 }
 
 /* ───────────────────────── dossier ───────────────────────── */
@@ -1071,7 +1200,6 @@ function bind() {
     if (e.target.closest('#links a')) closeMenu();
   });
   $('#enterBtn').addEventListener('click', () => { location.hash = '#/lobby'; });
-  $('#motionBtn').addEventListener('click', () => setMotion(!motion));
   $('#menuBtn').addEventListener('click', () => {
     const open = !$('#links').classList.contains('open');
     $('#links').classList.toggle('open', open);
@@ -1106,7 +1234,6 @@ function bind() {
   lob.addEventListener('focusin', (e) => { const d = e.target.closest('.door'); if (d && !camLocked) focusDoor(d.dataset.room); });
   lob.addEventListener('focusout', (e) => { if (e.target.closest('.door') && !camLocked) focusDoor(null); });
   addEventListener('resize', () => { fitStage(); if (state.shown?.room === 'impact') selectLedger(entered.impactSel ?? 0); });
-  reduceMQ.addEventListener?.('change', (e) => { if (!localStorage.getItem('nj-motion')) setMotion(!e.matches); });
 }
 function closeMenu() { $('#links').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
 function trapFocus(e) {
@@ -1116,27 +1243,15 @@ function trapFocus(e) {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
-function setMotion(on) {
-  motion = on;
-  localStorage.setItem('nj-motion', on ? 'on' : 'off');
-  document.documentElement.classList.toggle('no-motion', !on);
-  const b = $('#motionBtn');
-  b.setAttribute('aria-pressed', String(on));
-  b.textContent = on ? 'Motion on' : 'Motion off';
-  if (!on) { finishAll(); stopDust(); } else if (state.shown?.view === 'lobby') startDust();
-}
-
 /* ───────────────────────── boot ───────────────────────── */
 function boot() {
   renderNav(); renderEntrance(); renderLobby();
   renderImpact(); renderCases(); renderVentures(); renderProducts(); renderAbout(); renderQuick();
   bind();
-  setMotion(motion);
   const h = location.hash;
   const first = !sessionStorage.getItem('nj-entered');
   let v = parse(h);
   if ((!h || h === '#' || h === '#/') && first) v = { view: 'entrance' };
-  if (v.view === 'quick' && motion && !saved) { /* quick view is calm by design */ }
   if (v.caseId) { applyStatic({ view: 'room', room: 'cases' }); openDossier(v.caseId); state.shown = { view: 'room', room: 'cases', caseId: v.caseId }; }
   else { applyStatic(v); focusScene(v); }
   if (v.view !== 'entrance') sessionStorage.setItem('nj-entered', '1');

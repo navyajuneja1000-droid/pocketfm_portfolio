@@ -22,7 +22,7 @@ Static output; it deploys to any static host (Vercel: root `club`, build `npm ru
 | `#/lobby` `#/impact` `#/cases` `#/ventures` `#/products` `#/about` | Rooms |
 | `#/cases/<id>` | A case file (`leakage`, `migration`, `travel`, `onboarding`, `intl`, `goat`, `foundit`, `reconos`, `mid`) |
 | `#/contact` | The Study, scrolled to the calling card |
-| `#/quick` | Everything on one plain page, no motion |
+| `#/quick` | The one-page brief: stat tiles, eight charts, all nine files, path and toolkit |
 | `#/entrance` | Replay the entrance |
 
 ## Editing content
@@ -74,7 +74,6 @@ Passed:
   - browser Back reopens the dossier
   - room → lobby
   - keyboard arrows between doors, Enter to go through
-  - Motion off gives instant cuts
   - direct deep links, including after a refresh
 - Focus moves to each room's heading. The dossier traps focus and returns it to its folder.
 
@@ -104,4 +103,4 @@ Not tested:
   - Folders morph into dossiers and back.
 - **Data motion is honest.** Bars grow from zero to their real values, the onboarding dots slide from before to after, and the ledger inks in line by line.
 - **Products demonstrate their logic:** one synthetic leak moves from detect to review to claim, and MID requests flow through five nodes with ~1 in 12 routed to review.
-- **Everything is interruptible and skippable.** The site is fully usable with motion off.
+- **Everything is interruptible and skippable.** Motion is always on by your choice (there is no toggle, and the OS reduced-motion setting is not applied); the Quick view is the calm path.
